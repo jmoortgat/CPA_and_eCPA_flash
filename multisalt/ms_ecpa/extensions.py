@@ -24,6 +24,11 @@ missing method means "neutral".
     Further starting points for the aqueous inner Newton, tried after every
     built-in seed has failed.
 
+``association_scheme(T) -> ms_ecpa.association.AssociationScheme | None``
+    Site counts and water cross-strength multipliers of the gas slots
+    (CH4, CO2), replacing the production four-site scheme in the aqueous
+    and gas kernels of ``lnphi``. None means the production scheme.
+
 ``colligative_dielectric(n, V, T) -> (density_factor, dipole_weight)``
 ``colligative_helmholtz(n, V, T) -> float``
     The same two modifications for the total-mole-basis assembly in
@@ -140,6 +145,20 @@ def aqueous_terms(T, rho, x1w, x2w, x3w, xiw):
         return NEUTRAL
     out = f(T, rho, x1w, x2w, x3w, xiw)
     return NEUTRAL if out is None else out
+
+
+def association_scheme(T):
+    """Kernel entry: the gas association scheme of the registered
+    extension at temperature T, or None (production four-site scheme).
+
+    An extension provides ``association_scheme(T) -> AssociationScheme``
+    (see ``ms_ecpa.association``). T is real (the kernels never perturb
+    it). Returning None keeps the production code path unchanged.
+    """
+    if _EXT is None:
+        return None
+    f = getattr(_EXT, "association_scheme", None)
+    return None if f is None else f(T)
 
 
 def extra_aqueous_seeds(Zw_liq):

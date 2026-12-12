@@ -34,6 +34,10 @@ FORTRAN = HERE.parent
 CONFIGS = ["paperII_III", "paper1"]
 
 TOL_LNPHI = 1e-12
+#: the aqueous inner-Newton state (Z, eps_r, chi_H2O) agrees only to the Newton's own
+#: convergence tolerance (measured up to 1.4e-11 after the exact-constants change, while
+#: ln phi agrees to 1 ulp); held to 1e-10
+TOL_STATE = 1e-10
 TOL_FLASH = 1e-9
 TOL_TPD = 1e-6
 ITER_SLACK = 2
@@ -92,7 +96,7 @@ def _count(tag, key, inc=1):
 
 def test_lnphi_aq(config):
     tag, eng, data = config
-    worst = 0.0
+    worst = worst_state = 0.0
     for c in data["lnphi_aq"]:
         T, Pbar = c["T"], c["P_bar"]
         if not c["ok"]:
@@ -105,10 +109,12 @@ def test_lnphi_aq(config):
             worst = max(worst, _dev(a, b))
         if c.get("v") is not None:
             for a, b in zip(v, c["v"]):
-                worst = max(worst, _dev(a, b))
+                worst_state = max(worst_state, _dev(a, b))
         _count(tag, "aq_ok")
     _note(tag, "max_dev_lnphi_aq", worst)
+    _note(tag, "max_dev_aq_state", worst_state)
     assert worst < TOL_LNPHI, f"[{tag}] lnphi_aq max relative dev {worst:.3e}"
+    assert worst_state < TOL_STATE, f"[{tag}] aqueous inner state max relative dev {worst_state:.3e}"
 
 
 def test_lnphi_gas(config):

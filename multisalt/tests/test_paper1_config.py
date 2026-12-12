@@ -18,8 +18,14 @@ Paper I code in ``code/`` of this repository.
 
 Achieved agreement (relative, ms_ecpa paper-1 config vs original code)
 ----------------------------------------------------------------------
-  ms = 0 (298.15 K, 100 bar):   <= 3e-12 on all quantities -- the two
-        kernels are equation-identical in the salt-free limit.
+  ms = 0 (298.15 K, 100 bar):   <= 3e-12 on all quantities up to
+        version 1.1.0 -- the two kernels are equation-identical in the
+        salt-free limit.  Since version 1.2.0 this library uses the exact SI
+        constants and IUPAC molar masses, while the Paper I code keeps the
+        rounded values (R 8.314, N_A 6.02e23, k_B 1.38e-23, e 1.6e-19,
+        eps_0 8.854e-12); the salt-free point then agrees to 6.4e-6 on
+        compositions and 5.6e-5 on Zw, eps_r and Zc, and the pure-water
+        vapour pressure to 5.6e-5.  Git tag v1.1.0 keeps the 3e-12 agreement.
   ms = 1 (323.15 K, 150 bar):   <= 1.1e-5
   ms = 2 (373.15 K, 300 bar):   <= 5.5e-4
   ms = 4 (423.15 K, 600 bar):   <= 4.1e-3
@@ -111,7 +117,7 @@ ANCHORS = [
          eps_r=74.13742241664997, Zc=0.22347018497078855,
          y_h2o=0.0008492280384817833,
          chi1w=0.08011221630942171, chi1c=0.8076539466147513,
-         tol_comp=1e-8, tol_state=1e-9),
+         tol_comp=1.5e-5, tol_state=1.2e-4),   # 1.2.0 constants; 1e-8/1e-9 at v1.1.0
     dict(T=323.15, P_bar=150.0, ms=1.0,
          Zw=0.10688254682315088, x1w=0.9475203033255027,
          xc_aq=0.018368965754779087,
@@ -324,7 +330,7 @@ def test_psat_pure_water(paper1):
                473.15: 15.618337251876678}
     for T, p_ref in anchors.items():
         p = _psat_model(T)
-        assert p == pytest.approx(p_ref, rel=1e-8)
+        assert p == pytest.approx(p_ref, rel=1.2e-4)   # 1e-8 at v1.1.0
         p_iapws = _psat_iapws_aux(T) / 1e5
         assert abs(p - p_iapws) / p_iapws < 0.013   # max measured 1.24 %
 

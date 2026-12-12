@@ -14,11 +14,12 @@
 ! Units: T [K], P [Pa] (SI -- callers multiply bar by 1e5).
 module ecpa_lnphi
   use, intrinsic :: ieee_arithmetic, only: ieee_is_finite
-  use ecpa_kinds, only: wp
-  use ecpa_params, only: par_t
-  use ecpa_newton, only: rextra_t, newton_solve, nan_wp
+  use ecpa_kinds, only: wp, R_GAS
+  use ecpa_params, only: par_t, rbi_t
+  use ecpa_newton, only: rextra_t, newton_solve, nan_wp, cs_jacobian
   use ecpa_extensions, only: aq_terms_t, aq_terms_hook, aq_seeds_hook, &
-                             MAX_EXTRA_SEEDS
+                             MAX_EXTRA_SEEDS, assoc_scheme_t, assoc_scheme_hook
+  use ecpa_association
   implicit none
   private
   public :: aq_residual_3var, gas_residual, aq_lnphi_evaluate_3var, &
@@ -51,6 +52,11 @@ module ecpa_lnphi
      complex(wp) :: Z_ext = 0, lnphi_ext(3) = 0
      complex(wp) :: T1 = 0, T2 = 0
      complex(wp) :: debye = 0
+     real(wp) :: T = 0                  ! temperature of the state (Born radius law)
+     ! association scheme from an extension (ecpa_association)
+     logical :: sch_on = .false.
+     type(assoc_scheme_t) :: sch
+     complex(wp) :: sa = 0, sd = 0, sXA(2) = 0, sXD(2) = 0
   end type aqstate_t
 
   ! Least relative permittivity that can belong to an AQUEOUS phase.
@@ -153,6 +159,9 @@ contains
     real(wp) :: S12A_
     logical :: has_ions
     integer :: i
+    logical :: sch_on
+    type(assoc_scheme_t) :: sch
+    complex(wp) :: d_w, sXA(2), sXD(2), sh, slnX(3), Pk(2)
 
     ln2 = log(2.0_wp)
     x1w = x_aq(1); x2w = x_aq(2); x3w = x_aq(3)
@@ -226,6 +235,9 @@ contains
     dg_deta = 1.9_wp / (1.0_wp - 1.9_wp * eta)**2
     delta = (g_eta * par%kappaW) * (exp(par%epsW / T) - 1.0_wp)
     DELTAc = delta * P / par%R / T
+    sch_on = .false.
+    if (associated(assoc_scheme_hook)) call assoc_scheme_hook(par, T, sch_on, sch)
+    if (.not. sch_on) then
     chi3w = Zw / (Zw + 2.0_wp * x1w * chi1w * S13 * DELTAc)
     chi2w = Zw / (Zw + 2.0_wp * x1w * chi1w * S12A_ * DELTAc)
     chi1w_new = Zw / (Zw + 2.0_wp * x1w * chi1w * DELTAc &
@@ -239,6 +251,21 @@ contains
     st%lnPHI1assoc = 4.0_wp * log(chi1w) + cB1 / (2.0_wp * g_eta * Zw) * dg_deta * assoc_sum
     st%lnPHI2assoc = 4.0_wp * log(chi2w) + cB2 / (2.0_wp * g_eta * Zw) * dg_deta * assoc_sum
     st%lnPHI3assoc = 4.0_wp * log(chi3w) + cB3 / (2.0_wp * g_eta * Zw) * dg_deta * assoc_sum
+    else
+       ! chi1w is the water ACCEPTOR fraction (ecpa_association)
+       d_w = asc_solve_donor(chi1w, Zw, [x2w, x3w], x1w, DELTAc, sch)
+       call asc_site_state(chi1w, d_w, Zw, [x1w, x2w, x3w], DELTAc, sch, &
+                           sXA, sXD, sh, slnX)
+       chi1w_new = asc_acceptor_rhs(chi1w, d_w, Zw, [x2w, x3w], x1w, DELTAc, sch)
+       chi2w = sXA(1); chi3w = sXA(2)
+       Zassoc = -0.5_wp * (1.0_wp + eta / g_eta * dg_deta) * sh
+       st%lnPHI1assoc = slnX(1) - cB1 * dg_deta / (8.0_wp * g_eta * Zw) * sh
+       st%lnPHI2assoc = slnX(2) - cB2 * dg_deta / (8.0_wp * g_eta * Zw) * sh
+       st%lnPHI3assoc = slnX(3) - cB3 * dg_deta / (8.0_wp * g_eta * Zw) * sh
+       st%sa = chi1w; st%sd = d_w; st%sXA = sXA; st%sXD = sXD
+    end if
+    st%sch_on = sch_on
+    if (sch_on) st%sch = sch
 
     ! Debye-Hueckel
     xiZi = sum(xiw * par%Zi**2)
@@ -270,9 +297,15 @@ contains
     M = (par%Navo * rho * ext%r_d / (3.0_wp * par%eps0) &
          * (x1w * par%pol1 + x2w * par%pol2 + x3w * par%pol3 + sum(xiw * par%poli)))
     eps_inf = (2.0_wp * M + 1.0_wp) / (1.0_wp - M)
+    if (.not. sch_on) then
     Pww = 2.0_wp * rho * x1w * delta * chi1w**2
     Pwc = 2.0_wp * rho * x3w * S13 * delta * chi1w * chi3w
     Pwh = 2.0_wp * rho * x2w * S12A_ * delta * chi1w * chi2w
+    else
+       call asc_permittivity_terms(st%sa, st%sd, st%sXA, st%sXD, [x1w, x2w, x3w], &
+                                   rho, delta, sch, Pww, Pk)
+       Pwh = Pk(1); Pwc = Pk(2)
+    end if
     Pw = Pww + Pwc + Pwh
     gw = 1.0_wp + par%zww * Pww * par%cosGAMMA1 / (Pw * par%cosTHETA1 + 1.0_wp)
 
@@ -297,6 +330,7 @@ contains
     st%Z_ext = ext%Z; st%lnphi_ext = ext%lnphi
     st%T1 = T1; st%T2 = T2
     st%debye = debye
+    st%T = T
   end subroutine aq_core_state
 
   ! ------------------------------------------------------------------
@@ -411,6 +445,13 @@ contains
 
     Zw = v(1); epsr = v(2); chi1w = v(3)
     call aq_core_state(par, Zw, epsr, chi1w, ex%comp, ex%mi, ex%T, ex%P, st)
+    if (st%sch_on) then
+       call aq_scheme_zperm(par, st, epsr, ex%comp, ex%T, ZPerm)
+       f(1) = (Zw - (st%Zphys + st%Zassoc + st%ZDH + ZPerm + st%Z_ext)) / Zw
+       f(2) = (chi1w - st%chi1w_new) / chi1w
+       f(3) = (st%T1 - st%T2) / st%T2
+       return
+    end if
     call aq_chi_derivatives(par, st, chi1w, ex%comp, &
                             Vdchi1WdV, Ndchi1WdNw, Ndchi1WdNc, Ndchi1WdNh)
 
@@ -470,7 +511,7 @@ contains
     if (st%has_ions) then
        daDHBder = (debye**2 / (8.0_wp * pi * par%Navo * rho * epsr * xiZi) &
                    * sum(st%xiw * par%Zi**2 &
-                         * (debye / (1.0_wp + debye * par%Sgi) - 1.0_wp / par%Rbi)))
+                         * (debye / (1.0_wp + debye * par%Sgi) - 1.0_wp / rbi_t(par, ex%T))))
     else
        daDHBder = (0.0_wp, 0.0_wp)
     end if
@@ -522,6 +563,16 @@ contains
     x1w = x_aq(1); x2w = x_aq(2); x3w = x_aq(3)
 
     call aq_core_state(par, Zw, epsr, chi1w, x_aq, mi, T, P, st)
+    if (st%sch_on) then
+       call aq_scheme_lnphi(par, st, epsr, x_aq, T, l1, l2, l3)
+       if (abs(aimag(l1)) > 1.0e-10_wp .or. abs(aimag(l2)) > 1.0e-10_wp .or. &
+           abs(aimag(l3)) > 1.0e-10_wp) then
+          lnphi = nan_wp()
+          return
+       end if
+       lnphi(1) = real(l1); lnphi(2) = real(l2); lnphi(3) = real(l3)
+       return
+    end if
     call aq_chi_derivatives(par, st, chi1w, x_aq, &
                             Vdchi1WdV, Ndchi1WdNw, Ndchi1WdNc, Ndchi1WdNh)
 
@@ -637,7 +688,7 @@ contains
     if (st%has_ions) then
        daDHBder = (debye**2 / (8.0_wp * pi * par%Navo * rho * epsr * xiZi) &
                    * sum(st%xiw * par%Zi**2 &
-                         * (debye / (1.0_wp + debye * par%Sgi) - 1.0_wp / par%Rbi)))
+                         * (debye / (1.0_wp + debye * par%Sgi) - 1.0_wp / rbi_t(par, T))))
     else
        daDHBder = (0.0_wp, 0.0_wp)
     end if
@@ -673,6 +724,93 @@ contains
   end subroutine aq_lnphi_evaluate_3var
 
   ! ------------------------------------------------------------------
+  ! Permittivity chain for an extension association scheme (mirrors
+  ! _aq_perm_common / _aq_residual_scheme / _aq_lnphi_scheme).
+  ! ------------------------------------------------------------------
+  subroutine aq_scheme_common(par, st, epsr, x, dX, dPww, dPw, dgwdPw, dgwdPww, &
+                              dFder, dFdeinf, daDHBder)
+    type(par_t), intent(in) :: par
+    type(aqstate_t), intent(in) :: st
+    complex(wp), intent(in) :: epsr
+    real(wp), intent(in) :: x(3)
+    complex(wp), intent(out) :: dX(6, 4), dPww(4), dPw(4)
+    complex(wp), intent(out) :: dgwdPw, dgwdPww, dFder, dFdeinf, daDHBder
+    complex(wp) :: VddeltadV, NddeltadN(3), eps_inf
+    VddeltadV = -st%delta * st%eta * st%dg_deta / st%g_eta
+    NddeltadN(1) = st%delta * st%eta * par%b1 * st%dg_deta / (st%g_eta * st%b_mix)
+    NddeltadN(2) = st%delta * st%eta * par%b2 * st%dg_deta / (st%g_eta * st%b_mix)
+    NddeltadN(3) = st%delta * st%eta * par%b3 * st%dg_deta / (st%g_eta * st%b_mix)
+    call asc_fraction_derivatives(st%sa, st%sd, st%sXA, st%sXD, x, st%rho, st%delta, &
+                                  st%sch, VddeltadV, NddeltadN, dX)
+    call asc_permittivity_derivatives(st%sa, st%sd, st%sXA, st%sXD, x, st%rho, st%delta, &
+                                      st%sch, dX, VddeltadV, NddeltadN, dPww, dPw)
+    dgwdPw = -(st%gw - 1.0_wp) * par%cosTHETA1 / (st%Pw * par%cosTHETA1 + 1.0_wp)
+    if (abs(st%Pww) < 1.0e-30_wp) then
+       dgwdPww = (0.0_wp, 0.0_wp)
+    else
+       dgwdPww = (st%gw - 1.0_wp) / st%Pww
+    end if
+    eps_inf = st%eps_inf
+    dFder = (2.0_wp * epsr**2 + eps_inf**2) / (epsr**2 * (eps_inf + 2.0_wp)**2)
+    dFdeinf = (epsr * eps_inf - 4.0_wp * eps_inf - 4.0_wp * epsr**2 - 2.0_wp * epsr) &
+              / (epsr * (eps_inf + 2.0_wp)**3)
+    if (st%has_ions) then
+       daDHBder = (st%debye**2 / (8.0_wp * pi * par%Navo * st%rho * epsr * st%xiZi) &
+                   * sum(st%xiw * par%Zi**2 &
+                         * (st%debye / (1.0_wp + st%debye * par%Sgi) - 1.0_wp / rbi_t(par, st%T))))
+    else
+       daDHBder = (0.0_wp, 0.0_wp)
+    end if
+  end subroutine aq_scheme_common
+
+  subroutine aq_scheme_zperm(par, st, epsr, x, T, ZPerm)
+    type(par_t), intent(in) :: par
+    type(aqstate_t), intent(in) :: st
+    complex(wp), intent(in) :: epsr
+    real(wp), intent(in) :: x(3), T
+    complex(wp), intent(out) :: ZPerm
+    complex(wp) :: dX(6, 4), dPww(4), dPw(4), dgwdPw, dgwdPww, dFder, dFdeinf
+    complex(wp) :: daDHBder, VdgwdV, VdeinfdV, VdFdV, VderdV
+    call aq_scheme_common(par, st, epsr, x, dX, dPww, dPw, dgwdPw, dgwdPww, &
+                          dFder, dFdeinf, daDHBder)
+    VdgwdV = dgwdPw * dPw(1) + dgwdPww * dPww(1)
+    VdeinfdV = -3.0_wp * st%M * st%r_d / (1.0_wp - st%M)**2
+    VdFdV = (par%Navo * st%rho1 * st%r_d * par%dip01**2 / (9.0_wp * par%eps0 * par%kb * T) &
+             * (st%w_d * (st%gw * st%r_d - VdgwdV) - st%gw * st%VdwdV))
+    VderdV = -(dFder)**(-1) * (dFdeinf * VdeinfdV + VdFdV)
+    ZPerm = -daDHBder * VderdV
+  end subroutine aq_scheme_zperm
+
+  subroutine aq_scheme_lnphi(par, st, epsr, x, T, l1, l2, l3)
+    type(par_t), intent(in) :: par
+    type(aqstate_t), intent(in) :: st
+    complex(wp), intent(in) :: epsr
+    real(wp), intent(in) :: x(3), T
+    complex(wp), intent(out) :: l1, l2, l3
+    complex(wp) :: dX(6, 4), dPww(4), dPw(4), dgwdPw, dgwdPww, dFder, dFdeinf
+    complex(wp) :: daDHBder, NdgwdN(3), C, NdFdN(3), NdeinfdN, perm(3)
+    real(wp) :: pol(3)
+    integer :: k
+    call aq_scheme_common(par, st, epsr, x, dX, dPww, dPw, dgwdPw, dgwdPww, &
+                          dFder, dFdeinf, daDHBder)
+    do k = 1, 3
+       NdgwdN(k) = dgwdPw * dPw(k + 1) + dgwdPww * dPww(k + 1)
+    end do
+    C = par%Navo * st%rho * st%r_d * par%dip01**2 / (9.0_wp * par%eps0 * par%kb * T)
+    NdFdN(1) = -C * (st%gw * st%w_d + x(1) * (st%w_d * NdgwdN(1) + st%gw * st%NdwdN1))
+    NdFdN(2) = -C * (x(1) * st%w_d * NdgwdN(2))
+    NdFdN(3) = -C * (x(1) * st%w_d * NdgwdN(3))
+    pol = [par%pol1, par%pol2, par%pol3]
+    do k = 1, 3
+       NdeinfdN = par%Navo * pol(k) * st%rho * st%r_d / (par%eps0 * (1.0_wp - st%M)**2)
+       perm(k) = daDHBder * (-(dFder)**(-1) * (dFdeinf * NdeinfdN + NdFdN(k)))
+    end do
+    l1 = st%lnPHI1phys + st%lnPHI1assoc + perm(1) + st%lnphi_ext(1)
+    l2 = st%lnPHI2phys + st%lnPHI2assoc + perm(2) + st%lnphi_ext(2)
+    l3 = st%lnPHI3phys + st%lnPHI3assoc + perm(3) + st%lnphi_ext(3)
+  end subroutine aq_scheme_lnphi
+
+  ! ------------------------------------------------------------------
   ! Gas-phase residual (mirrors _gas_residual; complex-generic).
   ! ex%comp = y_gas.
   ! ------------------------------------------------------------------
@@ -689,6 +827,9 @@ contains
     real(wp) :: b, a, Acap, Bcap, S12A_
     complex(wp) :: Zphys, eta, g_eta, dg_deta, delta, DELTAc
     complex(wp) :: chi3h, chi2h, chi1h_new, Zassoc, Zh_new
+    logical :: sch_on
+    type(assoc_scheme_t) :: sch
+    complex(wp) :: d_h, sXA(2), sXD(2), sh, slnX(3)
 
     Zh = v(1); chi1h = v(2)
     y1 = ex%comp(1); y2 = ex%comp(2); y3 = ex%comp(3)
@@ -713,6 +854,9 @@ contains
     delta = (g_eta * par%kappaW) * (exp(par%epsW / T) - 1.0_wp)
     DELTAc = delta * P / par%R / T
     S12A_ = par%S12A
+    sch_on = .false.
+    if (associated(assoc_scheme_hook)) call assoc_scheme_hook(par, T, sch_on, sch)
+    if (.not. sch_on) then
     chi3h = Zh / (Zh + 2.0_wp * y1 * chi1h * S13 * DELTAc)
     chi2h = Zh / (Zh + 2.0_wp * y1 * chi1h * S12A_ * DELTAc)
     chi1h_new = Zh / (Zh + 2.0_wp * y1 * chi1h * DELTAc &
@@ -721,6 +865,12 @@ contains
     Zassoc = -2.0_wp * (1.0_wp + eta / g_eta * dg_deta) &
              * (y1 * (1.0_wp - chi1h) + y3 * (1.0_wp - chi3h) &
                 + y2 * (1.0_wp - chi2h))
+    else
+       d_h = asc_solve_donor(chi1h, Zh, [y2, y3], y1, DELTAc, sch)
+       call asc_site_state(chi1h, d_h, Zh, [y1, y2, y3], DELTAc, sch, sXA, sXD, sh, slnX)
+       chi1h_new = asc_acceptor_rhs(chi1h, d_h, Zh, [y2, y3], y1, DELTAc, sch)
+       Zassoc = -0.5_wp * (1.0_wp + eta / g_eta * dg_deta) * sh
+    end if
     Zh_new = Zphys + Zassoc
 
     f(1) = (Zh - Zh_new) / Zh
@@ -770,17 +920,41 @@ contains
     type(par_t), intent(in) :: par
     real(wp), intent(in) :: v(2), y_gas(3), T, P
     logical :: good
+    type(rextra_t) :: exl
 
     real(wp) :: Zh, chi1h, Bcap, DELTAc, S13, S12A_, den3, den2
     real(wp) :: chi2h, chi3h
     real(wp), parameter :: slack = 1.0e-12_wp
     logical :: okst
+    logical :: sch_on
+    type(assoc_scheme_t) :: sch
+    complex(wp) :: cd, cXA(2), cXD(2)
+    real(wp) :: fr(6)
 
     good = .false.
+    exl%comp = y_gas; exl%mi = 0.0_wp; exl%T = T; exl%P = P
     Zh = v(1); chi1h = v(2)
     if (.not. (ieee_is_finite(Zh) .and. ieee_is_finite(chi1h))) return
     call gas_assoc_state(par, Zh, y_gas, T, P, Bcap, DELTAc, S13, S12A_, okst)
     if (.not. okst) return
+    sch_on = .false.
+    if (associated(assoc_scheme_hook)) call assoc_scheme_hook(par, T, sch_on, sch)
+    if (sch_on) then
+       if (.not. (chi1h > 0.0_wp)) return
+       cd = asc_solve_donor(cmplx(chi1h, 0.0_wp, wp), cmplx(Zh, 0.0_wp, wp), &
+                            y_gas(2:3), y_gas(1), cmplx(DELTAc, 0.0_wp, wp), sch)
+       call asc_gas_fractions(cmplx(chi1h, 0.0_wp, wp), cd, cmplx(Zh, 0.0_wp, wp), &
+                              y_gas(1), cmplx(DELTAc, 0.0_wp, wp), sch, cXA, cXD)
+       fr = [chi1h, real(cd, wp), real(cXA(1), wp), real(cXA(2), wp), &
+             real(cXD(1), wp), real(cXD(2), wp)]
+       if (.not. all(ieee_is_finite(fr))) return
+       if (.not. all(fr > 0.0_wp)) return
+       if (DELTAc >= 0.0_wp .and. minval([sch%fA, sch%fD]) >= 0.0_wp) then
+          if (any(fr > 1.0_wp + slack)) return
+       end if
+       good = gas_mech_stable(par, exl, v)
+       return
+    end if
     den3 = Zh + 2.0_wp * y_gas(1) * chi1h * S13 * DELTAc
     den2 = Zh + 2.0_wp * y_gas(1) * chi1h * S12A_ * DELTAc
     if (den3 == 0.0_wp .or. den2 == 0.0_wp) return
@@ -793,7 +967,7 @@ contains
        if (chi2h > 1.0_wp + slack) return
        if (chi3h > 1.0_wp + slack) return
     end if
-    good = .true.
+    good = gas_mech_stable(par, exl, v)
   end function gas_root_is_physical
 
   ! ------------------------------------------------------------------
@@ -815,12 +989,25 @@ contains
     integer, parameter :: cmax = 200
     integer :: it
     logical :: okst
+    logical :: sch_on
+    type(assoc_scheme_t) :: sch
+    complex(wp) :: ca, cd
 
     c = nan_wp()
     ok = .false.
     y1 = y_gas(1); y2 = y_gas(2); y3 = y_gas(3)
     call gas_assoc_state(par, Zh, y_gas, T, P, Bcap, DELTAc, S13, S12A_, okst)
     if (.not. okst) return
+    sch_on = .false.
+    if (associated(assoc_scheme_hook)) call assoc_scheme_hook(par, T, sch_on, sch)
+    if (sch_on) then
+       call asc_solve_all(cmplx(Zh, 0.0_wp, wp), [y2, y3], y1, &
+                          cmplx(DELTAc, 0.0_wp, wp), sch, ca, cd)
+       c = real(ca, wp)
+       ok = ieee_is_finite(c) .and. c > 0.0_wp
+       if (.not. ok) c = nan_wp()
+       return
+    end if
     u = 2.0_wp * y1 * DELTAc
     if (u <= 0.0_wp) then
        c = 1.0_wp                      ! no water-water association
@@ -908,6 +1095,10 @@ contains
     real(wp) :: eta, g_eta, dg_deta, delta, DELTAc, S12A_
     real(wp) :: chi3h, chi2h, assoc_sum
     real(wp) :: lnPHI1assoc, lnPHI2assoc, lnPHI3assoc
+    logical :: sch_on
+    type(assoc_scheme_t) :: sch
+    complex(wp) :: cd, sXA(2), sXD(2), sh, slnX(3)
+    real(wp) :: hr
 
     Zh = v(1); chi1h = v(2)
     y1 = y_gas(1); y2 = y_gas(2); y3 = y_gas(3)
@@ -949,6 +1140,24 @@ contains
     delta = (g_eta * par%kappaW) * (exp(par%epsW / T) - 1.0_wp)
     DELTAc = delta * P / par%R / T
     S12A_ = par%S12A
+    sch_on = .false.
+    if (associated(assoc_scheme_hook)) call assoc_scheme_hook(par, T, sch_on, sch)
+    if (sch_on) then
+       cd = asc_solve_donor(cmplx(chi1h, 0.0_wp, wp), cmplx(Zh, 0.0_wp, wp), [y2, y3], &
+                            y1, cmplx(DELTAc, 0.0_wp, wp), sch)
+       call asc_site_state(cmplx(chi1h, 0.0_wp, wp), cd, cmplx(Zh, 0.0_wp, wp), &
+                           [y1, y2, y3], cmplx(DELTAc, 0.0_wp, wp), sch, sXA, sXD, sh, slnX)
+       if (.not. (chi1h > 0.0_wp .and. real(cd, wp) > 0.0_wp .and. &
+                  all(real(sXA, wp) > 0.0_wp) .and. all(real(sXD, wp) > 0.0_wp))) then
+          lnphi = nan_wp()
+          return
+       end if
+       hr = real(sh, wp)
+       lnphi(1) = lnPHI1phys + real(slnX(1), wp) - cB1 * dg_deta / (8.0_wp * g_eta * Zh) * hr
+       lnphi(2) = lnPHI2phys + real(slnX(2), wp) - cB2 * dg_deta / (8.0_wp * g_eta * Zh) * hr
+       lnphi(3) = lnPHI3phys + real(slnX(3), wp) - cB3 * dg_deta / (8.0_wp * g_eta * Zh) * hr
+       return
+    end if
     chi3h = Zh / (Zh + 2.0_wp * y1 * chi1h * S13 * DELTAc)
     chi2h = Zh / (Zh + 2.0_wp * y1 * chi1h * S12A_ * DELTAc)
     ! Last line of defence: every chi below feeds a logarithm.  The
@@ -977,8 +1186,8 @@ contains
   pure function zw_liq_seed(T, P) result(z)
     real(wp), intent(in) :: T, P
     real(wp) :: z
-    ! Literal constants mirror the Python seed heuristic (NOT par%R).
-    z = P * 18.015e-6_wp / (8.314_wp * T)
+    ! Mirrors the Python seed heuristic (P * 18.015 cm3/mol / (R T)).
+    z = P * 18.015e-6_wp / (R_GAS * T)
   end function zw_liq_seed
 
   pure function aq_default_seed(T, P) result(v0)
@@ -1186,6 +1395,22 @@ contains
     if (.not. ok) r = nan_wp()
   end subroutine gas_nested_residual
 
+  ! Mechanical stability of a gas root v = [Zh, chi1h]: the determinant of
+  ! the 2x2 residual Jacobian is positive at a stable root and negative at
+  ! the unstable middle root of a three-root window (mirror of
+  ! lnphi._gas_mech_stable).
+  function gas_mech_stable(par, ex, v) result(good)
+    type(par_t), intent(in) :: par
+    type(rextra_t), intent(in) :: ex
+    real(wp), intent(in) :: v(2)
+    logical :: good
+    real(wp) :: Jm(2, 2), d
+    logical :: jok
+    call cs_jacobian(par, ex, gas_residual, 2, v, Jm, jok)
+    d = Jm(1, 1) * Jm(2, 2) - Jm(1, 2) * Jm(2, 1)
+    good = jok .and. ieee_is_finite(d) .and. d > 0.0_wp
+  end function gas_mech_stable
+
   subroutine gas_nested_root(par, ex, y_gas, T, P, v, ok)
     type(par_t), intent(in) :: par
     type(rextra_t), intent(in) :: ex
@@ -1242,6 +1467,7 @@ contains
        if (.not. okc) cycle
        vt = [mid, c]
        if (.not. gas_root_is_physical(par, vt, y_gas, T, P)) cycle
+       if (.not. gas_mech_stable(par, ex, vt)) cycle
        call gas_lnphi_evaluate(par, vt, y_gas, T, P, lnphi)
        g = y_gas(1) * lnphi(1) + y_gas(2) * lnphi(2) + y_gas(3) * lnphi(3)
        if (.not. ieee_is_finite(g)) cycle
@@ -1297,6 +1523,11 @@ contains
           call gas_accept_or_repair(par, ex, v, conv, y_gas, T, P, tol, maxiter)
           if (conv) exit
        end do
+    end if
+    ! A root on the unstable middle branch of a three-root window is
+    ! replaced by the stable root of lowest Gibbs energy.
+    if (conv) then
+       if (.not. gas_mech_stable(par, ex, v)) conv = .false.
     end if
     if (.not. conv) then
        ! Purely additive: reached only where the code above would have

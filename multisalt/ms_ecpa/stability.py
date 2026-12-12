@@ -15,8 +15,8 @@ unstable).  The reference vector ``d_i`` is built from the **gas-phase EoS
 evaluated at the partitioning-component feed composition** ``z``.  This
 choice does not favour either gas; it generalises the reference of Paper I
 (the CO₂-rich EoS at the feed composition), which assumed a single gas.
-A water-rich feed found stable is tested again against the brine at the feed
-composition (``BRINE_REFERENCE_FOR_WATER_RICH``).
+A water-rich feed found stable above the vapour pressure of water is tested
+again against the brine at the feed composition (``stability_flash``).
 See ``michelsen_tpd`` for the trial schedule.
 
 Jex 2024 acceleration is applied to the ``lnW`` step using the same
@@ -315,8 +315,12 @@ AQ_TRIAL_ON_FLASH_BASIS = True
 #: split is found only by the aqueous trials against the gas reference.  The
 #: second test can therefore add a split, but cannot remove one.
 #:
-#: Set False to recover the original test.
-BRINE_REFERENCE_FOR_WATER_RICH = True
+#: Off by default since version 1.2.0: :func:`stability_flash` now repeats
+#: the whole test with the aqueous reference (``reference="brine"``) for a
+#: water-rich feed above the vapour pressure of water that the first test
+#: reports stable.  That re-test reproduces the classification of this one on
+#: all 1,920 reference states.  Set True to add this second test as well.
+BRINE_REFERENCE_FOR_WATER_RICH = False
 
 #: Smallest feed water mole fraction (partitioning basis) for which the brine
 #: reference is considered.  The gas solubility in brine is below 0.1 in mole
@@ -723,6 +727,7 @@ def michelsen_tpd(
     maxiter=80,
     early_tpd=-0.5,
     trivial_w_atol=5e-3,
+    reference="gas",
 ):
     """Run the Michelsen TPD stability test of the multi-salt eCPA at one state.
 
@@ -748,12 +753,12 @@ def michelsen_tpd(
     used at the feed composition, and then at pure brine.  Absent components
     (``z_i = 0``) are excluded from the reference and from the trials.
 
-    A water-rich feed (``z_H2O >= WATER_RICH_Z_H2O``) found stable is tested
+    With ``BRINE_REFERENCE_FOR_WATER_RICH`` set (off by default), a
+    water-rich feed (``z_H2O >= WATER_RICH_Z_H2O``) found stable is tested
     again with the gas trials against the brine at the feed composition,
     ``d_i = ln(s z_i) + lnφ_aq_i(s z)`` with ``s`` the ion closure, when this
-    brine has the lower Gibbs energy.  Without this second test a brine with
-    more CO₂ than its saturation value but less than the salt-free value is
-    reported stable (see ``BRINE_REFERENCE_FOR_WATER_RICH``).
+    brine has the lower Gibbs energy.  By default :func:`stability_flash`
+    instead repeats the test with ``reference="brine"``.
 
     Parameters
     ----------
@@ -784,6 +789,14 @@ def michelsen_tpd(
         A converged trial whose composition lies within this distance of
         the feed (in every component) is the trivial solution and is not
         counted.
+    reference : {"gas", "brine"}
+        ``"gas"`` (default): the reference described above.  ``"brine"``:
+        the aqueous EoS with the ions at the feed, skipping the gas-side
+        attempt.  The gas-side reference has no ions and can take a
+        vapour-like root of a water-rich feed, so it misses gas-poor feeds
+        just above their bubble point.  :func:`stability_flash` runs this
+        second test when the first reports stable for a feed with
+        ``z_H2O >= 0.9`` above the vapour pressure of water.
 
     Returns
     -------
@@ -836,7 +849,10 @@ def michelsen_tpd(
     Z_hints = (1.0, Zh_B, max(Zh_B * 1.3, 2.0), 0.7, 0.5, max(B_mix*1.5, 0.4), 0.3)
     lnphi_ref = None
     last_exc = None
-    for Zh in Z_hints:
+    brine_ref = (reference == "brine")
+    if brine_ref:
+        last_exc = "brine reference requested"
+    for Zh in (() if brine_ref else Z_hints):
         try:
             cand = lnphi_gas(tuple(z_ref), T, P_Pa, Z_init=float(Zh))
             if all(np.isfinite(c) for c in cand):
@@ -862,7 +878,8 @@ def michelsen_tpd(
         try:
             lnphi_ref = lnphi_aq(x_aq_ref, mi, T, P_Pa)
             ref_side = "brine"
-            fallback_msg = f" [WARN: gas-side ref failed ({last_exc}); used aq ref]"
+            fallback_msg = (" [liquid reference]" if brine_ref else
+                            f" [WARN: gas-side ref failed ({last_exc}); used aq ref]")
         except Exception as exc2:
             # Step 2: pure-brine reference (no dissolved gas) — always has a
             # valid Newton solution regardless of z_CO2 / z_CH4 content.
@@ -1092,6 +1109,36 @@ def _is_real_split(fr, eps_beta=1e-4):
     return (eps_beta < b < 1.0 - eps_beta)
 
 
+def _psat_water_bar(T):
+    """Vapour pressure of pure water [bar], Wagner & Pruss (IAPWS 1992)
+    auxiliary equation; +inf above the critical temperature."""
+    Tc, pc = 647.096, 220.64
+    if T >= Tc:
+        return float("inf")
+    tau = 1.0 - T / Tc
+    s = (-7.85951783 * tau + 1.84408259 * tau**1.5 - 11.7866497 * tau**3
+         + 22.6807411 * tau**3.5 - 15.9618719 * tau**4 + 1.80122502 * tau**7.5)
+    return pc * float(np.exp(Tc / T * s))
+
+
+def _is_small_split(fr, eps_small=1e-10, eps_beta=1e-4, k_tol=1e-3):
+    """Converged split with 0 < beta <= eps_beta (or 1 - eps_beta <= beta < 1),
+    distinct phases (some |K - 1| > k_tol) and the phases in their places."""
+    if fr is None or not getattr(fr, "converged", False):
+        return False
+    b = float(fr.beta)
+    if not np.isfinite(b):
+        return False
+    if not ((eps_small < b <= eps_beta) or (1.0 - eps_beta <= b < 1.0 - eps_small)):
+        return False
+    x = np.asarray(fr.x_aq, float)
+    y = np.asarray(fr.y_gas, float)
+    m = (x > 0) & (y > 0)
+    if not np.any(m) or np.max(np.abs(y[m] / x[m] - 1.0)) <= k_tol:
+        return False
+    return not _is_phase_swapped(fr)
+
+
 def _is_phase_swapped(fr):
     """Detect a flash result whose phase labels are inverted: the kernel
     converged to a valid split but the "aqueous"-side EoS solution lives
@@ -1264,6 +1311,31 @@ def stability_flash(
     t_flash_ms = 0.0
 
     attempts: List[str] = [f"stability: {stab.message}"]
+
+    # ── Liquid re-test (2026-10-04) ───────────────────────────────────
+    # The published reference fugacities come from the ion-free gas EoS,
+    # which can take a vapour-like root of a water-rich feed and ignores the
+    # ions: gas-poor feeds just above their bubble point (brines, and
+    # salt-free water, e.g. 0.2 % CH4 at 423 K and 10-27 bar) come out
+    # stable. Only when the published test says stable, for a gas-poor feed
+    # (z_H2O >= 0.9) above the vapour pressure of water, repeat it with the
+    # liquid reference (aqueous EoS with the ions at the feed); if that finds
+    # the feed unstable, go on to the flash attempts with it. The liquid
+    # reference does not exist elsewhere, e.g. for superheated feeds at 600 K
+    # and a few bar, where it gives meaningless TPD values (Paper III grid).
+    if (stab.tpd_min > tpd_threshold
+            and float(np.asarray(z, float)[0]) >= 0.9
+            and float(P) > _psat_water_bar(float(T))):
+        _t0 = time.perf_counter()
+        try:
+            stab_b = michelsen_tpd(z, mi, T, P, reference="brine", **stab_kw)
+        except Exception as exc:
+            stab_b = None
+            attempts.append(f"liquid re-test: exception {exc}")
+        t_stab_ms += (time.perf_counter() - _t0) * 1000.0
+        if stab_b is not None and stab_b.tpd_min <= tpd_threshold:
+            attempts.append(f"liquid re-test: {stab_b.message}")
+            stab = stab_b
 
     # ── Hard guard: tpd above the hard threshold ⇒ single-phase ────────
     if stab.tpd_min > tpd_threshold:
@@ -1618,6 +1690,30 @@ def stability_flash(
     # honest classification: numerically the feed has no resolvable
     # second phase, so report phase=1 and surface the degenerate fr for
     # downstream diagnostics.
+    # A converged split whose gas fraction is below the eps_beta of
+    # _is_real_split is still a split when the feed is unstable (tpd_min at or
+    # below the hard threshold) and the phases differ: gas-poor feeds just
+    # above their bubble point have beta of 1e-5 to 1e-3 (2026-10-04).
+    if last_degenerate_fr is not None and stab.tpd_min <= tpd_threshold \
+            and _is_small_split(last_degenerate_fr):
+        attempts.append(f"small split accepted: beta={float(last_degenerate_fr.beta):.3g}")
+        return StabilityFlashResult(
+            phases=2,
+            tpd_min=float(stab.tpd_min),
+            stable=False,
+            flash_result=last_degenerate_fr,
+            stability=stab,
+            attempts=attempts,
+            route=11,
+            message=f"two-phase (small split, beta={float(last_degenerate_fr.beta):.3g})",
+            T=float(T), P=float(P),
+            z=tuple(float(zi) for zi in z),
+            mi=tuple(float(m) for m in mi),
+            t_stab_ms=float(t_stab_ms),
+            t_flash_ms=float(t_flash_ms),
+            t_total_ms=float((time.perf_counter() - t_start) * 1000.0),
+        )
+
     if last_degenerate_fr is not None:
         b_deg = float(last_degenerate_fr.beta)
         return StabilityFlashResult(

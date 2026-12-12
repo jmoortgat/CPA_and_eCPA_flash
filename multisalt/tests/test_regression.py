@@ -38,6 +38,15 @@ NOT affected: `paper1_config` pins Mw back to 0.018 for the duration of
 apply_paper1(), and tests/test_paper1_config.py is bit-identical across
 this change.
 
+RE-ANCHORING (version 1.2.0, exact constants): the library moved from the
+rounded constants of Papers I-III (R 8.314, N_A 6.02e23, k_B 1.38e-23,
+e 1.6e-19, eps_0 8.854e-12, M_CH4 0.016, M_CO2 0.044) to the exact SI values
+and the IUPAC molar masses. The gas-phase densities rho_h move with the gas
+molar masses (+0.02 to +0.26 %; +0.27 % is the CH4 molar-mass change itself),
+mc by -0.06 to -0.17 %, eps_r in case A by -0.03 % and xs in case E by
++0.1 %. Both solvers agree on the new values. The rounded-constant anchors
+hold at git tag v1.1.0.
+
 Run directly:   python tests/test_regression.py
 Or with pytest: pytest tests/
 """
@@ -50,35 +59,35 @@ from ms_ecpa import solve_elv  # noqa: E402
 
 # Each case: inputs + expected printed outputs from the ORIGINAL script.
 CASES = [
-    dict(name="A: 323K 500bar YC=0.8 mixed brine",  # re-anchored 4f7fbf7
+    dict(name="A: 323K 500bar YC=0.8 mixed brine",  # re-anchored 4f7fbf7, 1.2.0
          T=323, P=500, YC=0.8, mi=[1, 2, 0.6, 0.2, 0.2, 0.2],
          salinity=4.20, ws=12.60, xs=6.93,
-         Zw=0.3805, rho_w=1104.10, eps_r=55.42, mh=0.0393, mc=0.8314,
-         Zh=0.9028, rho_h=790.29, xw_g=0.3896, xh_g=19.9221, xc_g=79.6883,
+         Zw=0.3805, rho_w=1104.10, eps_r=55.40, mh=0.0393, mc=0.8300,
+         Zh=0.9028, rho_h=790.60, xw_g=0.3896, xh_g=19.9221, xc_g=79.6883,
          f_h2o=0.1532, f_ch4=124.0502, f_co2=120.3425),
-    dict(name="B: 350K 100bar YC=1 (pure CO2-H2O)",
+    dict(name="B: 350K 100bar YC=1 (pure CO2-H2O)",  # re-anchored 1.2.0
          T=350, P=100, YC=1, mi=[0, 0, 0, 0, 0, 0],
          salinity=0.00, ws=0.00, xs=0.00,
-         Zw=0.0649, rho_w=976.69, eps_r=58.80, mh=0.0000, mc=0.9063,
+         Zw=0.0649, rho_w=976.69, eps_r=58.80, mh=0.0000, mc=0.9055,
          Zh=0.6778, rho_h=222.05, xw_g=0.7754, xh_g=0.0000, xc_g=99.2246,
          f_h2o=0.4243, f_ch4=0.0000, f_co2=73.8011),
-    dict(name="C: 350K 100bar YC=0 (pure CH4-H2O)",
+    dict(name="C: 350K 100bar YC=0 (pure CH4-H2O)",  # re-anchored 1.2.0
          T=350, P=100, YC=0, mi=[0, 0, 0, 0, 0, 0],
          salinity=0.00, ws=0.00, xs=0.00,
          Zw=0.0638, rho_w=970.04, eps_r=61.06, mh=0.0710, mc=0.0000,
-         Zh=0.9431, rho_h=58.34, xw_g=0.5091, xh_g=99.4909, xc_g=0.0000,
+         Zh=0.9431, rho_h=58.49, xw_g=0.5091, xh_g=99.4909, xc_g=0.0000,
          f_h2o=0.4301, f_ch4=92.6764, f_co2=0.0000),
-    dict(name="D: 400K 300bar YC=0.5 NaCl 2m",
+    dict(name="D: 400K 300bar YC=0.5 NaCl 2m",  # re-anchored 1.2.0
          T=400, P=300, YC=0.5, mi=[2, 2, 0, 0, 0, 0],
          salinity=4.00, ws=10.28, xs=6.66,
-         Zw=0.1936, rho_w=1009.43, eps_r=39.08, mh=0.0583, mc=0.4620,
-         Zh=0.9236, rho_h=290.75, xw_g=1.9454, xh_g=49.0273, xc_g=49.0273,
+         Zw=0.1936, rho_w=1009.43, eps_r=39.08, mh=0.0583, mc=0.4613,
+         Zh=0.9236, rho_h=290.98, xw_g=1.9454, xh_g=49.0273, xc_g=49.0273,
          f_h2o=2.5516, f_ch4=151.5458, f_co2=100.6419),
-    dict(name="E: 300K 600bar YC=1 CaCl2 1m",  # re-anchored 4f7fbf7
+    dict(name="E: 300K 600bar YC=1 CaCl2 1m",  # re-anchored 4f7fbf7, 1.2.0
          T=300, P=600, YC=1, mi=[0, 2, 0, 1, 0, 0],
-         salinity=3.00, ws=9.50, xs=5.01,
-         Zw=0.4737, rho_w=1104.65, eps_r=65.31, mh=0.0000, mc=1.2933,
-         Zh=0.9688, rho_h=1091.80, xw_g=0.1153, xh_g=0.0000, xc_g=99.8847,
+         salinity=3.00, ws=9.50, xs=5.02,
+         Zw=0.4737, rho_w=1104.65, eps_r=65.31, mh=0.0000, mc=1.2923,
+         Zh=0.9688, rho_h=1092.03, xw_g=0.1153, xh_g=0.0000, xc_g=99.8847,
          f_h2o=0.0497, f_ch4=0.0000, f_co2=124.4205),
 ]
 

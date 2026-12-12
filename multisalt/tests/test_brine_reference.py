@@ -1,10 +1,13 @@
 """Stability of water-rich brine feeds near the CO2 saturation of the brine.
 
-The gas-side reference of ``michelsen_tpd`` has no ions, so without the
-second test against the brine reference (``BRINE_REFERENCE_FOR_WATER_RICH``)
-a brine with more CO2 than its saturation value but less than the salt-free
-saturation value is reported single-phase.  Each case below was reported
-single-phase before the brine reference was added.
+The gas-side reference of ``michelsen_tpd`` has no ions, so a brine with more
+CO2 than its saturation value but less than the salt-free saturation value is
+reported single-phase by that test alone.  ``stability_flash`` therefore
+repeats the test with the aqueous reference (``reference="brine"``) for a
+water-rich feed above the vapour pressure of water that the first test reports
+stable.  The second test of ``michelsen_tpd`` itself
+(``BRINE_REFERENCE_FOR_WATER_RICH``, off by default) finds the same splits.
+Each case below was reported single-phase before either test was added.
 """
 import sys
 from pathlib import Path
@@ -38,6 +41,11 @@ def _feed(zc):
     return np.array([1.0 - zc, 0.0, zc])
 
 
+def _no_liquid_retest(monkeypatch):
+    # the liquid re-test runs only above the vapour pressure of water
+    monkeypatch.setattr(stability, "_psat_water_bar", lambda T: float("inf"))
+
+
 @pytest.mark.parametrize("T,P,m,factor", CASES)
 def test_supersaturated_brine_splits(T, P, m, factor):
     mi = np.array([m, m, 0.0, 0.0, 0.0, 0.0])
@@ -59,10 +67,23 @@ def test_undersaturated_brine_single_phase(T, P, m, factor):
     assert r.phases == 1
 
 
-def test_original_reference_misses_split(monkeypatch):
+@pytest.mark.parametrize("T,P,m,factor", CASES)
+def test_second_test_in_michelsen_tpd_splits(monkeypatch, T, P, m, factor):
+    mi = np.array([m, m, 0.0, 0.0, 0.0, 0.0])
+    zsat = _saturation(T, P, mi)
+    _no_liquid_retest(monkeypatch)
+    monkeypatch.setattr(stability, "BRINE_REFERENCE_FOR_WATER_RICH", True)
+    r = stability_flash(T, P, _feed(factor * zsat), mi)
+    assert r.phases == 2
+    x = np.asarray(r.flash_result.x_aq, dtype=float)
+    assert x[2] / x.sum() == pytest.approx(zsat, rel=1e-6)
+
+
+def test_gas_reference_alone_misses_split(monkeypatch):
     T, P, m, factor = CASES[0]
     mi = np.array([m, m, 0.0, 0.0, 0.0, 0.0])
     zsat = _saturation(T, P, mi)
+    _no_liquid_retest(monkeypatch)
     monkeypatch.setattr(stability, "BRINE_REFERENCE_FOR_WATER_RICH", False)
     r = stability_flash(T, P, _feed(factor * zsat), mi)
     assert r.phases == 1

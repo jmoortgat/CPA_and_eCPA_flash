@@ -32,8 +32,10 @@ module ecpa_capi
   use ecpa_stability, only: stabres_t, stabflash_t, stability_flash, &
        michelsen_tpd
   use ecpa_newton, only: nan_wp
-  use ecpa_colligative, only: phi_osm_total, rho_brine, psat_brine, &
+  use ecpa_colligative, only: phi_osm_total, rho_brine, psat_brine, psat_brine_mi, &
        A_r, ln_f_w, solve_v_liquid
+  use ecpa_transfer, only: SLOT_SIZE, transfer_bind, transfer_restore, transfer_solve, &
+       transfer_domain
   implicit none
   private
 
@@ -576,5 +578,141 @@ contains
        rc = 1
     end if
   end function ecpa_psat_brine
+
+  ! Brine vapour (bubble) pressure [bar] at T [K] for any composition of the six
+  ! ions mi = [Na, Cl, K, Ca, Mg, SO4] [mol/kg water]; otherwise as ecpa_psat_brine
+  ! (which is this function at mi = [m, m, 0, 0, 0, 0], bit for bit).
+  function ecpa_psat_brine_mi(h, T, mi, p0_Pa, lo_fac, hi_fac, Pbar) &
+       bind(c, name='ecpa_psat_brine_mi') result(rc)
+    type(c_ptr), value :: h
+    real(c_double), value :: T, p0_Pa, lo_fac, hi_fac
+    real(c_double), intent(in) :: mi(6)
+    real(c_double), intent(out) :: Pbar
+    integer(c_int) :: rc
+    type(ctx_t), pointer :: ctx
+    real(wp) :: p
+    if (.not. c_associated(h)) then
+       rc = -1
+       return
+    end if
+    call c_f_pointer(h, ctx)
+    if (lo_fac > 0.0_c_double .and. hi_fac > 0.0_c_double) then
+       p = psat_brine_mi(ctx%par, real(T, wp), real(mi, wp), real(p0_Pa, wp), &
+                         lo_fac=real(lo_fac, wp), hi_fac=real(hi_fac, wp))
+    else
+       p = psat_brine_mi(ctx%par, real(T, wp), real(mi, wp), real(p0_Pa, wp))
+    end if
+    Pbar = p
+    if (p == p) then
+       rc = 0
+    else
+       rc = 1
+    end if
+  end function ecpa_psat_brine_mi
+
+  ! ------------------------------------------------------------------
+  ! Transfer gases (ecpa_transfer.f90).  gas: 1 N2, 2 H2, 3 C2H6, 4 C3H8;
+  ! cubic: 0 SRK, 1 PR.  kij: NULL = published, else 3 values; s_nacl, s_k < 0 =
+  ! published.  saved: NULL or a buffer of ecpa_transfer_slot_size() doubles.
+  ! ------------------------------------------------------------------
+  function ecpa_transfer_slot_size() bind(c, name='ecpa_transfer_slot_size') result(n)
+    integer(c_int) :: n
+    n = int(SLOT_SIZE, c_int)
+  end function ecpa_transfer_slot_size
+
+  subroutine read_overrides(kij, have, k)
+    type(c_ptr), value :: kij
+    logical, intent(out) :: have
+    real(wp), intent(out) :: k(3)
+    real(c_double), pointer :: kp(:)
+    have = c_associated(kij)
+    k = 0.0_wp
+    if (have) then
+       call c_f_pointer(kij, kp, [3])
+       k = real(kp, wp)
+    end if
+  end subroutine read_overrides
+
+  ! rc 0; 4 = bad gas code; 5 = bad cubic code
+  function ecpa_transfer_bind(h, gas, T, cubic, kij, s_nacl, s_k, saved) &
+       bind(c, name='ecpa_transfer_bind') result(rc)
+    type(c_ptr), value :: h, kij, saved
+    integer(c_int), value :: gas, cubic
+    real(c_double), value :: T, s_nacl, s_k
+    integer(c_int) :: rc
+    type(ctx_t), pointer :: ctx
+    real(c_double), pointer :: sp(:)
+    real(wp) :: k(3), buf(SLOT_SIZE)
+    logical :: have
+    if (.not. c_associated(h)) then
+       rc = -1; return
+    end if
+    if (gas < 1 .or. gas > 4) then
+       rc = 4; return
+    end if
+    if (cubic /= 0 .and. cubic /= 1) then
+       rc = 5; return
+    end if
+    call c_f_pointer(h, ctx)
+    call read_overrides(kij, have, k)
+    call transfer_bind(ctx%par, int(gas), real(T, wp), int(cubic), have, k, &
+                       real(s_nacl, wp), real(s_k, wp), buf)
+    if (c_associated(saved)) then
+       call c_f_pointer(saved, sp, [SLOT_SIZE])
+       sp = buf
+    end if
+    rc = 0
+  end function ecpa_transfer_bind
+
+  function ecpa_transfer_restore(h, saved) bind(c, name='ecpa_transfer_restore') result(rc)
+    type(c_ptr), value :: h
+    real(c_double), intent(in) :: saved(*)
+    integer(c_int) :: rc
+    type(ctx_t), pointer :: ctx
+    if (.not. c_associated(h)) then
+       rc = -1; return
+    end if
+    call c_f_pointer(h, ctx)
+    call transfer_restore(ctx%par, real(saved(1:SLOT_SIZE), wp))
+    rc = 0
+  end function ecpa_transfer_restore
+
+  ! Bind, solve (published route), restore.  rc 0 = solved; 1 = unsolved; 3 = brine
+  ! outside the validated domain; 4 / 5 = bad gas / cubic code.
+  function ecpa_transfer_solve(h, gas, T, Pbar, mi, cubic, kij, s_nacl, s_k, &
+                               molality, y_h2o) bind(c, name='ecpa_transfer_solve') result(rc)
+    type(c_ptr), value :: h, kij
+    integer(c_int), value :: gas, cubic
+    real(c_double), value :: T, Pbar, s_nacl, s_k
+    real(c_double), intent(in) :: mi(6)
+    real(c_double), intent(out) :: molality, y_h2o
+    integer(c_int) :: rc
+    type(ctx_t), pointer :: ctx
+    real(wp) :: k(3), buf(SLOT_SIZE), m_na, m, y
+    logical :: have, ok
+    integer :: ierr
+    molality = nan_wp(); y_h2o = nan_wp()
+    if (.not. c_associated(h)) then
+       rc = -1; return
+    end if
+    if (cubic /= 0 .and. cubic /= 1) then
+       rc = 5; return
+    end if
+    call transfer_domain(int(gas), real(mi, wp), m_na, ierr)
+    if (ierr /= 0) then
+       rc = int(ierr, c_int); return
+    end if
+    call c_f_pointer(h, ctx)
+    call read_overrides(kij, have, k)
+    call transfer_bind(ctx%par, int(gas), real(T, wp), int(cubic), have, k, &
+                       real(s_nacl, wp), real(s_k, wp), buf)
+    call transfer_solve(ctx%par, int(gas), real(T, wp), real(Pbar, wp), real(mi, wp), m, y, ok)
+    call transfer_restore(ctx%par, buf)
+    if (ok) then
+       molality = m; y_h2o = y; rc = 0
+    else
+       rc = 1
+    end if
+  end function ecpa_transfer_solve
 
 end module ecpa_capi

@@ -20,6 +20,7 @@ module ecpa_params
   use ecpa_kinds, only: wp
   implicit none
   private
+  public :: rbi_t, pen_t
   public :: par_t, set_param, get_param, read_par_file, param_count, &
             ext_param_lookup, ext_lookup_iface, EXT_SLOTS
 
@@ -58,6 +59,9 @@ module ecpa_params
      real(wp) :: Zi(6) = 0, poli(6) = 0, MMi(6) = 0
      real(wp) :: A_U2i(6) = 0, B_U2i(6) = 0, A_U3i(6) = 0, B_U3i(6) = 0
      real(wp) :: A_Peni(6) = 0, B_Peni(6) = 0
+     ! temperature laws of the ion Born radius and volume shift (ms-eCPA+ divalent-brine
+     ! extension; all zero = the published model, bit for bit -- see rbi_t, pen_t)
+     real(wp) :: born_b1(6) = 0, born_b2(6) = 0, C_Peni(6) = 0
      integer  :: U2i_form(6) = 0, U3i_form(6) = 0
      real(wp) :: U2i_quad_Uref(6) = 0, U2i_quad_Talfa(6) = 1.0_wp
      real(wp) :: U2i_quad_alfa(6) = 0
@@ -91,7 +95,7 @@ module ecpa_params
   ! read_par_file checks a loaded file against it.  A new quantity
   ! added to par_t is added here and to set_param/get_param.
   ! ------------------------------------------------------------------
-  integer, parameter :: NPAR = 73
+  integer, parameter :: NPAR = 76
   character(len=24), parameter :: PARAM_NAMES(NPAR) = &
        [character(len=24) :: &
         'R', 'Na', 'kb', &
@@ -118,7 +122,8 @@ module ecpa_params
         'B_U3i', 'A_Peni', 'B_Peni', &
         'U2i_form', 'U3i_form', 'U2i_quad_Uref', &
         'U2i_quad_Talfa', 'U2i_quad_alfa', 'U3i_quad_Uref', &
-        'U3i_quad_Talfa', 'U3i_quad_alfa', 'Uref_ii']
+        'U3i_quad_Talfa', 'U3i_quad_alfa', 'Uref_ii', &
+        'born_b1', 'born_b2', 'C_Peni']
   ! values per name, in the same order as PARAM_NAMES
   integer, parameter :: PARAM_LENS(NPAR) = &
        [ &
@@ -128,14 +133,14 @@ module ecpa_params
         1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 3, 6, &
         6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, &
         6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, &
-        36]
+        36, 6, 6, 6]
 
   ! Names a .par file may legitimately leave out.  MCR1_CROSS_ENERGY
   ! selects the m-CR1 cross-association ENERGY rule; its 0 default is
   ! the Papers I-III form, and fortran/tools/gen_params.py does not
   ! write it.  Every other name must appear in the file.
-  character(len=24), parameter :: OPTIONAL_NAMES(1) = &
-       [character(len=24) :: 'MCR1_CROSS_ENERGY']
+  character(len=24), parameter :: OPTIONAL_NAMES(4) = &
+       [character(len=24) :: 'MCR1_CROSS_ENERGY', 'born_b1', 'born_b2', 'C_Peni']
 
 contains
 
@@ -250,6 +255,9 @@ contains
     case ('U3i_quad_Talfa'); par%U3i_quad_Talfa = vals(1:6)
     case ('U3i_quad_alfa');  par%U3i_quad_alfa = vals(1:6)
     case ('Uref_ii'); par%Uref_ii = reshape(vals(1:36), [6, 6], order=[2, 1])
+    case ('born_b1'); par%born_b1 = vals(1:6)
+    case ('born_b2'); par%born_b2 = vals(1:6)
+    case ('C_Peni');  par%C_Peni = vals(1:6)
     case ('omega_wilson'); par%omega_wilson = vals(1:3)
     case default
        ierr = 1
@@ -362,6 +370,9 @@ contains
     case ('U3i_quad_Talfa'); tmp(1:6) = par%U3i_quad_Talfa
     case ('U3i_quad_alfa');  tmp(1:6) = par%U3i_quad_alfa
     case ('Uref_ii'); tmp(1:36) = reshape(transpose(par%Uref_ii), [36])
+    case ('born_b1'); tmp(1:6) = par%born_b1
+    case ('born_b2'); tmp(1:6) = par%born_b2
+    case ('C_Peni');  tmp(1:6) = par%C_Peni
     case ('omega_wilson'); tmp(1:3) = par%omega_wilson
     case default
        ierr = 1; nv = 0
@@ -494,5 +505,35 @@ contains
        end if
     end do
   end subroutine count_tokens
+
+
+  ! Born radius of each ion at temperature T [m]:
+  !   Rbi * (1 + born_b1 * x + born_b2 * x**2),  x = (T - 298.15) / 100.
+  ! A polynomial, so smooth at every T (caloric properties need the first and second
+  ! T-derivatives).  With born_b1 = born_b2 = 0 (the default) it returns Rbi itself.
+  pure function rbi_t(par, T) result(r)
+    type(par_t), intent(in) :: par
+    real(wp), intent(in) :: T
+    real(wp) :: r(6), x
+    if (all(par%born_b1 == 0.0_wp) .and. all(par%born_b2 == 0.0_wp)) then
+       r = par%Rbi
+       return
+    end if
+    x = (T - 298.15_wp) / 100.0_wp
+    r = par%Rbi * (1.0_wp + (par%born_b1 + par%born_b2 * x) * x)
+  end function rbi_t
+
+  ! Peneloux volume shift of each ion at temperature T [m3/mol]:
+  !   (A_Peni*T/Tc1 + B_Peni)*1e-6 + C_Peni*(T/Tc1 - 298.15/Tc1)**2 * 1e-6.
+  ! With C_Peni = 0 (the default) it is the published expression, bit for bit.
+  pure function pen_t(par, T) result(p)
+    type(par_t), intent(in) :: par
+    real(wp), intent(in) :: T
+    real(wp) :: p(6), y
+    p = (par%A_Peni * T / par%Tc1 + par%B_Peni) * 1.0e-6_wp
+    if (all(par%C_Peni == 0.0_wp)) return
+    y = T / par%Tc1 - 298.15_wp / par%Tc1
+    p = p + par%C_Peni * y * y * 1.0e-6_wp
+  end function pen_t
 
 end module ecpa_params

@@ -182,7 +182,7 @@ def _solve_gas_kernel(w, T, P_Pa, v_warm, *, dense=False):
 def _solve_aq_kernel(x_aq, mi_aq, T, P_Pa, v_warm):
     """Inner Newton on the aqueous kernel (warm-started); returns (v, lnphi)."""
     x_aq = np.asarray(x_aq, dtype=float)
-    _Zw_liq = float(P_Pa) * 18.015e-6 / (8.314 * float(T))
+    _Zw_liq = float(P_Pa) * 18.015e-6 / (R * float(T))
     seeds = []
     if v_warm[0] is not None:
         seeds.append(np.asarray(v_warm[0], dtype=float).copy())

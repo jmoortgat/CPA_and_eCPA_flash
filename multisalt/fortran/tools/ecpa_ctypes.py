@@ -174,6 +174,11 @@ class Engine:
         L.ecpa_psat_brine.argtypes = [
             ct.c_void_p, ct.c_double, ct.c_double, ct.c_double,
             ct.c_double, ct.c_double, ct.POINTER(ct.c_double)]
+        if hasattr(L, "ecpa_psat_brine_mi"):     # six-ion route (absent in older builds)
+            L.ecpa_psat_brine_mi.restype = ct.c_int
+            L.ecpa_psat_brine_mi.argtypes = [
+                ct.c_void_p, ct.c_double, ct.POINTER(ct.c_double), ct.c_double,
+                ct.c_double, ct.c_double, ct.POINTER(ct.c_double)]
 
         self.h = L.ecpa_create()
         if not self.h:
@@ -307,6 +312,20 @@ class Engine:
         out = ct.c_double(0.0)
         rc = self.lib.ecpa_psat_brine(
             self.h, float(T_K), float(m), float(p0_Pa),
+            -1.0 if lo_fac is None else float(lo_fac),
+            -1.0 if hi_fac is None else float(hi_fac), ct.byref(out))
+        if rc != 0:
+            return float("nan")
+        return out.value
+
+    def psat_brine_mi(self, T_K, mi, p0_Pa, lo_fac=None, hi_fac=None):
+        """Brine bubble pressure [bar] for any composition of the six ions
+        mi = [Na, Cl, K, Ca, Mg, SO4] [mol/kg water], x_w = 1/(1 + Mw*sum(mi)).
+        psat_brine(T, m, p0) equals psat_brine_mi(T, [m, m, 0, 0, 0, 0], p0)
+        bit for bit.  NaN when no root is bracketed."""
+        out = ct.c_double(0.0)
+        rc = self.lib.ecpa_psat_brine_mi(
+            self.h, float(T_K), _dv(mi, 6), float(p0_Pa),
             -1.0 if lo_fac is None else float(lo_fac),
             -1.0 if hi_fac is None else float(hi_fac), ct.byref(out))
         if rc != 0:

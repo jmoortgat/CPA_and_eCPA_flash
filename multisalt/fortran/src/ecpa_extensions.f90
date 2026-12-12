@@ -22,6 +22,12 @@
 ! coll_dielectric_hook(par, n, V, T, r_d, w)
 ! coll_helmholtz_hook(par, n, V, T, active, A)
 !     the same modifications for the total-mole colligative assembly.
+! assoc_scheme_hook(par, T, active, sch)
+!     gas association scheme at temperature T (mirrors
+!     extensions.association_scheme): site counts nA/nD and water
+!     cross-strength multipliers fA/fD of the gas slots (1 = CH4,
+!     2 = CO2). active = .false. keeps the production four-site scheme
+!     and the unchanged code path.
 module ecpa_extensions
   use ecpa_kinds, only: wp
   use ecpa_params, only: par_t
@@ -30,7 +36,8 @@ module ecpa_extensions
   public :: aq_terms_t, aq_terms_hook, aq_seeds_hook, &
             coll_dielectric_hook, coll_helmholtz_hook, MAX_EXTRA_SEEDS, &
             aq_terms_iface, aq_seeds_iface, coll_dielectric_iface, &
-            coll_helmholtz_iface
+            coll_helmholtz_iface, assoc_scheme_t, assoc_scheme_hook, &
+            assoc_scheme_iface
 
   integer, parameter :: MAX_EXTRA_SEEDS = 8
 
@@ -40,6 +47,11 @@ module ecpa_extensions
      complex(wp) :: Z = (0.0_wp, 0.0_wp)
      complex(wp) :: lnphi(3) = (0.0_wp, 0.0_wp)
   end type aq_terms_t
+
+  type :: assoc_scheme_t
+     real(wp) :: nA(2) = 0.0_wp, nD(2) = 0.0_wp
+     real(wp) :: fA(2) = 0.0_wp, fD(2) = 0.0_wp
+  end type assoc_scheme_t
 
   abstract interface
      subroutine aq_terms_iface(par, T, rho, x1w, x2w, x3w, xiw, active, terms)
@@ -70,11 +82,19 @@ module ecpa_extensions
        logical, intent(out) :: active
        real(wp), intent(out) :: A
      end subroutine coll_helmholtz_iface
+     subroutine assoc_scheme_iface(par, T, active, sch)
+       import :: wp, par_t, assoc_scheme_t
+       type(par_t), intent(in) :: par
+       real(wp), intent(in) :: T
+       logical, intent(out) :: active
+       type(assoc_scheme_t), intent(out) :: sch
+     end subroutine assoc_scheme_iface
   end interface
 
   procedure(aq_terms_iface), pointer :: aq_terms_hook => null()
   procedure(aq_seeds_iface), pointer :: aq_seeds_hook => null()
   procedure(coll_dielectric_iface), pointer :: coll_dielectric_hook => null()
   procedure(coll_helmholtz_iface), pointer :: coll_helmholtz_hook => null()
+  procedure(assoc_scheme_iface), pointer :: assoc_scheme_hook => null()
 
 end module ecpa_extensions

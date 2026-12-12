@@ -120,11 +120,18 @@ The stability test of the published code compares trial phases with the gas-side
 equation of state at the feed composition, which has no ions. For a brine feed
 the gas trials therefore did not depend on salinity. A brine with more dissolved
 CO2 than its saturation value, but less than the salt-free saturation value, was
-reported single-phase. The released code tests such a feed again against the
-brine at the feed composition (`BRINE_REFERENCE_FOR_WATER_RICH` in
-`ms_ecpa/stability.py`); setting it to False recovers the published test.
+reported single-phase.
 
-No published number changes:
+Since version 1.2.0, `stability_flash` repeats the test with the aqueous
+reference (with the ions) for a feed with z_H2O >= 0.9 above the vapour
+pressure of water that the first test reports stable. Version 1.1.0 instead
+repeated it inside `michelsen_tpd` with the gas trials against the brine at
+the feed composition; that test is still available
+(`BRINE_REFERENCE_FOR_WATER_RICH` in `ms_ecpa/stability.py`, now False by
+default). The two give the same number of phases at all 1,920 states in
+`reproduce/reference_states.json`.
+
+With version 1.1.0, no published number changed:
 
 * The flash grid of Paper III has z_H2O <= 0.75. The second test applies only
   for z_H2O >= 0.9.
@@ -138,3 +145,34 @@ No published number changes:
   523.15 K, 500 bar, 1 mol/kg MgSO4 and z_CO2 = 0.05 (saturation 0.0449) the
   published test gives one phase and the released test a split with a gas
   fraction of 0.008.
+
+## Version 1.2.0: constants and gas-phase roots
+
+Version 1.2.0 changes two parts of the kernel. Version 1.1.0 (git tag
+`v1.1.0`, and the `ecpa-flash` 1.1.0 package) gives the results of Papers II
+and III as described above.
+
+* **Constants.** Papers I-III used R = 8.314 J/(mol K), N_A = 6.02e23,
+  k_B = 1.38e-23 J/K, e = 1.6e-19 C, eps_0 = 8.854e-12 F/m and the molar
+  masses 0.016 (CH4) and 0.044 (CO2) kg/mol. Version 1.2.0 uses the exact SI
+  values of N_A, k_B and e, R = N_A k_B, the CODATA 2018 value of eps_0 and
+  the IUPAC molar masses of CH4 and CO2. The reduced parameters of the
+  papers (Gamma = a0/(R b), U/R, sigma) are unchanged; the SI values derived
+  from them change with the constants.
+* **Gas-phase roots.** Inside the near-critical region of CO2 (about
+  274-312 K and 45-85 bar, CO2-rich compositions) the gas-phase equation can
+  have three roots. The middle root has dP/dV > 0 and is not a stable state;
+  version 1.1.0 could return it. Version 1.2.0 rejects it, in Python and in
+  Fortran, and the solver then returns the stable root.
+
+At the 1,920 states of `reproduce/reference_states.json` (recomputed with
+version 1.2.0), no state changes its number of phases. Among the converged
+two-phase states, the median relative change is 0.13 % for the CH4 mole
+fraction and 0.09 % for the CO2 mole fraction in the aqueous phase. No
+aqueous-phase mole fraction changes by more than 0.35 %, and no gas-phase
+mole fraction by more than 0.6 %. The phase fraction changes by more
+than 1 % at seven states, each a feed just above its saturation value, where
+a small change of solubility gives a larger relative change of the gas
+fraction (at most 19 %, for a gas fraction of 0.0008). Six states at 275 K
+and 500-2000 bar in concentrated brines, at which the flash does not converge
+with either version, also change.

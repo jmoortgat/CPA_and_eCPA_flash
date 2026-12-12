@@ -46,6 +46,7 @@ pilot_studies/**/*.png
 # them with `make figures-force` after any change to the model or the data.
 !data/**/*.parquet
 !tests/baselines/*.parquet
+!tests/baselines/*.npz
 !/results_cache/
 /results_cache/*
 !/results_cache/fig_*_data.parquet

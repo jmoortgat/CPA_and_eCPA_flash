@@ -107,7 +107,12 @@ ifdef INTEL
   FFLAGS ?= -O3 -stand f08 -fpp -fPIC -fp-model strict
   MODFLAG := -module
 else
-  FFLAGS ?= -O2 -std=f2008 -fPIC -Wall -Wno-unused-dummy-argument
+  # -ffp-contract=off: no fused multiply-add, the gfortran counterpart of
+  # Intel's -fp-model strict. On arm64 gfortran contracts by default, and
+  # then adding code to a routine changes which operations fuse, moving
+  # results at the 1e-12 level; with it off, the default path of a build
+  # is bit-identical across code changes (checked by tools/compare_libs.py).
+  FFLAGS ?= -O2 -std=f2008 -fPIC -Wall -Wno-unused-dummy-argument -ffp-contract=off
   MODFLAG := -J
 endif
 
@@ -121,9 +126,10 @@ SRCDIR := src
 OBJDIR ?= build$(if $(ARCH),-$(ARCH))
 BINDIR := bin
 
-SRCS := ecpa_kinds.f90 ecpa_params.f90 ecpa_water.f90 ecpa_extensions.f90 \
+SRCS := ecpa_kinds.f90 ecpa_params.f90 ecpa_water.f90 ecpa_extensions.f90 ecpa_association.f90 \
         ecpa_newton.f90 ecpa_lnphi.f90 ecpa_brent.f90 ecpa_flash.f90 \
-        ecpa_stability.f90 ecpa_colligative.f90 ecpa_capi.f90
+        ecpa_stability.f90 ecpa_colligative.f90 ecpa_transfer_data.f90 ecpa_transfer.f90 \
+        ecpa_capi.f90
 OBJS := $(SRCS:%.f90=$(OBJDIR)/%.o)
 
 # Out-of-tree extension sources (see src/ecpa_extensions.f90), compiled
@@ -135,10 +141,39 @@ LIBNAME ?= libecpa
 EXT_OBJS := $(foreach f,$(EXT_SRCS),$(OBJDIR)/ext_$(basename $(notdir $(f))).o)
 
 LIB := $(OBJDIR)/$(LIBNAME).$(SOEXT)
+STATIC := $(OBJDIR)/$(LIBNAME).a
 
-.PHONY: all clean bench
+# Record a relocatable library name, so a program linked against the library finds it
+# wherever it is installed (rpath), not only at the build-relative path.
+ifeq ($(SOEXT),dylib)
+  NAMEFLAG := -Wl,-install_name,@rpath/$(LIBNAME).dylib
+else
+  NAMEFLAG := -Wl,-soname,$(LIBNAME).so
+endif
+
+.PHONY: all clean bench static install examples
 
 all: $(LIB)
+
+static: $(STATIC)
+
+$(STATIC): $(OBJS) $(EXT_OBJS)
+	ar rcs $@ $(OBJS) $(EXT_OBJS)
+
+# make install PREFIX=/opt/ecpa  ->  lib/, include/ecpa.h, share/ecpa/*.par (published models)
+PREFIX ?= /usr/local
+install: $(LIB) $(STATIC)
+	mkdir -p $(PREFIX)/lib $(PREFIX)/include $(PREFIX)/share/ecpa
+	cp $(LIB) $(STATIC) $(PREFIX)/lib/
+	cp include/ecpa.h $(PREFIX)/include/
+	cp ../params/published/ms_ecpa/ms_ecpa.par ../params/published/ms_ecpa_plus/ms_ecpa_plus.par \
+	   ../params/published/ms_ecpa_plus_pr/ms_ecpa_plus_pr.par $(PREFIX)/share/ecpa/
+
+# the C example against this build (ms-eCPA+ libraries: add CFLAGS=-DECPA_PLUS)
+CC ?= cc
+examples: $(LIB) | $(BINDIR)
+	$(CC) -O2 -Wall $(CFLAGS) -Iinclude examples/co2_brine.c -L$(OBJDIR) -l$(LIBNAME:lib%=%) \
+	    -Wl,-rpath,$(abspath $(OBJDIR)) -o $(BINDIR)/co2_brine_$(LIBNAME:lib%=%)
 
 $(OBJDIR):
 	mkdir -p $(OBJDIR)
@@ -156,20 +191,23 @@ endef
 $(foreach f,$(EXT_SRCS),$(eval $(call EXT_RULE,$(f))))
 
 $(LIB): $(OBJS) $(EXT_OBJS)
-	$(FC) $(SOFLAGS) -o $@ $(OBJS) $(EXT_OBJS)
+	$(FC) $(SOFLAGS) $(NAMEFLAG) -o $@ $(OBJS) $(EXT_OBJS)
 
 # module dependencies
 $(OBJDIR)/ecpa_params.o: $(OBJDIR)/ecpa_kinds.o
 $(OBJDIR)/ecpa_water.o: $(OBJDIR)/ecpa_kinds.o
 $(OBJDIR)/ecpa_extensions.o: $(OBJDIR)/ecpa_params.o
 $(OBJDIR)/ecpa_newton.o: $(OBJDIR)/ecpa_params.o
-$(OBJDIR)/ecpa_lnphi.o: $(OBJDIR)/ecpa_newton.o $(OBJDIR)/ecpa_extensions.o
+$(OBJDIR)/ecpa_association.o: $(OBJDIR)/ecpa_extensions.o
+$(OBJDIR)/ecpa_lnphi.o: $(OBJDIR)/ecpa_newton.o $(OBJDIR)/ecpa_extensions.o $(OBJDIR)/ecpa_association.o
 $(OBJDIR)/ecpa_brent.o: $(OBJDIR)/ecpa_kinds.o
+$(OBJDIR)/ecpa_transfer_data.o: $(OBJDIR)/ecpa_kinds.o
+$(OBJDIR)/ecpa_transfer.o: $(OBJDIR)/ecpa_transfer_data.o $(OBJDIR)/ecpa_stability.o $(OBJDIR)/ecpa_params.o
 $(OBJDIR)/ecpa_flash.o: $(OBJDIR)/ecpa_lnphi.o $(OBJDIR)/ecpa_brent.o
 $(OBJDIR)/ecpa_stability.o: $(OBJDIR)/ecpa_flash.o
 $(OBJDIR)/ecpa_colligative.o: $(OBJDIR)/ecpa_lnphi.o $(OBJDIR)/ecpa_brent.o \
                               $(OBJDIR)/ecpa_water.o $(OBJDIR)/ecpa_extensions.o
-$(OBJDIR)/ecpa_capi.o: $(OBJDIR)/ecpa_stability.o $(OBJDIR)/ecpa_colligative.o
+$(OBJDIR)/ecpa_capi.o: $(OBJDIR)/ecpa_stability.o $(OBJDIR)/ecpa_colligative.o $(OBJDIR)/ecpa_transfer.o
 
 bench: $(LIB)
 	python3 tools/bench.py

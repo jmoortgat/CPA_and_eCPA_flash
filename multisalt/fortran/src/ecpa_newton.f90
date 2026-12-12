@@ -22,7 +22,7 @@ module ecpa_newton
   implicit none
   private
   public :: rextra_t, resid_if, newton_solve, lin_solve, nan_wp, inf_wp, &
-            clip_np, maxabs_nan, nansum_np
+            clip_np, maxabs_nan, nansum_np, cs_jacobian
 
   real(wp), parameter :: cs_h = 1.0e-30_wp
 

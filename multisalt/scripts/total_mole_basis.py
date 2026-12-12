@@ -250,6 +250,18 @@ def solve_epsr(n, V, T):
     return er, eps_inf, X, gw
 
 
+def _rb_T(T):
+    """Born radii at T: IP.RB scaled by the parameter module's Born-radius law
+    (P.born_b1, P.born_b2: 1 + b1 x + b2 x**2, x = (T - 298.15)/100); IP.RB itself when
+    the law is off."""
+    b1 = getattr(P, "born_b1", None)
+    b2 = getattr(P, "born_b2", None)
+    if b1 is None or not (np.any(b1) or np.any(b2)):
+        return IP.RB
+    x = (T - 298.15) / 100.0
+    return IP.RB * (1.0 + (b1 + b2 * x) * x)
+
+
 def A_r(n, V, T, basis="total", parts=False):
     """Residual Helmholtz energy / RT (extensive), independent assembly."""
     nT_all = n.sum()
@@ -278,7 +290,7 @@ def A_r(n, V, T, basis="total", parts=False):
         A_dh = A_dh_J / (R * T)
         # Born (eq 12)
         A_born_J = (Na * e ** 2 / (8 * np.pi * eps0) *
-                    (1.0 / er - 1.0) * np.dot(ni * zi ** 2, 1.0 / IP.RB))
+                    (1.0 / er - 1.0) * np.dot(ni * zi ** 2, 1.0 / _rb_T(T)))
         A_born = A_born_J / (R * T)
     else:
         A_dh = 0.0

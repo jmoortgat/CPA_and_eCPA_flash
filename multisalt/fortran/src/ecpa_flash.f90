@@ -8,7 +8,7 @@
 ! Units: T [K], P [bar] at this level (kernels get P*1e5 Pa).
 module ecpa_flash
   use, intrinsic :: ieee_arithmetic, only: ieee_is_finite
-  use ecpa_kinds, only: wp
+  use ecpa_kinds, only: wp, R_GAS
   use ecpa_params, only: par_t
   use ecpa_newton, only: rextra_t, newton_solve, lin_solve, nan_wp, inf_wp, &
        clip_np, maxabs_nan, nansum_np
@@ -1010,7 +1010,7 @@ contains
 
     res%Z_aq = nan_wp(); res%eps_r = nan_wp(); res%chi_aq = nan_wp()
     res%Z_gas = nan_wp(); res%chi_gas = nan_wp()
-    v_aq0 = [P_Pa * 18.015e-6_wp / (8.314_wp * T), 50.0_wp, 0.10_wp]
+    v_aq0 = [P_Pa * 18.015e-6_wp / (R_GAS * T), 50.0_wp, 0.10_wp]
     ex_a%comp = x_aq
     ex_a%mi = mi
     ex_a%T = T

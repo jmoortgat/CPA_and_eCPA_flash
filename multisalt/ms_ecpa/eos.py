@@ -266,7 +266,7 @@ def residual_elv(x0, T, P, Yc_fw, mi):
         NderdN2 = 0
     
     if sum(mi) > 0:
-        daDHBder = debye**2/(8*np.pi*Na*rho*epsr*xiZi)*sum(xiw*Zi**2*(debye/(1+debye*Sgi)-1/Rbi))
+        daDHBder = debye**2/(8*np.pi*Na*rho*epsr*xiZi)*sum(xiw*Zi**2*(debye/(1+debye*Sgi)-1/_prm.rbi_T(T)))
     else:
         daDHBder = 0
     ZPerm = -daDHBder*VderdV
@@ -737,6 +737,12 @@ def solve_elv(T, P, YC, mi, guess_dir=None, dm=0.2,
             "flash_kv and stability_flash already do), or port the chi2w "
             "terms into this kernel."
         )
+    if _ext.association_scheme(T) is not None:
+        raise ValueError(
+            "An extension supplies an association scheme, but this kernel "
+            "implements only the production four-site scheme. Route through "
+            "lnphi_aq/lnphi_gas (flash_kv, stability_flash), which apply it."
+        )
     if not (T0 < T < Tf):
         raise ValueError(f"Temperature must satisfy {T0} < T < {Tf} K")
     if not (P0 < P < Pf):
@@ -827,7 +833,7 @@ def solve_elv(T, P, YC, mi, guess_dir=None, dm=0.2,
     x1w = (1 - x2w - x3w) / (1 + np.sum(mi) * Mw)
     xiw = x1w * Mw * mi
     MMw = (Mw * x1w + Mh * x2w + Mc * x3w + np.sum(MMi * xiw))
-    Pen_i = (A_Peni * T / Tc1 + B_Peni) * 1e-6
+    Pen_i = _prm.pen_T(T)
     v = Zw * R * T / (P * 1e5) + np.sum(xiw * Pen_i)
     rho_w = (1 / v * MMw)
     x3h = YC * (1 - x1h)

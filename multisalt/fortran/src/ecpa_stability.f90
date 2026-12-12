@@ -31,7 +31,9 @@ module ecpa_stability
   ! again with the gas trials against the brine at the feed composition,
   ! when that brine has the lower Gibbs energy. See the note at
   ! BRINE_REFERENCE_FOR_WATER_RICH in ms_ecpa/stability.py, which this mirrors.
-  logical, parameter :: BRINE_REFERENCE_FOR_WATER_RICH = .true.
+  ! Off by default since 1.2.0: stability_flash repeats the whole test with
+  ! the aqueous reference instead (brine_ref, the liquid re-test below).
+  logical, parameter :: BRINE_REFERENCE_FOR_WATER_RICH = .false.
   real(wp), parameter :: WATER_RICH_Z_H2O = 0.9_wp
   ! stabres_t%ref_side values
   integer, parameter :: REF_GAS = 0, REF_BRINE = 1
@@ -429,10 +431,13 @@ contains
   ! michelsen_tpd (mirrors the Python function; tpd_threshold is the
   ! POSITIVE classification threshold as in the Python signature).
   ! ------------------------------------------------------------------
-  subroutine michelsen_tpd(par, z, mi, T, Pbar, tpd_threshold, res)
+  ! brine_ref (optional, default .false.): use the aqueous reference WITH
+  ! the ions at the feed and skip the gas-side one (mirrors reference="brine").
+  subroutine michelsen_tpd(par, z, mi, T, Pbar, tpd_threshold, res, brine_ref)
     type(par_t), intent(in) :: par
     real(wp), intent(in) :: z(3), mi(6), T, Pbar, tpd_threshold
     type(stabres_t), intent(out) :: res
+    logical, intent(in), optional :: brine_ref
 
     logical, parameter :: accelerated = .true.
     real(wp), parameter :: tol = 1.0e-8_wp
@@ -450,8 +455,11 @@ contains
     integer :: sides(MAXTRIALS), ntr, sidesw(MAXWIDE), ntrw, i, i_t, nit
     real(wp) :: tpd_min, z_present(3)
     integer :: best_idx, best_before
+    logical :: use_brine
 
     res = stabres_t()
+    use_brine = .false.
+    if (brine_flag_present(brine_ref)) use_brine = brine_ref
     present = (z > 0.0_wp)
     P_Pa = Pbar * 1.0e5_wp
 
@@ -476,6 +484,7 @@ contains
                max(B_mix_cap * 1.5_wp, 0.4_wp), 0.3_wp]
     got_ref = .false.
     do i = 1, 7
+       if (use_brine) exit
        call lnphi_gas(par, z_ref, T, P_Pa, Z_hints(i), 0.99_wp, lnphi_ref, v2, ok)
        if (ok) then
           if (all(ieee_is_finite(lnphi_ref))) then
@@ -690,6 +699,56 @@ contains
     is_real_split = (fr%beta > eps_beta .and. fr%beta < 1.0_wp - eps_beta)
   end function is_real_split
 
+  ! Vapour pressure of pure water [bar], Wagner & Pruss (IAPWS 1992)
+  ! auxiliary equation; huge() above the critical temperature.
+  real(wp) function psat_water_bar(T)
+    real(wp), intent(in) :: T
+    real(wp), parameter :: Tc = 647.096_wp, pc = 220.64_wp
+    real(wp) :: tau, s
+    if (T >= Tc) then
+       psat_water_bar = huge(1.0_wp)
+       return
+    end if
+    tau = 1.0_wp - T / Tc
+    s = -7.85951783_wp * tau + 1.84408259_wp * tau**1.5_wp &
+        - 11.7866497_wp * tau**3 + 22.6807411_wp * tau**3.5_wp &
+        - 15.9618719_wp * tau**4 + 1.80122502_wp * tau**7.5_wp
+    psat_water_bar = pc * exp(Tc / T * s)
+  end function psat_water_bar
+
+  ! present() is shadowed by a local array inside michelsen_tpd.
+  logical function brine_flag_present(flag)
+    logical, intent(in), optional :: flag
+    brine_flag_present = present(flag)
+  end function brine_flag_present
+
+  ! Mirrors _is_small_split: converged, eps_small < beta <= eps_beta (or the
+  ! mirror near 1), some |K - 1| > k_tol, phases in their places.
+  logical function is_small_split(fr)
+    type(flashres_t), intent(in) :: fr
+    real(wp), parameter :: eps_small = 1.0e-10_wp, eps_beta = 1.0e-4_wp
+    real(wp), parameter :: k_tol = 1.0e-3_wp
+    real(wp) :: b, dk
+    integer :: i
+    logical :: any_m
+    is_small_split = .false.
+    if (.not. fr%converged) return
+    b = fr%beta
+    if (.not. ieee_is_finite(b)) return
+    if (.not. ((b > eps_small .and. b <= eps_beta) .or. &
+               (b >= 1.0_wp - eps_beta .and. b < 1.0_wp - eps_small))) return
+    dk = 0.0_wp
+    any_m = .false.
+    do i = 1, 3
+       if (fr%x_aq(i) > 0.0_wp .and. fr%y_gas(i) > 0.0_wp) then
+          any_m = .true.
+          dk = max(dk, abs(fr%y_gas(i) / fr%x_aq(i) - 1.0_wp))
+       end if
+    end do
+    if (.not. any_m .or. dk <= k_tol) return
+    is_small_split = .not. is_phase_swapped(fr)
+  end function is_small_split
+
   logical function is_phase_swapped(fr)
     type(flashres_t), intent(in) :: fr
     real(wp) :: x_w_aq, y_w_gas
@@ -740,7 +799,7 @@ contains
     real(wp), parameter :: tpd_threshold = -0.005_wp
     real(wp), parameter :: tpd_soft_threshold = -0.1_wp
 
-    type(stabres_t) :: stab
+    type(stabres_t) :: stab, stab_b
     type(flashres_t) :: fr, last_fr, last_degenerate_fr
     logical :: have_last_fr, have_last_degen
     type(flashopt_t) :: opt
@@ -799,6 +858,25 @@ contains
     end if
 
     sf%tpd_min = stab%tpd_min
+
+    ! Liquid re-test (2026-10-04): the reference above is the ion-free gas
+    ! EoS, which can take a vapour-like root of a water-rich feed and ignores
+    ! the ions, so gas-poor feeds just above their bubble point (brines, and
+    ! salt-free water, e.g. 0.2 % CH4 at 423 K and 10-27 bar) come out
+    ! stable.  Only when that test says stable, for a gas-poor feed above the
+    ! vapour pressure of water (where the liquid exists), repeat it with the
+    ! liquid (aqueous, with the ions) reference and continue with it if it
+    ! finds the feed unstable (mirrors the Python condition).
+    if (stab%tpd_min > tpd_threshold .and. &
+        z(1) >= 0.9_wp .and. Pbar > psat_water_bar(T)) then
+       call michelsen_tpd(par, z, mi, T, Pbar, -tpd_threshold, stab_b, &
+                          brine_ref=.true.)
+       if (stab_b%ierr == 0 .and. stab_b%tpd_min <= tpd_threshold) then
+          stab = stab_b
+          stab_out = stab
+          sf%tpd_min = stab%tpd_min
+       end if
+    end if
 
     ! Hard guard
     if (stab%tpd_min > tpd_threshold) then
@@ -969,6 +1047,17 @@ contains
             end if
          end if
        end associate
+    end if
+
+    ! -- small split (2026-10-04) -------------------------------------
+    ! A converged split with beta below eps_beta of is_real_split is still a
+    ! split when the feed is unstable and the phases differ (gas-poor feeds
+    ! just above their bubble point have beta of 1e-5 to 1e-3).
+    if (have_last_degen) then
+       if (is_small_split(last_degenerate_fr)) then
+          call finish_two_phase(last_degenerate_fr, 11)
+          return
+       end if
     end if
 
     ! -- beta-degenerate fallback ------------------------------------

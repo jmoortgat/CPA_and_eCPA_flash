@@ -62,6 +62,7 @@ _ROUTE = {
     8: "soft fallback",
     9: "hard failure",
     10: "two-phase (simulator warm-start)",
+    11: "two-phase (small split)",
     -1: "stability error",
 }
 

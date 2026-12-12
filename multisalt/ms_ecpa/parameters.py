@@ -55,11 +55,15 @@ import numpy as _np
 # =============================================================
 # UNIVERSAL CONSTANTS
 # =============================================================
-R = 8.314 # J/mol.K
-Na = 6.02e23 # 1/mol
-kb = 1.38e-23 # J/K
-e = 1.6e-19 # C
-eps0 = 8.854e-12 # F/m
+# Exact SI values (2019 redefinition: N_A, k_B, e exact; R = N_A k_B) and the
+# CODATA 2018 vacuum permittivity.  Papers I-IV used rounded values (R 8.314,
+# Na 6.02e23, kb 1.38e-23, e 1.6e-19, eps0 8.854e-12); git tag
+# v-rounded-constants-last reproduces them exactly.
+R = 8.31446261815324 # J/mol.K
+Na = 6.02214076e23 # 1/mol
+kb = 1.380649e-23 # J/K
+e = 1.602176634e-19 # C
+eps0 = 8.8541878128e-12 # F/m
 
 
 # =============================================================
@@ -81,8 +85,8 @@ eps0 = 8.854e-12 # F/m
 # that one is a reproduction constant and stays where it is, in
 # paper1_config.M_H2O_DENSITY.
 Mw = 0.01801528 # kg/mol, water
-Mh = 0.016 # kg/mol, methane
-Mc = 0.044 # kg/mol, CO2
+Mh = 0.01604246 # kg/mol, methane (IUPAC standard atomic weights)
+Mc = 0.0440095 # kg/mol, CO2 (IUPAC standard atomic weights)
 
 
 # Critical properties
@@ -331,6 +335,31 @@ A_U3i = np.array([A_Uc4, A_Uc5, A_Uc6, A_Uc7, A_Uc8, A_Uc9])
 B_U3i = np.array([B_Uc4, B_Uc5, B_Uc6, B_Uc7, B_Uc8, B_Uc9])
 A_Peni = np.array([A_Pen4, A_Pen5, A_Pen6, A_Pen7, A_Pen8, A_Pen9])
 B_Peni = np.array([B_Pen4, B_Pen5, B_Pen6, B_Pen7, B_Pen8, B_Pen9])
+
+# Temperature laws of the ion Born radius and volume shift (ms-eCPA+ divalent-brine
+# extension).  All zero = the published model: rbi_T and pen_T then return the published
+# arrays / expression unchanged, bit for bit.  Mirrored by fortran/src/ecpa_params.f90.
+born_b1 = np.zeros(6)
+born_b2 = np.zeros(6)
+C_Peni = np.zeros(6)
+
+
+def rbi_T(T):
+    """Ion Born radii at T [m]: Rbi * (1 + born_b1 x + born_b2 x**2), x = (T - 298.15)/100.
+    A polynomial, smooth at every T (complex T passes through for complex-step derivatives)."""
+    if not (np.any(born_b1) or np.any(born_b2)):
+        return Rbi
+    x = (T - 298.15) / 100.0
+    return Rbi * (1.0 + (born_b1 + born_b2 * x) * x)
+
+
+def pen_T(T):
+    """Ion Peneloux volume shifts at T [m3/mol]."""
+    p = (A_Peni * T / Tc1 + B_Peni) * 1e-6
+    if not np.any(C_Peni):
+        return p
+    y = T / Tc1 - 298.15 / Tc1
+    return p + C_Peni * y * y * 1e-6
 
 
 # =============================================================

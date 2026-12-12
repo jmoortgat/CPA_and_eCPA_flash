@@ -683,7 +683,7 @@ def flash_kv(
             # docstring records as landing outside the liquid basin at low
             # pressure, and the root it finds there is taken as authoritative
             # below, so the two entry points have to agree on where to look.
-            v0_aq = np.array([float(P_Pa) * 18.015e-6 / (8.314 * float(T)),
+            v0_aq = np.array([float(P_Pa) * 18.015e-6 / (R * float(T)),
                               50.0, 0.10])
         v_aq, ok_aq, _ = _ns(_aq_residual_3var, v0_aq,
                              args=(np.asarray(x_aq_loc), mi_aq_step, T, P_Pa),
@@ -702,7 +702,7 @@ def flash_kv(
             # next SSI step. It is an optimisation, not a correctness
             # requirement, and its ladder is a hand-copy of lnphi_aq's that
             # has drifted from the original.
-            _Zw_liq = float(P_Pa) * 18.015e-6 / (8.314 * float(T))
+            _Zw_liq = float(P_Pa) * 18.015e-6 / (R * float(T))
             for alt in (np.array([_Zw_liq, 60.0, 0.07]),
                         np.array([_Zw_liq, 50.0, 0.80]),
                         np.array([_Zw_liq, 50.0, 0.90]),
@@ -1043,7 +1043,7 @@ def flash_kv(
         from .newton import newton_solve
         v_aq_init = (np.asarray(v_aq_warm[0], dtype=float).copy()
                      if v_aq_warm[0] is not None
-                     else np.array([float(P_Pa) * 18.015e-6 / (8.314 * float(T)),
+                     else np.array([float(P_Pa) * 18.015e-6 / (R * float(T)),
                                     50.0, 0.10]))
         v_aq, ok_aq, n_aq_inner_diag = newton_solve(
             _aq_residual_3var, v_aq_init,
@@ -1443,7 +1443,7 @@ def dew_point_flash(
     # Fill in the diagnostic warm-start state (Z_aq, eps_r, chi_aq, Z_gas,
     # chi_gas).  Use the standard v_init discipline; failures leave NaN.
     try:
-        v_aq0 = np.array([float(P_Pa) * 18.015e-6 / (8.314 * float(T)), 50.0, 0.10])
+        v_aq0 = np.array([float(P_Pa) * 18.015e-6 / (R * float(T)), 50.0, 0.10])
         v_aq, ok_aq, n_aq = newton_solve(_aq_residual_3var, v_aq0,
                                          args=(x_aq, mi, T, P_Pa),
                                          tol=1e-10, maxiter=80)

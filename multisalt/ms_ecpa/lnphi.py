@@ -43,6 +43,7 @@ import numpy as np
 from .parameters import *  # noqa: F401,F403  (model constants by name)
 from . import parameters as _prm  # live module ref (runtime-togglable flags)
 from . import extensions as _ext
+from . import association as _assoc
 from .newton import newton_solve
 
 
@@ -147,20 +148,39 @@ def _aq_core_state(Zw, epsr, chi1w, x_aq, mi, T, P):
     dg_deta = 1.9 / (1 - 1.9 * eta) ** 2
     delta = (g_eta * kappaW) * (np.exp(epsW / T) - 1)
     DELTA = delta * P / R / T
-    chi3w = Zw / (Zw + 2 * x1w * chi1w * S13 * DELTA)
-    chi2w = Zw / (Zw + 2 * x1w * chi1w * S12A_ * DELTA)
-    chi1w_new = Zw / (Zw + 2 * x1w * chi1w * DELTA + 2 * x3w * chi3w * S13 * DELTA
-                      + 2 * x2w * chi2w * S12A_ * DELTA)
-    Zassoc = -2 * (1 + eta / g_eta * dg_deta) * (x1w * (1 - chi1w) + x3w * (1 - chi3w)
-                                                 + x2w * (1 - chi2w))
-    _assoc_sum = (x1w * (chi1w - 1) + x3w * (chi3w - 1)
-                  + x2w * (chi2w - 1))
-    lnPHI1assoc = (4 * np.log(chi1w)
-                   + B1 / (2 * g_eta * Zw) * dg_deta * _assoc_sum)
-    lnPHI2assoc = (4 * np.log(chi2w)
-                   + B2 / (2 * g_eta * Zw) * dg_deta * _assoc_sum)
-    lnPHI3assoc = (4 * np.log(chi3w)
-                   + B3 / (2 * g_eta * Zw) * dg_deta * _assoc_sum)
+    # Association scheme supplied by an extension (None: production
+    # four-site scheme, and the code below is the original).
+    sch = _ext.association_scheme(T)
+    site = None
+    if sch is None:
+        chi3w = Zw / (Zw + 2 * x1w * chi1w * S13 * DELTA)
+        chi2w = Zw / (Zw + 2 * x1w * chi1w * S12A_ * DELTA)
+        chi1w_new = Zw / (Zw + 2 * x1w * chi1w * DELTA + 2 * x3w * chi3w * S13 * DELTA
+                          + 2 * x2w * chi2w * S12A_ * DELTA)
+        Zassoc = -2 * (1 + eta / g_eta * dg_deta) * (x1w * (1 - chi1w) + x3w * (1 - chi3w)
+                                                     + x2w * (1 - chi2w))
+        _assoc_sum = (x1w * (chi1w - 1) + x3w * (chi3w - 1)
+                      + x2w * (chi2w - 1))
+        lnPHI1assoc = (4 * np.log(chi1w)
+                       + B1 / (2 * g_eta * Zw) * dg_deta * _assoc_sum)
+        lnPHI2assoc = (4 * np.log(chi2w)
+                       + B2 / (2 * g_eta * Zw) * dg_deta * _assoc_sum)
+        lnPHI3assoc = (4 * np.log(chi3w)
+                       + B3 / (2 * g_eta * Zw) * dg_deta * _assoc_sum)
+    else:
+        # chi1w is the water ACCEPTOR fraction; the donor fraction follows
+        # from its own balance at this chi1w (ms_ecpa.association).
+        xg = (x2w, x3w)
+        d_w = _assoc.solve_donor(chi1w, Zw, xg, x1w, DELTA, sch)
+        site = _assoc.site_state(chi1w, d_w, Zw, (x1w, x2w, x3w), DELTA, sch)
+        chi1w_new = _assoc.acceptor_rhs(chi1w, d_w, Zw, xg, x1w, DELTA, sch)
+        chi2w = site.XA[0]
+        chi3w = site.XA[1]
+        Zassoc = -0.5 * (1 + eta / g_eta * dg_deta) * site.h
+        _h = dg_deta / (8 * g_eta * Zw) * site.h
+        lnPHI1assoc = site.lnX[0] - B1 * _h
+        lnPHI2assoc = site.lnX[1] - B2 * _h
+        lnPHI3assoc = site.lnX[2] - B3 * _h
 
     # Debye-Hückel
     xiZi = np.sum(xiw * Zi ** 2)
@@ -187,9 +207,13 @@ def _aq_core_state(Zw, epsr, chi1w, x_aq, mi, T, P):
     M = (Na * rho * r_d / (3 * eps0)
          * (x1w * pol1 + x2w * pol2 + x3w * pol3 + np.sum(xiw * poli)))
     eps_inf = (2 * M + 1) / (1 - M)
-    Pww = 2 * rho * x1w * delta * chi1w ** 2
-    Pwc = 2 * rho * x3w * S13 * delta * chi1w * chi3w
-    Pwh = 2 * rho * x2w * S12A_ * delta * chi1w * chi2w
+    if site is None:
+        Pww = 2 * rho * x1w * delta * chi1w ** 2
+        Pwc = 2 * rho * x3w * S13 * delta * chi1w * chi3w
+        Pwh = 2 * rho * x2w * S12A_ * delta * chi1w * chi2w
+    else:
+        Pww, (Pwh, Pwc) = _assoc.permittivity_terms(
+            site, (x1w, x2w, x3w), rho, delta, sch)
     Pw = Pww + Pwc + Pwh
     gw = 1 + zww * Pww * np.cos(GAMMA1) / (Pw * np.cos(THETA1) + 1)
     w_d = ext.dipole_weight
@@ -212,7 +236,24 @@ def _aq_core_state(Zw, epsr, chi1w, x_aq, mi, T, P):
         Z_ext=ext.Z, lnphi_ext=ext.lnphi,
         T1=T1, T2=T2,
         xiZi=xiZi, debye=debye, has_ions=has_ions,
+        sch=sch, site=site, T=T,
     )
+
+
+def _aq_assoc_pw_derivatives(state, x_aq):
+    """V- and N-derivatives of Pww and Pw for an extension association
+    scheme (ms_ecpa.association); the production scheme uses the analytic
+    chi-chain in _aq_chi_derivatives instead."""
+    delta = state["delta"]; eta = state["eta"]; g_eta = state["g_eta"]
+    dg_deta = state["dg_deta"]; b = state["b"]; rho = state["rho"]
+    VddeltadV = -delta * eta * dg_deta / g_eta
+    NddeltadN = tuple(delta * eta * bk * dg_deta / (g_eta * b)
+                      for bk in (b1, b2, b3))
+    dX = _assoc.fraction_derivatives(state["site"], x_aq, rho, delta,
+                                     state["sch"], VddeltadV, NddeltadN)
+    return _assoc.permittivity_derivatives(state["site"], x_aq, rho, delta,
+                                           state["sch"], dX, VddeltadV,
+                                           NddeltadN)
 
 
 def _aq_chi_derivatives(state, Zw, epsr, chi1w, x_aq, mi, T, P):
@@ -331,6 +372,8 @@ def _aq_residual_3var(v3, x_aq, mi, T, P):
     Zw, epsr, chi1w = v3
 
     state = _aq_core_state(Zw, epsr, chi1w, x_aq, mi, T, P)
+    if state["site"] is not None:
+        return _aq_residual_scheme(state, v3, x_aq)
     Vdchi1WdV, Ndchi1WdNw, Ndchi1WdNc, Ndchi1WdNh = _aq_chi_derivatives(
         state, Zw, epsr, chi1w, x_aq, mi, T, P,
     )
@@ -400,7 +443,7 @@ def _aq_residual_3var(v3, x_aq, mi, T, P):
     if state["has_ions"]:
         daDHBder = (debye ** 2 / (8 * np.pi * Na * rho * epsr * xiZi)
                     * np.sum(state["xiw"] * Zi ** 2 *
-                             (debye / (1 + debye * Sgi) - 1 / Rbi)))
+                             (debye / (1 + debye * Sgi) - 1 / _prm.rbi_T(T))))
     else:
         daDHBder = 0.0
     ZPerm = -daDHBder * VderdV
@@ -426,6 +469,8 @@ def _aq_lnphi_evaluate_3var(v3, x_aq, mi, T, P):
     x1w, x2w, x3w = x_aq
 
     state = _aq_core_state(Zw, epsr, chi1w, x_aq, mi, T, P)
+    if state["site"] is not None:
+        return _aq_lnphi_scheme(state, v3, x_aq, T)
     Vdchi1WdV, Ndchi1WdNw, Ndchi1WdNc, Ndchi1WdNh = _aq_chi_derivatives(
         state, Zw, epsr, chi1w, x_aq, mi, T, P,
     )
@@ -533,7 +578,7 @@ def _aq_lnphi_evaluate_3var(v3, x_aq, mi, T, P):
     if state["has_ions"]:
         daDHBder = (debye ** 2 / (8 * np.pi * Na * rho * epsr * xiZi)
                     * np.sum(xiw * Zi ** 2 *
-                             (debye / (1 + debye * Sgi) - 1 / Rbi)))
+                             (debye / (1 + debye * Sgi) - 1 / _prm.rbi_T(T))))
     else:
         daDHBder = 0.0
     lnPHI1perm = daDHBder * NderdN1
@@ -547,6 +592,72 @@ def _aq_lnphi_evaluate_3var(v3, x_aq, mi, T, P):
     lnPHI3w = state["lnPHI3phys"] + state["lnPHI3assoc"] + lnPHI3perm + l3x
 
     return lnPHI1w, lnPHI2w, lnPHI3w
+
+
+def _aq_perm_common(state):
+    """Permittivity factors shared by the scheme residual and lnphi."""
+    epsr = state["epsr"]
+    eps_inf = state["eps_inf"]
+    gw = state["gw"]; Pw = state["Pw"]; Pww = state["Pww"]
+    dgwdPw = -(gw - 1) * np.cos(THETA1) / (Pw * np.cos(THETA1) + 1)
+    dgwdPww = 0.0 if abs(Pww) < 1e-30 else (gw - 1) / Pww
+    dFder = (2 * epsr ** 2 + eps_inf ** 2) / (epsr ** 2 * (eps_inf + 2) ** 2)
+    dFdeinf = (epsr * eps_inf - 4 * eps_inf - 4 * epsr ** 2 - 2 * epsr) / (epsr * (eps_inf + 2) ** 3)
+    if state["has_ions"]:
+        debye = state["debye"]; xiZi = state["xiZi"]; rho = state["rho"]
+        daDHBder = (debye ** 2 / (8 * np.pi * Na * rho * epsr * xiZi)
+                    * np.sum(state["xiw"] * Zi ** 2 *
+                             (debye / (1 + debye * Sgi) - 1 / _prm.rbi_T(state["T"]))))
+    else:
+        daDHBder = 0.0
+    return dgwdPw, dgwdPww, dFder, dFdeinf, daDHBder
+
+
+def _aq_residual_scheme(state, v3, x_aq):
+    """_aq_residual_3var for an extension association scheme."""
+    Zw, epsr, chi1w = v3
+    x1w = x_aq[0]
+    state["epsr"] = epsr
+    pd = _aq_assoc_pw_derivatives(state, x_aq)
+    dgwdPw, dgwdPww, dFder, dFdeinf, daDHBder = _aq_perm_common(state)
+    M = state["M"]; gw = state["gw"]; rho1 = state["rho1"]
+    VdgwdV = dgwdPw * pd["VdPwdV"] + dgwdPww * pd["VdPwwdV"]
+    r_d = state["r_d"]; w_d = state["w_d"]; VdwdV = state["V_dw_dV"]
+    VdeinfdV = -3 * M * r_d / (1 - M) ** 2
+    VdFdV = (Na * rho1 * r_d * dip01 ** 2 / (9 * eps0 * kb * state["T"])
+             * (w_d * (gw * r_d - VdgwdV) - gw * VdwdV))
+    VderdV = -(dFder) ** -1 * (dFdeinf * VdeinfdV + VdFdV)
+    ZPerm = -daDHBder * VderdV
+    Zw_new = state["Zphys"] + state["Zassoc"] + state["ZDH"] + ZPerm + state["Z_ext"]
+    return [(Zw - Zw_new) / Zw,
+            (chi1w - state["chi1w_new"]) / chi1w,
+            (state["T1"] - state["T2"]) / state["T2"]]
+
+
+def _aq_lnphi_scheme(state, v3, x_aq, T):
+    """_aq_lnphi_evaluate_3var for an extension association scheme."""
+    Zw, epsr, chi1w = v3
+    x1w = x_aq[0]
+    state["epsr"] = epsr
+    pd = _aq_assoc_pw_derivatives(state, x_aq)
+    dgwdPw, dgwdPww, dFder, dFdeinf, daDHBder = _aq_perm_common(state)
+    M = state["M"]; gw = state["gw"]; rho = state["rho"]
+    r_d = state["r_d"]; w_d = state["w_d"]; NdwdN1 = state["N_dw_dNw"]
+    NdgwdN = [dgwdPw * pd["NdPwdN"][k] + dgwdPww * pd["NdPwwdN"][k]
+              for k in range(3)]
+    C = Na * rho * r_d * dip01 ** 2 / (9 * eps0 * kb * T)
+    NdFdN = [-C * (gw * w_d + x1w * (w_d * NdgwdN[0] + gw * NdwdN1)),
+             -C * (x1w * w_d * NdgwdN[1]),
+             -C * (x1w * w_d * NdgwdN[2])]
+    out = []
+    for k, pol in enumerate((pol1, pol2, pol3)):
+        NdeinfdN = Na * pol * rho * r_d / (eps0 * (1 - M) ** 2)
+        NderdN = -(dFder) ** -1 * (dFdeinf * NdeinfdN + NdFdN[k])
+        out.append(daDHBder * NderdN)
+    l1x, l2x, l3x = state["lnphi_ext"]
+    return (state["lnPHI1phys"] + state["lnPHI1assoc"] + out[0] + l1x,
+            state["lnPHI2phys"] + state["lnPHI2assoc"] + out[1] + l2x,
+            state["lnPHI3phys"] + state["lnPHI3assoc"] + out[2] + l3x)
 
 
 def lnphi_aq(x_aq, mi, T, P, *, v_init=None, tol=1e-10, maxiter=80):
@@ -615,7 +726,7 @@ def lnphi_aq(x_aq, mi, T, P, *, v_init=None, tol=1e-10, maxiter=80):
         # producing the discontinuous phase boundary at low T low P
         # across every §S12 panel.  The Zw_liq seed lands in the correct
         # basin at every T–P; the fallback ladder below is unchanged.
-        Zw_liq = float(P) * 18.015e-6 / (8.314 * float(T))
+        Zw_liq = float(P) * 18.015e-6 / (R * float(T))
         v_init = np.array([Zw_liq, 50.0, 0.10])
 
     v, ok, _ = newton_solve(
@@ -645,7 +756,7 @@ def lnphi_aq(x_aq, mi, T, P, *, v_init=None, tol=1e-10, maxiter=80):
         # basin at low P / low T because [0.05, 50, 0.10] was too large).
         # Seeds with high chi1w (0.80–0.90) catch cases where the low-chi1w
         # seeds converge to a spurious negative-chi1w fixed point.
-        _Zw_liq = float(P) * 18.015e-6 / (8.314 * float(T))
+        _Zw_liq = float(P) * 18.015e-6 / (R * float(T))
         _alts = (np.array([_Zw_liq, 60.0, 0.07]),
                     np.array([_Zw_liq, 50.0, 0.80]),
                     np.array([_Zw_liq, 50.0, 0.90]),
@@ -835,26 +946,17 @@ def _gas_root_is_physical(v, y_gas, T, P):
     (``ms_ecpa.flash3._solve_gas_kernel``).  So the upper bound is
     asserted only where it is actually a theorem.
 
-    Scope, and what this predicate deliberately does NOT decide.  It tests
-    the association closure, not mechanical stability: it asks whether a
-    converged pair is *evaluable* (every chi positive, Zh inside the
-    closure domain), not whether the root it sits on is the one the caller
-    wanted.  Branch selection in ``lnphi_gas`` is by seed --
-    ``Z_init=1.0`` for the vapour branch, ``Z_init ~ B_mix`` for a dense
-    liquid-CO2 phase -- and that contract is intentional, because the two
-    branches are both legitimate answers at the same ``(T, P, y)``.
-
-    One consequence is known and open: inside the near-critical CO2 fold
-    (roughly 274-312 K and 45-85 bar at CO2-rich ``y``) the Zh equation has
-    three roots, and the middle one has ``dP/dV > 0`` -- a mechanically
-    unstable state that is not realisable.  It satisfies every test above,
-    so it is accepted here, and at some of those conditions the default
-    ``Z_init=1.0`` Newton lands on it.  Rejecting it needs a ``dP/dV``
-    test, which changes the returned lnphi at those conditions (measured:
-    phi_H2O by up to ~23 %, phi_CO2 by up to ~0.4 %) and therefore moves
-    published AADs; it must also be mirrored in ``fortran/src/ecpa_lnphi.f90``
-    with the golden vectors regenerated in the same commit.  Deferred to
-    the author as a deliberate refit decision rather than applied here.
+    Mechanical stability.  Both the vapour and the dense (liquid-CO2)
+    branch are legitimate answers at the same ``(T, P, y)``, and branch
+    selection is by seed (``Z_init=1.0`` for the vapour branch,
+    ``Z_init ~ B_mix`` for a dense phase).  The middle root of a three-root
+    window (inside the near-critical CO2 fold, roughly 274-312 K and
+    45-85 bar at CO2-rich ``y``) has ``dP/dV > 0`` and is never a
+    realisable state.  Since 2026-09-30 it is rejected here
+    (:func:`_gas_mech_stable`), mirrored in ``fortran/src/ecpa_lnphi.f90``;
+    every caller then falls back to its seed ladder or to
+    :func:`_gas_nested_root`, which returns the stable root of lowest
+    Gibbs energy.
     """
     Zh, chi1h = float(v[0]), float(v[1])
     if not (np.isfinite(Zh) and np.isfinite(chi1h)):
@@ -862,6 +964,21 @@ def _gas_root_is_physical(v, y_gas, T, P):
     st = _gas_assoc_state(Zh, y_gas, T, P)
     if st is None:
         return False
+    sch = _ext.association_scheme(T)
+    if sch is not None:
+        _B, DELTA, _S13, _S12A = st
+        y1, y2, y3 = (float(c) for c in y_gas)
+        if chi1h <= 0.0:
+            return False
+        d_h = _assoc.solve_donor(chi1h, Zh, (y2, y3), y1, DELTA, sch)
+        XA, XD = _assoc.gas_fractions(chi1h, d_h, Zh, y1, DELTA, sch)
+        fr = [chi1h, d_h] + list(XA) + list(XD)
+        if not all(np.isfinite(c) and c > 0.0 for c in fr):
+            return False
+        if DELTA >= 0.0 and min(sch.fA + sch.fD) >= 0.0:
+            if not all(c <= 1.0 + _CHI_UPPER_SLACK for c in fr):
+                return False
+        return _gas_mech_stable(v, y_gas, T, P)
     _B, DELTA, S13, S12A_ = st
     tri = _gas_chi_triple(Zh, chi1h, y_gas, T, P, state=st)
     if tri is None:
@@ -871,7 +988,7 @@ def _gas_root_is_physical(v, y_gas, T, P):
     if DELTA >= 0.0 and S13 >= 0.0 and S12A_ >= 0.0:
         if not all(c <= 1.0 + _CHI_UPPER_SLACK for c in tri):
             return False
-    return True
+    return _gas_mech_stable(v, y_gas, T, P)
 
 
 def _gas_chi_positive_branch(Zh, y_gas, T, P, maxiter=200, tol=1e-14):
@@ -897,6 +1014,11 @@ def _gas_chi_positive_branch(Zh, y_gas, T, P, maxiter=200, tol=1e-14):
     _B, DELTA, S13, S12A_ = st
     y1, y2, y3 = float(y_gas[0]), float(y_gas[1]), float(y_gas[2])
     Zh = float(Zh)
+    sch = _ext.association_scheme(T)
+    if sch is not None:
+        a, _d = _assoc.solve_all(Zh, (y2, y3), y1, DELTA, sch)
+        a = float(np.real(a))
+        return a if np.isfinite(a) and a > 0.0 else None
     u = 2.0 * y1 * DELTA
     if u <= 0.0:
         return 1.0                      # no water-water association
@@ -985,12 +1107,19 @@ def _gas_residual(v, y_gas, T, P):
     delta = (g_eta * kappaW) * (np.exp(epsW / T) - 1)
     DELTA = delta * P / R / T
     S12A_ = _prm.S12A
-    chi3h = Zh / (Zh + 2 * y1 * chi1h * S13 * DELTA)
-    chi2h = Zh / (Zh + 2 * y1 * chi1h * S12A_ * DELTA)
-    chi1h_new = Zh / (Zh + 2 * y1 * chi1h * DELTA + 2 * y3 * chi3h * S13 * DELTA
-                      + 2 * y2 * chi2h * S12A_ * DELTA)
-    Zassoc = -2 * (1 + eta / g_eta * dg_deta) * (y1 * (1 - chi1h) + y3 * (1 - chi3h)
-                                                 + y2 * (1 - chi2h))
+    sch = _ext.association_scheme(T)
+    if sch is None:
+        chi3h = Zh / (Zh + 2 * y1 * chi1h * S13 * DELTA)
+        chi2h = Zh / (Zh + 2 * y1 * chi1h * S12A_ * DELTA)
+        chi1h_new = Zh / (Zh + 2 * y1 * chi1h * DELTA + 2 * y3 * chi3h * S13 * DELTA
+                          + 2 * y2 * chi2h * S12A_ * DELTA)
+        Zassoc = -2 * (1 + eta / g_eta * dg_deta) * (y1 * (1 - chi1h) + y3 * (1 - chi3h)
+                                                     + y2 * (1 - chi2h))
+    else:
+        d_h = _assoc.solve_donor(chi1h, Zh, (y2, y3), y1, DELTA, sch)
+        site = _assoc.site_state(chi1h, d_h, Zh, (y1, y2, y3), DELTA, sch)
+        chi1h_new = _assoc.acceptor_rhs(chi1h, d_h, Zh, (y2, y3), y1, DELTA, sch)
+        Zassoc = -0.5 * (1 + eta / g_eta * dg_deta) * site.h
     Zh_new = Zphys + Zassoc
 
     f1 = (Zh - Zh_new) / Zh
@@ -1047,6 +1176,24 @@ def _gas_lnphi_evaluate(v, y_gas, T, P):
     delta = (g_eta * kappaW) * (np.exp(epsW / T) - 1)
     DELTA = delta * P / R / T
     S12A_ = _prm.S12A
+    sch = _ext.association_scheme(T)
+    if sch is not None:
+        d_h = _assoc.solve_donor(chi1h, Zh, (y2, y3), y1, DELTA, sch)
+        site = _assoc.site_state(chi1h, d_h, Zh, (y1, y2, y3), DELTA, sch)
+        for _name, _c in (("a", site.a), ("d", site.d), ("XA2", site.XA[0]),
+                          ("XA3", site.XA[1]), ("XD2", site.XD[0]),
+                          ("XD3", site.XD[1])):
+            if not (np.isfinite(np.real(_c)) and np.real(_c) > 0.0):
+                raise ValueError(
+                    f"_gas_lnphi_evaluate: non-physical site fraction {_name}="
+                    f"{np.real(_c)!r} at Zh={np.real(Zh)!r}, T={float(T):.2f}K")
+        _h = dg_deta / (8 * g_eta * Zh) * site.h
+        lnPHI1assoc = site.lnX[0] - B1 * _h
+        lnPHI2assoc = site.lnX[1] - B2 * _h
+        lnPHI3assoc = site.lnX[2] - B3 * _h
+        return (lnPHI1phys + lnPHI1assoc,
+                lnPHI2phys + lnPHI2assoc,
+                lnPHI3phys + lnPHI3assoc)
     chi3h = Zh / (Zh + 2 * y1 * chi1h * S13 * DELTA)
     chi2h = Zh / (Zh + 2 * y1 * chi1h * S12A_ * DELTA)
     # Last line of defence: every chi below feeds a logarithm.  A
@@ -1096,6 +1243,27 @@ def _gas_nested_residual(Zh, y_gas, T, P):
     r = _gas_residual(np.array([float(Zh), float(c)]), y_gas, T, P)[0]
     r = float(np.real(r))
     return r if np.isfinite(r) else float("nan")
+
+
+def _gas_mech_stable(v, y_gas, T, P):
+    """True if ``v = [Zh, chi1h]`` is a mechanically stable gas root.
+
+    At fixed ``(T, P, y)`` the roots of the 2x2 gas residual alternate
+    between mechanically stable ones ((dV/dP)_{T,n} < 0) and the unstable
+    middle root of a three-root window. The determinant of the residual
+    Jacobian is positive at a stable root and negative at the middle root
+    (checked against the implicit (dV/dP)_{T,n} at the CO2 vapor-liquid
+    change below 304 K, where the three-root window occurs).
+    """
+    x = np.asarray(v, dtype=complex)
+    h = 1e-30
+    J = np.empty((2, 2))
+    for k in range(2):
+        e = np.zeros(2, dtype=complex)
+        e[k] = 1j * h
+        J[:, k] = np.imag(np.asarray(_gas_residual(x + e, y_gas, T, P))) / h
+    d = J[0, 0] * J[1, 1] - J[0, 1] * J[1, 0]
+    return bool(np.isfinite(d) and d > 0.0)
 
 
 def _gas_nested_root(y_gas, T, P):
@@ -1163,6 +1331,8 @@ def _gas_nested_root(y_gas, T, P):
             continue
         v = np.array([float(Zr), float(c)])
         if not _gas_root_is_physical(v, y, T, P):
+            continue
+        if not _gas_mech_stable(v, y, T, P):
             continue
         try:
             ls = _gas_lnphi_evaluate(v, y, T, P)
@@ -1259,6 +1429,11 @@ def lnphi_gas(y_gas, T, P, *, Z_init=None, chi_init=0.99, tol=1e-10, maxiter=80)
             v, ok = _gas_accept_or_repair(v, ok, y_gas, T, P, tol, maxiter)
             if ok:
                 break
+    if ok and not _gas_mech_stable(v, y_gas, T, P):
+        # The Newton converged onto the unstable middle root of a three-root
+        # window (e.g. near the vapor-liquid change of a CO2-rich phase
+        # below 304 K). Replace it by the stable root of lowest Gibbs energy.
+        ok = False
     if not ok:
         # Last resort: eliminate chi1h analytically and bisect on Zh alone.
         # Purely additive -- reached only where the code above would have

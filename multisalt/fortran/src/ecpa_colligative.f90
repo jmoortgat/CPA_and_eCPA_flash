@@ -36,8 +36,8 @@
 ! components (they enter -n_T ln(1 - B/V) and the P(V) closure).
 module ecpa_colligative
   use, intrinsic :: ieee_arithmetic, only: ieee_is_finite
-  use ecpa_kinds, only: wp
-  use ecpa_params, only: par_t
+  use ecpa_kinds, only: wp, R_GAS
+  use ecpa_params, only: par_t, rbi_t, pen_t
   use ecpa_water, only: rho_w_sat
   use ecpa_extensions, only: coll_dielectric_hook, coll_helmholtz_hook
   use ecpa_newton, only: rextra_t, newton_solve, nan_wp
@@ -47,7 +47,7 @@ module ecpa_colligative
   private
   public :: N_W, T_REF, SALT_NACL, SALT_KCL, SALT_CACL2, SALT_MGCL2, &
             SALT_NA2SO4, salt_nu, n_vec, A_r, ln_f_w, solve_v_liquid, &
-            phi_osm_total, rho_brine, psat_brine
+            phi_osm_total, rho_brine, psat_brine, psat_brine_mi
 
   ! mol water per kg water (total_mole_basis.N_W)
   real(wp), parameter :: N_W = 55.5084_wp
@@ -270,7 +270,7 @@ contains
        A_born_J = par%Navo * par%e ** 2 / &
                   (8.0_wp * acos(-1.0_wp) * par%eps0) * &
                   (1.0_wp / er - 1.0_wp) * &
-                  dot_product(ni * zi ** 2, 1.0_wp / par%Rbi)
+                  dot_product(ni * zi ** 2, 1.0_wp / rbi_t(par, T))
        A_born = A_born_J / (par%R * T)
     else
        A_dh = 0.0_wp
@@ -477,7 +477,7 @@ contains
     if (have_v_init) then
        v0 = v_init
     else
-       v0 = [P_Pa * 18.015e-6_wp / (8.314_wp * T), 50.0_wp, 0.10_wp]
+       v0 = [P_Pa * 18.015e-6_wp / (R_GAS * T), 50.0_wp, 0.10_wp]
     end if
     ! The seed ladder used to run ONLY when the Newton failed, and the first
     ! converged root was accepted with no test of which branch it was on. The
@@ -499,7 +499,7 @@ contains
     ! else. It used to be reached only because the Python fallback restarted
     ! cold; with that fallback removed for speed, the seed has to be here.
 
-    Pen_i = (par%A_Peni * T / par%Tc1 + par%B_Peni) * 1.0e-6_wp
+    Pen_i = pen_t(par, T)
     xiw = x1w * par%Mw * mi
     MMw = par%Mw * x1w + par%Mc * 0.0_wp + sum(par%MMi * xiw)
     rho_ref = rho_w_sat(T) * par%Mw        ! mol/m3 -> kg/m3
@@ -511,7 +511,7 @@ contains
     ! the liquid basin and never finds it -- 100 of the 105 unsolved
     ! brine-density states are under 20 bar, at every temperature. lnphi_aq
     ! already seeds its own inner Newton with exactly this quantity.
-    Zw_liq = P_Pa * 18.015e-6_wp / (8.314_wp * T)
+    Zw_liq = P_Pa * 18.015e-6_wp / (R_GAS * T)
     seeds(:, 9)  = [Zw_liq,           50.0_wp, 0.10_wp]
     seeds(:, 10) = [0.85_wp * Zw_liq, 60.0_wp, 0.13_wp]
     seeds(:, 11) = [1.25_wp * Zw_liq, 40.0_wp, 0.07_wp]
@@ -557,8 +557,23 @@ contains
   ! Returns P in BAR (the reference divides by 1e5), NaN on failure.
   ! --------------------------------------------------------------
   function psat_brine(par, T, m, p0_Pa, lo_fac, hi_fac) result(Pbar)
+    ! NaCl brine of molality m on the historical fixed bracket (bare Brent, edge test):
+    ! byte-faithful to the reference psat_model and its golden vectors.  Identical
+    ! arithmetic to the former NaCl-only body (sum(mi) = m + m = 2 m exactly).
     type(par_t), intent(in) :: par
     real(wp), intent(in) :: T, m, p0_Pa
+    real(wp), intent(in), optional :: lo_fac, hi_fac
+    real(wp) :: Pbar
+    Pbar = psat_fixed(par, T, [m, m, 0.0_wp, 0.0_wp, 0.0_wp, 0.0_wp], p0_Pa, &
+                      lo_fac, hi_fac)
+  end function psat_brine
+
+  ! --------------------------------------------------------------
+  ! The fixed-bracket solve behind psat_brine, for any ion vector (private).
+  ! --------------------------------------------------------------
+  function psat_fixed(par, T, mi_in, p0_Pa, lo_fac, hi_fac) result(Pbar)
+    type(par_t), intent(in) :: par
+    real(wp), intent(in) :: T, mi_in(6), p0_Pa
     real(wp), intent(in), optional :: lo_fac, hi_fac
     real(wp) :: Pbar
     real(wp) :: mi(6), x_w, x_aq(3), y(3), lo, hi, lnP, flo, fhi
@@ -577,8 +592,8 @@ contains
     if (present(lo_fac)) lof = lo_fac    ! 0.55 -> vpsat_salt_2026_08
     if (present(hi_fac)) hif = hi_fac
 
-    mi = [m, m, 0.0_wp, 0.0_wp, 0.0_wp, 0.0_wp]
-    x_w = 1.0_wp / (1.0_wp + par%Mw * 2.0_wp * m)
+    mi = mi_in
+    x_w = 1.0_wp / (1.0_wp + par%Mw * sum(mi))
     x_aq = [x_w, 0.0_wp, 0.0_wp]
     y = [1.0_wp, 0.0_wp, 0.0_wp]
 
@@ -638,6 +653,186 @@ contains
       end if
       r = (log(x_w) + la(1)) - lg(1)
     end function iso_residual
-  end function psat_brine
+  end function psat_fixed
+
+  ! --------------------------------------------------------------
+  ! Brine vapour pressure for any composition of the six ions
+  ! mi = [Na, Cl, K, Ca, Mg, SO4] [mol/kg water], x_w = 1/(1 + Mw*sum(mi)), on a
+  ! VERIFIED bracket: a port of ms_ecpa.psat.solve_psat_isofugacity (the route
+  ! of the Python multi-salt psat), constant for constant:
+  !   1. the bracket [lo_fac, hi_fac]*p0 (default 0.50, 1.10) is used only if both
+  !      ends are clean and of opposite sign and 25 samples show exactly one sign
+  !      change; then the same Brent call as psat_brine, and the root must be
+  !      interior and pass the two-sided crossing check;
+  !   2. otherwise 97-point scans of [0.35, 1.30]*p0, then [0.12, 1.80]*p0: one
+  !      clean sign change -> bisection that never lands on a contaminated
+  !      sample (|f| <= 1e-11), to width 1e-9 in ln P, then the crossing check;
+  !      more than one sign change -> failure.
+  ! Concentrated brines (P/p0 well below 0.5) and the cold end need step 2.
+  ! Returns bar, NaN when no single clean root exists.
+  ! --------------------------------------------------------------
+  function psat_brine_mi(par, T, mi_in, p0_Pa, lo_fac, hi_fac) result(Pbar)
+    type(par_t), intent(in) :: par
+    real(wp), intent(in) :: T, mi_in(6), p0_Pa
+    real(wp), intent(in), optional :: lo_fac, hi_fac
+    real(wp) :: Pbar
+    real(wp), parameter :: DEGEN = 1.0e-11_wp, REFINE_W = 1.0e-9_wp, H_CHK = 1.0e-6_wp
+    real(wp), parameter :: XTOL = 1.0e-12_wp, RTOL = 1.0e-10_wp
+    real(wp), parameter :: WLO(2) = [0.35_wp, 0.12_wp], WHI(2) = [1.30_wp, 1.80_wp]
+    real(wp) :: mi(6), x_w, x_aq(3), y(3), lof, hif, lo, hi, flo, fhi, lnP, margin
+    real(wp) :: a, fa, b, fb, width
+    logical :: oklo, okhi
+    integer :: ierr, nch, w
+
+    lof = 0.50_wp
+    hif = 1.10_wp
+    if (present(lo_fac)) lof = lo_fac
+    if (present(hi_fac)) hif = hi_fac
+    Pbar = nan_wp()
+    if (.not. (ieee_is_finite(p0_Pa) .and. p0_Pa > 0.0_wp)) return
+    mi = mi_in
+    x_w = 1.0_wp / (1.0_wp + par%Mw * sum(mi))
+    x_aq = [x_w, 0.0_wp, 0.0_wp]
+    y = [1.0_wp, 0.0_wp, 0.0_wp]
+
+    ! ---- 1. the historical bracket, only if it verifies
+    lo = log(lof * p0_Pa)
+    hi = log(hif * p0_Pa)
+    call probe(lo, flo, oklo)
+    call probe(hi, fhi, okhi)
+    if (oklo .and. okhi .and. ((flo > 0.0_wp) .neqv. (fhi > 0.0_wp))) then
+       call scan(lof, hif, 25, nch, a, fa, b, fb)
+       if (nch == 1) then
+          call brentq(iso_residual, lo, hi, XTOL, RTOL, 100, lnP, ierr)
+          if (ierr == 0) then
+             margin = max(XTOL, RTOL * abs(lnP))
+             if (lo + margin < lnP .and. lnP < hi - margin .and. crossing(lnP)) then
+                Pbar = exp(lnP) / 1.0e5_wp
+                return
+             end if
+          end if
+       end if
+    end if
+    ! ---- 2. adaptive scans
+    do w = 1, 2
+       call scan(WLO(w), WHI(w), 97, nch, a, fa, b, fb)
+       if (nch > 1) return
+       if (nch == 1) then
+          call bisect_clean(a, fa, b, fb, lnP, width)
+          if (width > 1.0e-6_wp * max(1.0_wp, abs(lnP))) return
+          if (.not. crossing(lnP)) return
+          Pbar = exp(lnP) / 1.0e5_wp
+          return
+       end if
+    end do
+
+  contains
+
+    function iso_residual(lnPx) result(r)
+      real(wp), intent(in) :: lnPx
+      real(wp) :: r
+      real(wp) :: P, la(3), lg(3), dum3(3), dum2(2)
+      logical :: oka, okg
+      integer :: nit
+      P = exp(lnPx)
+      call lnphi_aq(par, x_aq, mi, T, P, la, dum3, oka, nit)
+      if (.not. oka) then
+         r = nan_wp()
+         return
+      end if
+      call lnphi_gas(par, y, T, P, -1.0_wp, 0.99_wp, lg, dum2, okg)
+      if (.not. okg) then
+         r = nan_wp()
+         return
+      end if
+      r = (log(x_w) + la(1)) - lg(1)
+    end function iso_residual
+
+    subroutine probe(x, v, ok)              ! psat._probe
+      real(wp), intent(in) :: x
+      real(wp), intent(out) :: v
+      logical, intent(out) :: ok
+      v = iso_residual(x)
+      ok = ieee_is_finite(v)
+      if (ok) ok = abs(v) > DEGEN
+    end subroutine probe
+
+    subroutine scan(fl, fh, n, nch, xa, va, xb, vb)
+      ! psat._scan + psat._sign_changes: n samples of numpy.linspace(log(fl p0),
+      ! log(fh p0), n); sign changes between consecutive VALID samples; the first
+      ! change is returned
+      real(wp), intent(in) :: fl, fh
+      integer, intent(in) :: n
+      integer, intent(out) :: nch
+      real(wp), intent(out) :: xa, va, xb, vb
+      real(wp) :: l0, l1, step, x, v, xp, vp
+      logical :: ok, have
+      integer :: i
+      l0 = log(fl * p0_Pa)
+      l1 = log(fh * p0_Pa)
+      step = (l1 - l0) / real(n - 1, wp)
+      nch = 0
+      have = .false.
+      xa = 0.0_wp; va = 0.0_wp; xb = 0.0_wp; vb = 0.0_wp
+      xp = 0.0_wp; vp = 0.0_wp
+      do i = 0, n - 1
+         x = real(i, wp) * step + l0
+         if (i == n - 1) x = l1
+         call probe(x, v, ok)
+         if (.not. ok) cycle
+         if (have) then
+            if ((vp > 0.0_wp) .neqv. (v > 0.0_wp)) then
+               nch = nch + 1
+               if (nch == 1) then
+                  xa = xp; va = vp; xb = x; vb = v
+               end if
+            end if
+         end if
+         xp = x; vp = v; have = .true.
+      end do
+    end subroutine scan
+
+    logical function crossing(x)            ! psat._is_true_crossing
+      real(wp), intent(in) :: x
+      real(wp) :: fm, fp
+      logical :: okm, okp
+      call probe(x - H_CHK, fm, okm)
+      call probe(x + H_CHK, fp, okp)
+      crossing = okm .and. okp
+      if (crossing) crossing = (fm > 0.0_wp) .neqv. (fp > 0.0_wp)
+    end function crossing
+
+    subroutine bisect_clean(lo_in, flo_in, hi_in, fhi_in, xr, wd)   ! psat._bisect_clean
+      real(wp), intent(in) :: lo_in, flo_in, hi_in, fhi_in
+      real(wp), intent(out) :: xr, wd
+      real(wp), parameter :: FR(9) = [0.5_wp, 0.45_wp, 0.55_wp, 0.40_wp, 0.60_wp, &
+                                      0.35_wp, 0.65_wp, 0.30_wp, 0.70_wp]
+      real(wp) :: l, fl, h, fh, wdt, mid, fm
+      logical :: ok, got
+      integer :: it, k
+      l = lo_in; fl = flo_in; h = hi_in; fh = fhi_in
+      do it = 1, 200
+         wdt = h - l
+         if (wdt <= max(REFINE_W, XTOL + RTOL * abs(0.5_wp * (l + h)))) exit
+         got = .false.
+         do k = 1, 9
+            mid = l + FR(k) * wdt
+            call probe(mid, fm, ok)
+            if (ok) then
+               got = .true.
+               exit
+            end if
+         end do
+         if (.not. got) exit
+         if ((fm > 0.0_wp) .eqv. (fl > 0.0_wp)) then
+            l = mid; fl = fm
+         else
+            h = mid; fh = fm
+         end if
+      end do
+      xr = 0.5_wp * (l + h)
+      wd = h - l
+    end subroutine bisect_clean
+  end function psat_brine_mi
 
 end module ecpa_colligative
