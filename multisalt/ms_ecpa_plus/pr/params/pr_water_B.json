@@ -1,0 +1,9 @@
+{
+ "b1": 1.4189298000000001e-05,
+ "a01": 0.12315911792162867,
+ "c11": 0.67941705,
+ "epsW": 2020.2673999999997,
+ "bettaW": 0.07467267350000001,
+ "a0_over_Rb_K": 1043.98832,
+ "note": "second local minimum of fit_water.py (start at the rounded Chabab 2019 values); psat+rho AAD sum 2.67 % vs 1.18 % for pr_water.json; kept as a sensitivity set with an association energy near the SRK and e-PR-CPA values"
+}

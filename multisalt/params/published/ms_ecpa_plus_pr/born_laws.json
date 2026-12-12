@@ -1,0 +1,18 @@
+{
+ "description": "Temperature-dependent Born radius and Peneloux shift of Ca2+ and Mg2+: R_B(T) = R_B(298.15) (1 + b1 x + b2 x^2), x = (T - 298.15 K)/100 K; c(T) = c_published(T) + (dA y + dC y^2) 1e-6 m3/mol, y = (T - 298.15 K)/Tc_water. Both vanish at 298.15 K; both are polynomials, so every T-derivative is continuous.",
+ "source": "Joint fit (polynomial law) on osmotic coefficients, water activities and densities of CaCl2 and MgCl2 brines up to 6 mol/kg, laboratories held out (EoS_Benchmark_v2work bench/pilot_ion_pairing/joint_fit.py, 2026-10-04, GasBrineBench v1.2-dev 60b16c4). Starting values of the final refit, which fits these four constants per ion together with every other parameter.",
+ "ions": {
+  "Ca": {
+   "b1": 0.2629,
+   "b2": -0.0003,
+   "dA": -48.778,
+   "dC": 0.0
+  },
+  "Mg": {
+   "b1": 0.2802,
+   "b2": -0.0147,
+   "dA": -38.311,
+   "dC": -0.411
+  }
+ }
+}

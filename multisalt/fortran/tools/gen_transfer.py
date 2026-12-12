@@ -31,7 +31,8 @@ def render():
     from ms_ecpa_plus import pr as PRF          # the PR model's own constants
     Q = PRF.load().parameters
     G = T.GASES
-    assert set(G) == set(ORDER), tuple(G)
+    # the compiled library carries these four; O2 (Paper V) is a Python-only transfer gas
+    assert set(ORDER) <= set(G), tuple(G)
     none = -1.0                                   # "no such factor" (H2 s; N2/H2 s_K)
     kij = [k for g in ORDER for k in G[g]["kij"]]
     lines = [
