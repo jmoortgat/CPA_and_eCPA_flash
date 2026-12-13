@@ -336,7 +336,7 @@ def stable_flash(T, p, N, nion, _flash=W.flash):
 
 def paper():
     """twophase_worker.main() with exact_twophase as route (b), on the stable root of the
-    CO2-rich phase (stable_flash; revision 1, Reviewer 2.11)."""
+    CO2-rich phase (stable_flash)."""
     W.flash = stable_flash
     def sa(T, p, N, nion, fl, h=None):
         ex = exact_twophase(T, p, N, nion, fl)

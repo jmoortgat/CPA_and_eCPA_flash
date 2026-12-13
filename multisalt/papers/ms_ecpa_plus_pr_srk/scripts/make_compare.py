@@ -209,7 +209,7 @@ def _scores(model, fold=None):
     for c in IONS + ["T_K", "P_bar", "value", "pred"]:
         d[c] = pd.to_numeric(d[c], errors="coerce")
     d["salt"] = [_salt(r) for _, r in d[IONS].iterrows()]
-    # revision 1: the score files hold Delta_sol H from validation_iv.dh_sol before the fix of
+    # the score files hold Delta_sol H from validation_iv.dh_sol before the fix of
     # ms-eCPA dcae1b9 (salt-free x passed with the molalities); results_cache/dh_sol_truex_<model>.json
     # holds the same points on the corrected route (true mole fractions with the ions).
     fx = HERE.parent / "results_cache" / f"dh_sol_truex_{model}.json"
@@ -394,7 +394,7 @@ def _ci(d):
         m = m & ok
         if m.sum() >= 5:
             out[name] = _boot(f("srk")[m] - f("pr")[m], grp[m])
-            # the two deviations on the same points (revision 1: shown with the interval)
+            # the two deviations on the same points (shown with the interval)
             out[name].update(srk=float(f("srk")[m].mean()), pr=float(f("pr")[m].mean()))
     # held-out: pair SRK and PR on the same held-out data rows
     import pandas as pd

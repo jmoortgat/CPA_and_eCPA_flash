@@ -1,4 +1,4 @@
-"""R2.10/R2.11: Span-Wagner reference for c_f at 298.15 K on the STABLE two-phase solution
+"""Span-Wagner reference for c_f at 298.15 K on the STABLE two-phase solution
 (the branches and tangent-plane test of vl_branches.py), 1 mol/kg NaCl, 57-73 bar, and the
 decomposition of dV_T/dp into aqueous, CO2-rich and transfer terms (as tp_reference.py).
 Reference: CO2-rich phase = pure CO2 from Span-Wagner on its own stable side (vapor below

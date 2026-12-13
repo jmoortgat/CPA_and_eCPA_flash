@@ -1,4 +1,4 @@
-"""SI figure for R2.10/R2.11: c_f of CO2-brine (0.10 mol CO2, 0.90 mol water, 1 mol/kg NaCl)
+"""SI figure: c_f of CO2-brine (0.10 mol CO2, 0.90 mol water, 1 mol/kg NaCl)
 on the stable two-phase solution of each model, with the Span-Wagner reference.
 (a) 298.15 K, 56-100 bar; (b) 348.15 K, 80-250 bar. Reads ../results_cache/tp_ref_stable_<m>.json
 and tp_reference_<m>.json (tp_ref_stable.py, tp_reference.py). Output: ../figures/cf_reference.pdf/.png (the SI file name)"""

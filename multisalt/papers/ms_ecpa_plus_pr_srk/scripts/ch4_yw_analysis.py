@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Reviewer 2, point 7: why ms-eCPA+(PR) predicts a lower water content of the CH4-rich phase
+"""Why ms-eCPA+(PR) predicts a lower water content of the CH4-rich phase
 than ms-eCPA+ (SRK) in the salt-free CH4-water system.
 
     python3 ch4_yw_analysis.py {srk|pr} OUT.json      (one model per process)

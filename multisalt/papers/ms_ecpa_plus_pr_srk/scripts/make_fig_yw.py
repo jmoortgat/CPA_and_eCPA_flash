@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""SI figure for Reviewer 2, point 7, from ../results_cache/yw_srk.json and yw_pr.json
+"""SI figure of the water content of the CH4-rich phase, from ../results_cache/yw_srk.json and yw_pr.json
 (ch4_yw_analysis.py).
 
 (a) PR minus SRK: ln phi_w^V in the CH4-rich phase and ln(x_w phi_w^aq) of the aqueous phase,

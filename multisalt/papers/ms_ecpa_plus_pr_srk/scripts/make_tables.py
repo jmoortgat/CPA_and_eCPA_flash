@@ -334,7 +334,7 @@ for key, tag in ((S, "S"), (E, "E")):
             put(f"{g}y{bt}{tag}", row("binary", f"{gas} y_H2O, {band}")[key])
         put(f"{g}sol{tag}", row("brine_gas", f"{gas} in brine, all salts")[key])
         put(f"{g}solNaCl{tag}", row("brine_gas", f"{gas} in brine, NaCl")[key])
-        for _salt in ("KCl", "CaCl2", "MgCl2", "Na2SO4"):       # revision 1
+        for _salt in ("KCl", "CaCl2", "MgCl2", "Na2SO4"):
             try:
                 put(f"{g}sol{_salt.replace('2', 'Two').replace('4', 'Four')}{tag}",
                     row("brine_gas", f"{gas} in brine, {_salt}")[key])
@@ -426,7 +426,7 @@ put("ciNsig", str(sum(1 for _r in _CI.values() if _r["labs"] >= 2 and (_r["lo"] 
 put("ciNtot", str(sum(1 for _r in _CI.values() if _r["labs"] >= 2)))
 
 # controls (controls_compare.py): Born(T) ablation, the symmetric pure-component control and
-# (revision 1) the temperature-independent water-gas coefficients
+# the temperature-independent water-gas coefficients
 _CT = json.loads((RESD / "controls.json").read_text())
 # the table keeps the two controls of the original text; the temperature-independent control is
 # given in the text as ranges only (macros ctKc* below)
@@ -490,7 +490,7 @@ put("rsMaxD", max(abs(_RS[m]["conv"][m]["held_out"][p]["aad"] - _RS[m]["paper"][
 _pd = _CT["paired"]["CO2 in CaCl2 and MgCl2 brines"]
 put("ctDivBornS", _pd["srk_noborn"]["mean"]); put("ctDivBornE", _pd["pr_noborn"]["mean"])
 
-# ---------- main-text summary (revision 1, Reviewer 1): deviations of both models on the same
+# ---------- main-text summary: deviations of both models on the same
 # points, the laboratory-resampled 95 % interval of their difference, and the scatter between
 # laboratories (GasBrineBench consensus: robust standard deviation, 1.4826 MAD, of the deviation
 # of each source from the other sources at about the same state; per gas and property)

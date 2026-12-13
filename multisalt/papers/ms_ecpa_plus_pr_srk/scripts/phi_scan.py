@@ -1,5 +1,5 @@
 """Osmotic coefficients of CaCl2 and MgCl2 brines with ms-eCPA+ (SRK) or ms-eCPA+(PR), final
-all-data parameters, and the term-by-term decomposition of ln a_w (R2.5, R2.6).
+all-data parameters, and the term-by-term decomposition of ln a_w.
 
 usage: python3 phi_scan.py {srk|pr} OUT.json      (one model per process)
 -> ../results_cache/phi_scan_<model>.json

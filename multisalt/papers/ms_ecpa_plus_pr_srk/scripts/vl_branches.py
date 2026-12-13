@@ -1,4 +1,4 @@
-"""R2.11: the vapor-liquid change of the CO2-rich phase at 298.15 K.
+"""The vapor-liquid change of the CO2-rich phase at 298.15 K.
 
 For each brine of Section 4.6 (feed 0.90 mol water + 0.10 mol CO2; NaCl 0, 1, 4 and
 CaCl2 2 mol/kg), we follow two two-phase solutions over 56-76 bar:

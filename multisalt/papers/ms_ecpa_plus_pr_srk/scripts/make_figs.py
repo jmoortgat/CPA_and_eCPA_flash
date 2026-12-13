@@ -183,7 +183,7 @@ def _items():
 
 def _noise(label):
     """Inter-source scatter (percent) of the property in a dumbbell label: GasBrineBench v1.2
-    consensus, robust scale over all compared data points OF THAT GAS (revision 1; the
+    consensus, robust scale over all compared data points OF THAT GAS (the
     submitted figure pooled the gases); None if not applicable."""
     import data_band as DB
     gas = next((g for t, g in (("CO$_2$", "co2"), ("CH$_4$", "ch4"), ("N$_2$", "n2"),

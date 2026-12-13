@@ -1,6 +1,5 @@
 """Counts behind the SI table of fit, scored and held-out data points per property, with the
-publications and laboratories behind them, and the laboratory-weighted SRK - PR differences
-(Reviewer 2, point 8).
+publications and laboratories behind them, and the laboratory-weighted SRK - PR differences.
 
 Inputs: the final fits (../fits: fit subsample, fold sizes, model values at every data point),
 GasBrineBench v1.2.0 (gbb12), the laboratory grouping and folds (cvlib), and

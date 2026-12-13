@@ -1,4 +1,4 @@
-"""R2.10: independent reference for the two-phase compressibility c_f of CO2-brine.
+"""Independent reference for the two-phase compressibility c_f of CO2-brine.
 
 For each model (separate process) and each state of the paper's grid at 298.15 K
 (60-100 bar) and 348.15 K (80-250 bar), feed 0.90 mol water + 0.10 mol CO2 in
