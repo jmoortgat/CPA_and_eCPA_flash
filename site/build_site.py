@@ -136,6 +136,10 @@ def notebook_page(source: str) -> dict:
     nb["cells"] = [front, intro] + nb["cells"]
     for cell in nb["cells"]:
         cell.pop("id", None)
+        # Quarto (1.8) joins a cell source given as one string without its line
+        # breaks (words run together, the front matter shows as text): store lists
+        if isinstance(cell["source"], str):
+            cell["source"] = cell["source"].splitlines(keepends=True)
     nb["nbformat_minor"] = max(nb.get("nbformat_minor", 4), 4)
     return nb
 
