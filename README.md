@@ -10,27 +10,28 @@
 [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.22212018-1682D4.svg?style=flat-square)](https://doi.org/10.5281/zenodo.22212018)
 
 This repository holds the code, data and executable papers of a series of
-three articles by J. Moortgat, F. M. Coelho and A. Firoozabadi on phase
-equilibria of CO₂, CH₄, N₂, H₂, C₂H₆, C₃H₈ and their mixtures in water and
-brines. In the repository the articles are called Paper I, Paper II and
-Paper III, in order of publication:
+four articles by J. Moortgat and A. Firoozabadi (with F. M. Coelho for the
+first three) on phase equilibria of CO₂, CH₄, N₂, H₂, C₂H₆, C₃H₈ and their
+mixtures in water and brines. In the repository the articles are called
+Paper I, Paper II, Paper III and the PR paper, in order of publication:
 
 | Name | Article | Model and code | Executable paper |
 |---|---|---|---|
 | **Paper I** | Fast and Robust Phase Equilibrium Computations for CO₂ + H₂O + NaCl Mixtures Using the Electrolyte Cubic-Plus-Association Equation of State. *Ind. Eng. Chem. Res.* **2026**, 65, 20081–20103. [doi:10.1021/acs.iecr.6c02626](https://doi.org/10.1021/acs.iecr.6c02626) | eCPA for CO₂ + H₂O + NaCl: [`code/`](code/README.md) | [`ecpa_flash_paper.ipynb`](notebooks/ecpa_flash_paper.ipynb) |
 | **Paper II** | Phase Equilibria of CO₂ and CH₄ in Multisalt Brines: Parametrization and Validation of an Ion-Specific Electrolyte Cubic-Plus-Association Equation of State. *Energy Fuels* **2026**, 40, 23472–23484. [doi:10.1021/acs.energyfuels.6c04568](https://doi.org/10.1021/acs.energyfuels.6c04568) | ms-eCPA: [`multisalt/`](multisalt/README.md) | [`ms_ecpa_parametrization_paper.ipynb`](notebooks/ms_ecpa_parametrization_paper.ipynb) |
 | **Paper III** | Phase Equilibria of CO₂, CH₄, N₂, H₂, C₂H₆, C₃H₈, and Mixtures in Multisalt Brines: Robust Stability and Flash Computations with an Ion-Specific Electrolyte Cubic-Plus-Association Equation of State. *Energy Fuels* **2026**, 40, 24867–24882. [doi:10.1021/acs.energyfuels.6c04569](https://doi.org/10.1021/acs.energyfuels.6c04569) | ms-eCPA: [`multisalt/`](multisalt/README.md) | [`ms_ecpa_flash_paper.ipynb`](notebooks/ms_ecpa_flash_paper.ipynb) |
+| **PR paper** | Peng–Robinson versus Soave–Redlich–Kwong in a Multi-Salt Electrolyte Cubic-Plus-Association Equation of State. *Ind. Eng. Chem. Res.* **2026**, 65, 25497–25513. [doi:10.1021/acs.iecr.6c05263](https://doi.org/10.1021/acs.iecr.6c05263) | ms-eCPA+ with SRK and with PR: [`multisalt/papers/ms_ecpa_plus_pr_srk/`](multisalt/papers/ms_ecpa_plus_pr_srk/README.md) | [`ms_ecpa_plus_pr_srk_paper.ipynb`](notebooks/ms_ecpa_plus_pr_srk_paper.ipynb) |
 
 - [`docs/papers.md`](docs/papers.md): each paper, its code, how to
   reproduce its figures and tables, and which published values the released
   code does not reproduce.
-- [`docs/models.md`](docs/models.md): the two models compared, and which one
+- [`docs/models.md`](docs/models.md): the models compared, and which one
   to use.
 - [API reference](https://jmoortgat.github.io/CPA_and_eCPA_flash/api/) on the documentation website: the public functions of both packages, generated from their docstrings.
 
 ---
 
-## The two models
+## The models
 
 **eCPA of Paper I** ([`code/`](code/README.md), package `ecpa`, on PyPI as
 `ecpa-flash`). CO₂ + H₂O + NaCl with the eCPA parameters of Coelho, Franco
@@ -46,6 +47,16 @@ with the same results; the scripts behind every figure and table of both
 papers. The experimental data come from
 [GasBrineBench](https://github.com/jmoortgat/GasBrineBench) v1.1.1
 ([doi:10.5281/zenodo.22898153](https://doi.org/10.5281/zenodo.22898153)).
+
+**ms-eCPA+ of the PR paper** ([`multisalt/ms_ecpa_plus/`](multisalt/ms_ecpa_plus/),
+package `ms_ecpa_plus`). ms-eCPA with explicit ion hydration and, for Ca²⁺
+and Mg²⁺, a temperature-dependent Born radius and volume shift, in two
+versions: ms-eCPA+ with the
+Soave–Redlich–Kwong cubic term, as in ms-eCPA, and ms-eCPA+(PR) with the
+Peng–Robinson cubic term. Both are fitted with the same objective to the
+same data and cover the same gases and ions as ms-eCPA. The experimental
+data come from GasBrineBench v1.2.0
+([doi:10.5281/zenodo.23243932](https://doi.org/10.5281/zenodo.23243932)).
 
 ---
 
@@ -75,7 +86,9 @@ conda env create -f code/environment.yml
 ```
 
 ms-eCPA is used from the source tree: run its scripts from `multisalt/` with
-`PYTHONPATH=multisalt` (see [`multisalt/README.md`](multisalt/README.md)).
+`PYTHONPATH=multisalt` (see [`multisalt/README.md`](multisalt/README.md)),
+and so is ms-eCPA+ (see
+[`multisalt/papers/ms_ecpa_plus_pr_srk/README.md`](multisalt/papers/ms_ecpa_plus_pr_srk/README.md)).
 
 ---
 
@@ -92,6 +105,7 @@ Google Colab, where the setup cell clones the repository.
 | [`ms_ecpa_parametrization_tutorial.ipynb`](notebooks/ms_ecpa_parametrization_tutorial.ipynb) | Tutorial for ms-eCPA: parameters, brine density, osmotic coefficients, gas solubility in single and mixed brines (Paper II) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/jmoortgat/CPA_and_eCPA_flash/blob/main/notebooks/ms_ecpa_parametrization_tutorial.ipynb) |
 | [`ms_ecpa_flash_paper.ipynb`](notebooks/ms_ecpa_flash_paper.ipynb) | Paper III with its Supporting Information, executable | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/jmoortgat/CPA_and_eCPA_flash/blob/main/notebooks/ms_ecpa_flash_paper.ipynb) |
 | [`ms_ecpa_flash_tutorial.ipynb`](notebooks/ms_ecpa_flash_tutorial.ipynb) | Tutorial for ms-eCPA: stability test, two- and three-phase flash, gas mixtures, other gases, Fortran backend (Paper III) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/jmoortgat/CPA_and_eCPA_flash/blob/main/notebooks/ms_ecpa_flash_tutorial.ipynb) |
+| [`ms_ecpa_plus_pr_srk_paper.ipynb`](notebooks/ms_ecpa_plus_pr_srk_paper.ipynb) | PR paper with its Supporting Information, executable | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/jmoortgat/CPA_and_eCPA_flash/blob/main/notebooks/ms_ecpa_plus_pr_srk_paper.ipynb) |
 
 Each executable paper holds the full text of the article and its Supporting
 Information, with hidden code cells that regenerate every figure and table.
@@ -107,8 +121,8 @@ state.
 CPA_and_eCPA_flash/
 ├── README.md                  # this page
 ├── docs/
-│   ├── papers.md              # the three papers and their code
-│   └── models.md              # the two models compared
+│   ├── papers.md              # the four papers and their code
+│   └── models.md              # the models compared
 ├── notebooks/                 # executable papers and tutorials
 ├── code/                      # Paper I: eCPA for CO2 + H2O + NaCl (package ecpa)
 │   └── README.md
@@ -116,7 +130,9 @@ CPA_and_eCPA_flash/
 ├── REPRODUCING_FIGURES.md     # Paper I: command for each figure
 ├── multisalt/                 # Papers II and III: ms-eCPA (package ms_ecpa)
 │   ├── README.md
-│   └── PUBLISHED_VS_RELEASED.md
+│   ├── PUBLISHED_VS_RELEASED.md
+│   ├── ms_ecpa_plus/          # PR paper: ms-eCPA+ and ms-eCPA+(PR) (package ms_ecpa_plus)
+│   └── papers/                # PR paper: scripts, fits and stored results
 ├── tests/                     # tests of the Paper I package
 ├── paper.md, paper.bib        # JOSS paper on the Paper I software
 ├── pyproject.toml             # pip install of the Paper I package
@@ -168,6 +184,18 @@ releases).
   pages   = {24867--24882},
   doi     = {10.1021/acs.energyfuels.6c04569}
 }
+
+@article{moortgat2026prsrk,
+  author  = {Moortgat, Joachim and Firoozabadi, Abbas},
+  title   = {Peng--Robinson versus Soave--Redlich--Kwong in a Multi-Salt Electrolyte
+             Cubic-Plus-Association Equation of State},
+  journal = {Industrial \& Engineering Chemistry Research},
+  year    = {2026},
+  volume  = {65},
+  number  = {48},
+  pages   = {25497--25513},
+  doi     = {10.1021/acs.iecr.6c05263}
+}
 ```
 
 The eCPA of Paper I uses the parametrization of
@@ -192,6 +220,6 @@ The eCPA of Paper I uses the parametrization of
 
 Bug reports, questions and pull requests are welcome; see
 [CONTRIBUTING.md](CONTRIBUTING.md) and the [Code of Conduct](CODE_OF_CONDUCT.md).
-The code is under the [MIT license](LICENSE). The three articles are open
+The code is under the [MIT license](LICENSE). The four articles are open
 access under the
 [Creative Commons Attribution 4.0 license](https://creativecommons.org/licenses/by/4.0/).

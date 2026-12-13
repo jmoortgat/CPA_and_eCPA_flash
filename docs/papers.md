@@ -1,22 +1,23 @@
 # The papers and their code
 
-This repository holds the code of three journal articles by J. Moortgat,
-F. M. Coelho and A. Firoozabadi. Throughout the repository they are called
-**Paper I**, **Paper II** and **Paper III**, in order of publication. The
-numbering is ours; the journals do not use it.
+This repository holds the code of four journal articles by J. Moortgat and
+A. Firoozabadi, the first three with F. M. Coelho. Throughout the repository
+they are called **Paper I**, **Paper II**, **Paper III** and the **PR paper**,
+in order of publication. The names are ours; the journals do not use them.
 
 | Name | Article | Model | Code | Executable paper |
 |---|---|---|---|---|
 | Paper I | *Ind. Eng. Chem. Res.* 2026, 65, 20081–20103 | eCPA for CO₂ + H₂O + NaCl | [`code/`](../code/README.md) (package `ecpa`) | [`ecpa_flash_paper.ipynb`](../notebooks/ecpa_flash_paper.ipynb) |
 | Paper II | *Energy Fuels* 2026, 40, 23472–23484 | ms-eCPA, parametrization and validation | [`multisalt/`](../multisalt/README.md) (package `ms_ecpa`) | [`ms_ecpa_parametrization_paper.ipynb`](../notebooks/ms_ecpa_parametrization_paper.ipynb) |
 | Paper III | *Energy Fuels* 2026, 40, 24867–24882 | ms-eCPA, stability and flash computations, more gases | [`multisalt/`](../multisalt/README.md) (package `ms_ecpa`) | [`ms_ecpa_flash_paper.ipynb`](../notebooks/ms_ecpa_flash_paper.ipynb) |
+| PR paper | *Ind. Eng. Chem. Res.* 2026, 65, 25497–25513 | ms-eCPA+ with the SRK and with the PR cubic term | [`multisalt/papers/ms_ecpa_plus_pr_srk/`](../multisalt/papers/ms_ecpa_plus_pr_srk/README.md) (package `ms_ecpa_plus`) | [`ms_ecpa_plus_pr_srk_paper.ipynb`](../notebooks/ms_ecpa_plus_pr_srk_paper.ipynb) |
 
 Each executable paper is a Jupyter notebook with the full text of the
 article and its Supporting Information, and code cells that regenerate every
-figure and table. [`models.md`](models.md) compares the two models and
+figure and table. [`models.md`](models.md) compares the models and
 explains which one to use.
 
-All three articles are open access under the
+All four articles are open access under the
 [Creative Commons Attribution 4.0 license](https://creativecommons.org/licenses/by/4.0/).
 
 ---
@@ -111,6 +112,37 @@ of State. *Energy & Fuels* **2026**, 40 (45), 24867–24882.
   cover its 302.15 K point. See
   [`multisalt/PUBLISHED_VS_RELEASED.md`](../multisalt/PUBLISHED_VS_RELEASED.md).
 
+## PR paper
+
+J. Moortgat, A. Firoozabadi. Peng–Robinson versus Soave–Redlich–Kwong in a Multi-Salt Electrolyte Cubic-Plus-Association Equation of State. *Industrial & Engineering Chemistry
+Research* **2026**, 65 (48), 25497–25513.
+[doi:10.1021/acs.iecr.6c05263](https://doi.org/10.1021/acs.iecr.6c05263)
+
+- **Content.** Two versions of ms-eCPA+, the ms-eCPA model with explicit ion
+  hydration: one with the Soave–Redlich–Kwong (SRK) cubic term and one with
+  the Peng–Robinson (PR) cubic term. Both are fitted with the same objective
+  to the same data and tested on laboratories left out of the fit. The paper
+  compares gas solubility, the water content of the gas-rich phase, brine
+  properties, and derivative properties that enter no fit, such as the
+  two-phase compressibility.
+- **Code.** [`multisalt/ms_ecpa_plus/`](../multisalt/ms_ecpa_plus/) (package
+  `ms_ecpa_plus`, a layer on `ms_ecpa`), with the PR version in
+  `multisalt/ms_ecpa_plus/pr/`. The final parameters are in
+  `multisalt/params/published/`.
+- **Notebook.** [`ms_ecpa_plus_pr_srk_paper.ipynb`](../notebooks/ms_ecpa_plus_pr_srk_paper.ipynb)
+  (the executable paper).
+- **Reproduction.** [`multisalt/papers/ms_ecpa_plus_pr_srk/README.md`](../multisalt/papers/ms_ecpa_plus_pr_srk/README.md):
+  `run_final.sh` recomputes every figure and table from the final parameters
+  (about 25 minutes on a laptop) or redraws them from the stored results. The
+  fits are stored, not repeated.
+- **Experimental data.** GasBrineBench v1.2.0
+  ([doi:10.5281/zenodo.23243932](https://doi.org/10.5281/zenodo.23243932)),
+  downloaded on first use.
+- **Published and released numbers.** The same README lists the differences:
+  the SI table of held-out counts (3080 and 990 published, 3078 and 988 as in
+  the corrected Table 1), the SRK curves of the SI k_ij figure, and the
+  caloric row of the table-of-contents graphic.
+
 ---
 
 ## Which release reproduces which paper
@@ -120,6 +152,7 @@ of State. *Energy & Fuels* **2026**, 40 (45), 24867–24882.
 | Paper I | 1.0.0 (published code), 1.0.2 and later (corrected) | see `CHANGELOG.md` |
 | Paper II | 1.1.0 and later | CH₄ tables S6 and S7: see `multisalt/PUBLISHED_VS_RELEASED.md` |
 | Paper III | 1.1.0 and later | |
+| PR paper | not yet in a release (branch `main`) | see `multisalt/papers/ms_ecpa_plus_pr_srk/README.md` |
 
 The releases are archived on Zenodo
 ([doi:10.5281/zenodo.22212018](https://doi.org/10.5281/zenodo.22212018), all

@@ -1,11 +1,19 @@
-# The two models
+# The models
 
-The repository holds two equations of state. Both are electrolyte
-Cubic-Plus-Association (eCPA) models: a Soave–Redlich–Kwong cubic term, the
-Wertheim association term for water, and Debye–Hückel and Born terms for the
-ions. They differ in how the salt is described, in the gases they cover, and
-in the computations that come with them. [`papers.md`](papers.md) gives the
-articles that define them (Paper I, Paper II, Paper III).
+The repository holds three equations of state. All are electrolyte
+Cubic-Plus-Association (eCPA) models: a cubic term, the Wertheim association
+term for water, and Debye–Hückel and Born terms for the ions. They differ in
+how the salt is described, in the gases they cover, and in the computations
+that come with them. [`papers.md`](papers.md) gives the articles that define
+them (Paper I, Paper II, Paper III and the PR paper).
+
+The table compares the eCPA of Paper I and ms-eCPA. ms-eCPA+ of the PR paper
+(package `ms_ecpa_plus`, in `multisalt/ms_ecpa_plus/`) adds explicit ion
+hydration to ms-eCPA and, for Ca²⁺ and Mg²⁺, a temperature-dependent Born
+radius and volume shift. It covers the same gases and ions as ms-eCPA, is
+fitted to GasBrineBench v1.2.0, and comes in two versions: ms-eCPA+ with the
+Soave–Redlich–Kwong cubic term and ms-eCPA+(PR) with the Peng–Robinson cubic
+term. The PR paper compares the two versions.
 
 | | eCPA of Paper I | ms-eCPA of Papers II and III |
 |---|---|---|
@@ -31,6 +39,11 @@ articles that define them (Paper I, Paper II, Paper III).
   starts. ms-eCPA, with its ion-specific parameters, gives the same model for
   NaCl as for the other salts, which matters when results for several brines
   are compared.
+- **A Peng–Robinson cubic term, as in most compositional reservoir
+  simulators:** use ms-eCPA+(PR). The PR paper finds PR slightly more
+  accurate for CO₂ solubility and SRK for the water content of the CH₄-rich
+  phase, with no significant difference for the other gases and the brine
+  properties.
 - **Reproducing a published figure or table:** use the code of that paper and
   its executable notebook; see [`papers.md`](papers.md).
 

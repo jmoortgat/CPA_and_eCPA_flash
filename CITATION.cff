@@ -78,3 +78,19 @@ references:
     start: 24867
     end: 24882
     doi: 10.1021/acs.energyfuels.6c04569
+  - type: article
+    title: >-
+      Peng–Robinson versus Soave–Redlich–Kwong in a Multi-Salt Electrolyte
+      Cubic-Plus-Association Equation of State
+    authors:
+    - family-names: Moortgat
+      given-names: Joachim
+    - family-names: Firoozabadi
+      given-names: Abbas
+    journal: "Industrial & Engineering Chemistry Research"
+    year: 2026
+    volume: 65
+    issue: 48
+    start: 25497
+    end: 25513
+    doi: 10.1021/acs.iecr.6c05263
