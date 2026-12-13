@@ -3,7 +3,7 @@
 compare its numbers with the model evaluated in Python.
 
   ms-eCPA        vs the Python kernel (ms_ecpa) at the published parameters;
-  ms-eCPA+ SRK   vs the compiled engine bound by paperIV_refit.refit_iv (what every fit uses);
+  ms-eCPA+ SRK   vs the compiled engine bound by ms_ecpa_plus/refit/refit_iv (what every fit uses);
   ms-eCPA+(PR)   the same, PR cubic -- each in its own process (refit_iv is process-wide).
 
 Skipped when a library or a C compiler is missing.
@@ -88,7 +88,7 @@ def test_ms_ecpa_example_matches_python_kernel(tmp_path):
 _PLUS_REF = r'''
 import sys, json, numpy as np
 ROOT, sub, T, Pb, m = sys.argv[1], sys.argv[2], *map(float, sys.argv[3:6])
-sys.path[:0] = [ROOT, ROOT + "/paperIV_refit", ROOT + "/fortran/tools"]
+sys.path[:0] = [ROOT, ROOT + "/ms_ecpa_plus/refit", ROOT + "/fortran/tools"]
 import refit_iv as R
 if sub.endswith("_pr"):
     R.set_cubic("pr", "pr_water_epsSRK.json")

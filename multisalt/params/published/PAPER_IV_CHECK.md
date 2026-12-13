@@ -36,5 +36,5 @@ its "paper" column is the original submission, before the correction).
 | val_co2_yh2o | 96 | 96 / 96 | 24.72 | 24.72 | 25.03 | 25.02 | 0.02 % |
 
 Solved: number of points with a two-phase solution, ms-eCPA+ / ms-eCPA.
-Regenerate: `paperIV_refit/refit_iv.py predict --variant final --fixed-ehyd 0` with the published files
+Regenerate: `ms_ecpa_plus/refit/refit_iv.py predict --variant final --fixed-ehyd 0` with the published files
 (and `--variant msecpa --x msecpa`), blocks as listed, `ECPA_GBB` pointing to GasBrineBench v1.1.1.

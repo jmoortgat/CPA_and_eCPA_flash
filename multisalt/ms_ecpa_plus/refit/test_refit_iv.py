@@ -1,6 +1,6 @@
 """Regression checks for the Paper IV refit driver.
 
-    python -m pytest -q paperIV_refit      (from multisalt/)
+    python -m pytest -q ms_ecpa_plus/refit      (from multisalt/)
 
 Data rules and the objective. The published Paper IV parameters are checked
 against the paper's numbers in params/published/PAPER_IV_CHECK.md (regenerate

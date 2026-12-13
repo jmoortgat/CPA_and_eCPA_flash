@@ -32,7 +32,7 @@ bash ms_ecpa_plus/fortran/build.sh
 PLUS=1 bash ms_ecpa_plus/pr/fortran/build.sh
 ```
 
-Then, from `pr_paper/scripts/`, `bash run_final.sh` recomputes every result (about 25 minutes
+Then, from `scripts/`, `bash run_final.sh` recomputes every result (about 25 minutes
 on a laptop) and writes the figures to `../figures/` and the tables and number macros to
 `../tables/`. `bash run_final.sh tables figs` redraws them from `results_cache/` only.
 

@@ -74,7 +74,7 @@ _ext.register(EXTENSION)
 #: A 56-parameter state with every hydration switch on (S_hyd = 0.3069), used by
 #: the tests as a fixed "physics on" state. NOT the published ms-eCPA+ model: that
 #: is params/published/ms_ecpa_plus, bound with its CO2 scheme and switch settings by
-#: paperIV_refit/refit_iv.bind (and by the benchmark adapters).
+#: ms_ecpa_plus/refit/refit_iv.bind (and by the benchmark adapters).
 TEST_STATE = Path(__file__).resolve().parent / "tests" / "data" / "hydration_state.json"
 
 

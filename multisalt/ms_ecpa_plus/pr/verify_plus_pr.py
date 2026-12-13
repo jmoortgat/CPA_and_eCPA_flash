@@ -2,7 +2,7 @@
 with the hydration layer ON, at a real ms-eCPA+ parameter state.
 
 The parameter state is bound exactly as the refit binds it
-(paperIV_refit/refit_iv.bind in --cubic pr mode: 56-vector into
+(ms_ecpa_plus/refit/refit_iv.bind in --cubic pr mode: 56-vector into
 ms_ecpa.parameters, copied into the PR fork, Fortran parameters collected
 from the fork), so this also tests the refit's binding path.
 
@@ -48,7 +48,7 @@ def main(argv=None):
     ap.add_argument("--bin", default=None,
                     help="binary JSON (refit_iv --bin), e.g. with a CO2X scheme")
     a = ap.parse_args(argv)
-    sys.path.insert(0, str(CODE / "paperIV_refit"))
+    sys.path.insert(0, str(CODE / "ms_ecpa_plus" / "refit"))
     import refit_iv as R
     R.set_cubic("pr", a.water)
     R.NO_VANTHOFF = True

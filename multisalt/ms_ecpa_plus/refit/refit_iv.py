@@ -66,7 +66,7 @@ import pandas as pd
 warnings.filterwarnings("ignore")
 
 HERE = Path(__file__).resolve().parent
-CODE = HERE.parent                                   # multisalt/
+CODE = HERE.parents[1]                               # multisalt/
 # ms_ecpa_plus raises on CO2X_MODE != 0 without the CO2 association hook,
 # which this repository's ms_ecpa provides.
 MS_ECPA = Path(os.environ.get("MS_ECPA_ROOT", CODE)).resolve()   # this repository

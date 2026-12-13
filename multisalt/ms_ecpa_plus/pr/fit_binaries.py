@@ -7,7 +7,7 @@ the SRK best-physics chain: objective = AAD per block, equal block weights
     J = AAD(x_gas, salt-free) + AAD(y_H2O, salt-free)        [fractions]
 
 with a row the model cannot solve charged the cap (relative deviation 1),
-exactly as paperIV_refit/refit_iv.residuals. The reported AADs exclude
+exactly as ms_ecpa_plus/refit/refit_iv.residuals. The reported AADs exclude
 unsolved rows and count them separately (refit_iv.aad).
 
 Rows: GasBrineBench v1.1.1, all ions zero, quality U and lle-regime
@@ -51,7 +51,7 @@ LADDER = (0.05, 0.10, 0.02, 0.20, 0.30)
 CAP = 1.0
 PARS = {"co2": ("Ak13", "Bk13", "Ck13", "AS13", "BS13", "CS13"),
         "k12": ("Ak12", "Bk12", "Ck12")}
-#: critical constants etc. of the slot-2 gases (paperIV_refit/validation_iv.GAS
+#: critical constants etc. of the slot-2 gases (ms_ecpa_plus/refit/validation_iv.GAS
 #: and ms_ecpa.parameters for CH4).
 GASES = {
     "ch4": dict(Tc=190.56, Pc=45.992e5, w=0.01142, M=0.016, pol=2.6155e-40),

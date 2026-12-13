@@ -6,7 +6,7 @@
 
 Parameters: params/published/ms_ecpa_plus[_pr]/final.json (written by
 params/published/make_final.py from the final all-data refit). They are bound exactly as the
-fits bound them: paperIV_refit/refit_iv.bind with the Paper IV route settings of the final
+fits bound them: ms_ecpa_plus/refit/refit_iv.bind with the Paper IV route settings of the final
 model (van 't Hoff law off, hydration variant "final"), then the Born(T) laws of Ca2+ and Mg2+
 (ms_ecpa_plus.born). Every property follows the same route as in the fits and in the papers'
 tables. Libraries: build libecpa_plus (``bash ms_ecpa_plus/fortran/build.sh``) for the SRK
@@ -42,7 +42,7 @@ def _routes(cubic):
         return _LOADED["R"], _LOADED["V"], _LOADED["FP"]
     os.environ.setdefault("MS_ECPA_ROOT", str(ROOT))
     os.environ.setdefault("MS_ECPA_BACKEND", "python")
-    p = str(ROOT / "paperIV_refit")
+    p = str(ROOT / "ms_ecpa_plus" / "refit")
     if p not in sys.path:
         sys.path.insert(0, p)
     import refit_iv as R

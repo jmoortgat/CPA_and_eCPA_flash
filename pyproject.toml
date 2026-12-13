@@ -43,8 +43,12 @@ Repository = "https://github.com/jmoortgat/CPA_and_eCPA_flash"
 Issues = "https://github.com/jmoortgat/CPA_and_eCPA_flash/issues"
 
 [tool.setuptools]
-package-dir = { "" = "code", "ecpa" = "code/ecpa" }
-packages = ["ecpa"]
+# ms_ecpa (Papers II/III), ms_ecpa_plus (ms-eCPA+, SRK and PR) and fitting read their parameter
+# files and compiled libraries from the source tree (multisalt/): use them from an editable
+# install of a clone (pip install -e .).
+package-dir = { "" = "code", "ecpa" = "code/ecpa", "ms_ecpa" = "multisalt/ms_ecpa", "ms_ecpa_plus" = "multisalt/ms_ecpa_plus", "fitting" = "multisalt/fitting" }
+packages = ["ecpa", "ms_ecpa", "ms_ecpa_plus", "ms_ecpa_plus.fortran", "ms_ecpa_plus.pr",
+            "ms_ecpa_plus.pr.fortran", "fitting"]
 py-modules = ["CPA", "cpa_worker", "co2brine_simulator"]
 
 [tool.pytest.ini_options]

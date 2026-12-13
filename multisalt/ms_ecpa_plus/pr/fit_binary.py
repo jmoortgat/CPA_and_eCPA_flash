@@ -6,7 +6,7 @@ Fits the published binary parameterization of ms-eCPA,
     S13(T)  = AS13 tau^2 + BS13 tau + CS13        (Delta_13 = S13 Delta_ww)
 
 to the salt-free CO2-H2O rows of GasBrineBench (the Paper IV row filter of
-paperIV_refit/refit_iv.py::_clean: quality U, test-only and lle-regime
+ms_ecpa_plus/refit/refit_iv.py::_clean: quality U, test-only and lle-regime
 dropped, 273-633 K, P <= 3500 bar):
 
     block x : property xc_saltfree, gas co2, all ions zero

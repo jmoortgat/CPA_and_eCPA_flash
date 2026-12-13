@@ -25,7 +25,7 @@ import numpy as np
 
 HERE = Path(__file__).resolve().parent
 PAPER = HERE.parent
-KERNEL = PAPER.parent                    # multisalt/: ms_ecpa, ms_ecpa_plus, params, paperIV_refit
+KERNEL = PAPER.parents[1]               # multisalt/: ms_ecpa, ms_ecpa_plus, params, fitting
 if str(KERNEL) not in sys.path:
     sys.path.insert(0, str(KERNEL))
 NAME = {"srk": "ms-eCPA+ Born(T)", "pr": "ms-eCPA+(PR) Born(T)"}

@@ -5,7 +5,7 @@
 
 ms-eCPA        the kernel defaults (fortran/tools/gen_params.py writes the same file to
                fortran/params/paperII_III.par); load into libecpa.
-ms-eCPA+       bound exactly as every fit and score binds it (paperIV_refit.refit_iv.bind
+ms-eCPA+       bound exactly as every fit and score binds it (ms_ecpa_plus/refit/refit_iv.bind
 (SRK, PR)      with the published x56 / binaries); the file holds EVERY parameter the
                compiled engine then contains, read back from the engine; load into
                libecpa_plus / libecpa_plus_pr after ecpa_plus_install().
@@ -24,7 +24,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 PUB = ROOT / "params" / "published"
 sys.path.insert(0, str(ROOT))
-sys.path.insert(0, str(ROOT / "paperIV_refit"))
+sys.path.insert(0, str(ROOT / "ms_ecpa_plus" / "refit"))
 sys.path.insert(0, str(ROOT / "fortran" / "tools"))
 os.environ.setdefault("MS_ECPA_ROOT", str(ROOT))
 
@@ -60,7 +60,7 @@ def make_plus(cubic):
     out = PUB / sub / f"{sub}.par"
     gen_params.write_par(d, out, [
         f"{'ms-eCPA+(PR)' if cubic == 'pr' else 'ms-eCPA+ (SRK)'}: published parameter set,",
-        "read back from the compiled engine after paperIV_refit.refit_iv.bind",
+        "read back from the compiled engine after ms_ecpa_plus/refit/refit_iv.bind",
         "(params/published/make_par.py); load into "
         + ("libecpa_plus_pr" if cubic == "pr" else "libecpa_plus") + " after ecpa_plus_install()"])
     return out

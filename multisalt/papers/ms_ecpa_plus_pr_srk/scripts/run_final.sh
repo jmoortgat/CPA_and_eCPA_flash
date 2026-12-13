@@ -1,6 +1,6 @@
 #!/bin/bash
 # Recompute every model result of the PR paper with the final models, then its figures and
-# tables. Run from pr_paper/scripts:
+# tables. Run from papers/ms_ecpa_plus_pr_srk/scripts:
 #     bash run_final.sh [step ...]
 # steps (default: all): model dhsol compare controls twophase boundary exact pureco2 jt
 #                       infdil curves ch4iso yh2osalt revcf revyw phiscan foldspread si tables counts revtab figs

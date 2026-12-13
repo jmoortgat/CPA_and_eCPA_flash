@@ -3,7 +3,7 @@
 1. The fit records hold exactly the published final parameters (params/published/.../final.json).
 2. With GasBrineBench v1.2.0 available (ECPA_GBB_V12 or the cache of gbb12.py), the summaries
    rebuilt from the stored fits equal the stored compare.json and controls.json.
-Run: python -m pytest pr_paper/tests (from multisalt/).
+Run: python -m pytest papers/ms_ecpa_plus_pr_srk/tests (from multisalt/).
 """
 import json
 import math
@@ -15,7 +15,7 @@ from pathlib import Path
 import pytest
 
 PAPER = Path(__file__).resolve().parents[1]
-ROOT = PAPER.parent
+ROOT = PAPER.parents[1]
 SCRIPTS = PAPER / "scripts"
 sys.path.insert(0, str(SCRIPTS))
 
