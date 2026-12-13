@@ -143,6 +143,20 @@ Research* **2026**, 65 (48), 25497–25513.
   the corrected Table 1), the SRK curves of the SI k_ij figure, and the
   caloric row of the table-of-contents graphic.
 
+## Benchmark paper (separate repository)
+
+J. Moortgat. A comprehensive benchmark of eight thermodynamic models for gas–brine phase equilibria. *Fuel* **2026**, article 142685.
+[doi:10.1016/j.fuel.2026.142685](https://doi.org/10.1016/j.fuel.2026.142685)
+
+- **Content.** ms-eCPA, ms-eCPA+ and ms-eCPA+(PR) compared with the
+  Duan–Sun/Duan–Mao and Spycher–Pruess models, three Søreide–Whitson models,
+  e-PR-CPA, ePC-SAFT and eSAFT-VR Mie, scored on the same data with
+  published and with re-fitted parameters.
+- **Code, results and notebook.** In the repository
+  [gas-brine-eos-benchmark](https://github.com/jmoortgat/gas-brine-eos-benchmark) ([doi:10.5281/zenodo.25162179](https://doi.org/10.5281/zenodo.25162179)), with an executable version of the paper on its
+  [website](https://jmoortgat.github.io/gas-brine-eos-benchmark/). That
+  repository installs the ms-eCPA models from this one, at a fixed commit.
+
 ---
 
 ## Which release reproduces which paper

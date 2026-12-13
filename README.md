@@ -22,6 +22,11 @@ Paper I, Paper II, Paper III and the PR paper, in order of publication:
 | **Paper III** | Phase Equilibria of CO₂, CH₄, N₂, H₂, C₂H₆, C₃H₈, and Mixtures in Multisalt Brines: Robust Stability and Flash Computations with an Ion-Specific Electrolyte Cubic-Plus-Association Equation of State. *Energy Fuels* **2026**, 40, 24867–24882. [doi:10.1021/acs.energyfuels.6c04569](https://doi.org/10.1021/acs.energyfuels.6c04569) | ms-eCPA: [`multisalt/`](multisalt/README.md) | [`ms_ecpa_flash_paper.ipynb`](notebooks/ms_ecpa_flash_paper.ipynb) |
 | **PR paper** | Peng–Robinson versus Soave–Redlich–Kwong in a Multi-Salt Electrolyte Cubic-Plus-Association Equation of State. *Ind. Eng. Chem. Res.* **2026**, 65, 25497–25513. [doi:10.1021/acs.iecr.6c05263](https://doi.org/10.1021/acs.iecr.6c05263) | ms-eCPA+ with SRK and with PR: [`multisalt/papers/ms_ecpa_plus_pr_srk/`](multisalt/papers/ms_ecpa_plus_pr_srk/README.md) | [`ms_ecpa_plus_pr_srk_paper.ipynb`](notebooks/ms_ecpa_plus_pr_srk_paper.ipynb) |
 
+A separate article compares ms-eCPA, ms-eCPA+ and ms-eCPA+(PR) with other
+models for gas–brine phase equilibria on the same data: J. Moortgat. A comprehensive benchmark of eight thermodynamic models for gas–brine phase equilibria. *Fuel* **2026**, article 142685.
+[doi:10.1016/j.fuel.2026.142685](https://doi.org/10.1016/j.fuel.2026.142685). Its code, results and executable paper are in the repository
+[gas-brine-eos-benchmark](https://github.com/jmoortgat/gas-brine-eos-benchmark) ([doi:10.5281/zenodo.25162179](https://doi.org/10.5281/zenodo.25162179)), which installs the ms-eCPA models from this repository.
+
 - [`docs/papers.md`](docs/papers.md): each paper, its code, how to
   reproduce its figures and tables, and which published values the released
   code does not reproduce.
@@ -195,6 +200,31 @@ releases).
   number  = {48},
   pages   = {25497--25513},
   doi     = {10.1021/acs.iecr.6c05263}
+}
+```
+
+The comparison of these models with other models, and its code:
+
+```bibtex
+@article{moortgat2026benchmark,
+  author  = {Moortgat, Joachim},
+  title   = {A comprehensive benchmark of eight thermodynamic models for gas--brine
+             phase equilibria},
+  journal = {Fuel},
+  year    = {2026},
+  pages   = {142685},
+  doi     = {10.1016/j.fuel.2026.142685}
+}
+
+@software{moortgat2026benchmarkcode,
+  author    = {Moortgat, Joachim},
+  title     = {gas-brine-eos-benchmark: code and results of a benchmark of eight
+               thermodynamic models for gas-brine phase equilibria},
+  version   = {1.0.0},
+  year      = {2026},
+  publisher = {Zenodo},
+  doi       = {10.5281/zenodo.25162179},
+  url       = {https://github.com/jmoortgat/gas-brine-eos-benchmark}
 }
 ```
 

@@ -94,3 +94,25 @@ references:
     start: 25497
     end: 25513
     doi: 10.1021/acs.iecr.6c05263
+  - type: article
+    title: >-
+      A comprehensive benchmark of eight thermodynamic models for gas–brine
+      phase equilibria
+    authors:
+    - family-names: Moortgat
+      given-names: Joachim
+    journal: "Fuel"
+    year: 2026
+    start: 142685
+    doi: 10.1016/j.fuel.2026.142685
+  - type: software
+    title: >-
+      gas-brine-eos-benchmark: code and results of a benchmark of eight
+      thermodynamic models for gas-brine phase equilibria
+    authors:
+    - family-names: Moortgat
+      given-names: Joachim
+    version: 1.0.0
+    year: 2026
+    doi: 10.5281/zenodo.25162179
+    repository-code: "https://github.com/jmoortgat/gas-brine-eos-benchmark"
