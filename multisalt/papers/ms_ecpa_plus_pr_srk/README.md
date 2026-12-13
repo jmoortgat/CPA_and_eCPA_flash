@@ -2,7 +2,7 @@
 
 J. Moortgat, A. Firoozabadi. Peng-Robinson versus Soave-Redlich-Kwong in a Multi-Salt
 Electrolyte Cubic-Plus-Association Equation of State. *Ind. Eng. Chem. Res.* **2026**, 65 (48),
-25497-25513.
+25497-25513. [doi:10.1021/acs.iecr.6c05263](https://doi.org/10.1021/acs.iecr.6c05263)
 
 This folder regenerates every figure and table of the paper and its Supporting Information.
 The two models are `ms_ecpa_plus.model.load("ms-eCPA+ Born(T)")` (SRK) and
