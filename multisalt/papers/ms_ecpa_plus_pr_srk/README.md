@@ -67,3 +67,12 @@ apparent molar enthalpy and heat capacity of brines were removed from the paper,
 shows those entries in its caloric row; `make_figs.py` draws it from the properties the paper
 compares. All other figures redraw as published, apart from small layout shifts in
 `cf_reference` and `fig_kij_se`.
+
+Two measurements appear twice in GasBrineBench with the same identifier (PORTIER_2005,
+310.15 K; KIM(2003), 298.15 K). The submitted paper paired the held-out predictions of the
+two models by identifier and so counted them twice more (3080 and 990 held-out CO2 and CH4
+points); the page proofs corrected Table 1 to 3078 and 988. `make_compare.py` and
+`r28_counts.py` pair by data row and give 3078 and 988; the published SI table of counts still
+prints 3080 and 990. Means, intervals and AADs are the same after rounding. The all-data rows
+keep the pairing by identifier, as in the published tables (2-3 extra points in the CO2-brine,
+mixed-brine and CH4-water rows).

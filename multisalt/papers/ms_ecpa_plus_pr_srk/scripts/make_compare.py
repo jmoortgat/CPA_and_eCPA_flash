@@ -396,7 +396,7 @@ def _ci(d):
             out[name] = _boot(f("srk")[m] - f("pr")[m], grp[m])
             # the two deviations on the same points (revision 1: shown with the interval)
             out[name].update(srk=float(f("srk")[m].mean()), pr=float(f("pr")[m].mean()))
-    # held-out: pair SRK and PR on the same held-out rows
+    # held-out: pair SRK and PR on the same held-out data rows
     import pandas as pd
     h = {}
     A, cvm = CP.A, CP.cv
@@ -412,7 +412,9 @@ def _ci(d):
             if "reliable" in df.columns:
                 df = df[df["reliable"].astype(str).str.lower() == "true"]
             parts.append(df[["row_id", "gas", "property", "group", "dev"]])
-        h[mdl] = pd.concat(parts).set_index("row_id")
+        # paired on the data-row position: two measurements appear twice in GasBrineBench
+        # with the same row_id, and a join on row_id would count each such pair four times
+        h[mdl] = pd.concat(parts)
     j = h["srk"].join(h["pr"][["dev"]], rsuffix="_pr", how="inner")
     for gas in ("co2", "ch4", "h2"):
         for prop in ("solubility_molality", "y_h2o"):

@@ -163,10 +163,10 @@ def main():
             df = df[df["reliable"].astype(str).str.lower() == "true"]
             df = df.assign(fold=fo)
             parts.append(df[["row_id", "gas", "property", "group", "dev", "fold"]])
-        h[mdl] = pd.concat(parts).set_index("row_id")
+        h[mdl] = pd.concat(parts)          # paired on the data-row position (make_compare._ci)
     say("cross-validated cells:", sorted(cvc))
     J = h["srk"].join(h["pr"][["dev"]], rsuffix="_pr", how="inner")
-    held_ids = set(J.index)
+    held_ids = set(J.row_id)
 
     # ------------------------------------------------ cells (make_compare._ci + enthalpy)
     sf = (d.salt == "salt-free").to_numpy()
@@ -262,7 +262,7 @@ def main():
             ln = s.group.value_counts()
             pub_of = d.drop_duplicates("row_id").set_index("row_id").pub
             out["cells"][key] = dict(n=int(len(s)), labs=int(s.group.nunique()),
-                                     pubs=int(pub_of.reindex(s.index).nunique()),
+                                     pubs=int(pub_of.reindex(s.row_id).nunique()),
                                      largest_lab=str(ln.index[0]), largest_lab_share=float(ln.iloc[0] / len(s)),
                                      folds_used=int(s.fold.nunique()))
 
