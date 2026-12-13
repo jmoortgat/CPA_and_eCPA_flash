@@ -1,0 +1,299 @@
+source,paper,group,n_rows,families
+ADDICKS(2002),ADDICKS2002,addicks,8,solubility
+ADENIYI(2020),ADENIYI2020,adeniyi,78,y_h2o
+ADENIYI(2020b),ADENIYI2020B,adeniyi,27,y_h2o
+AHMADI(2018),AHMADI2018,ahmadi,96,solubility
+ALGHAFRI(2012) / EXP_CaCl_T283K.txt,ALGHAFRI2012,alghafri,8,rho
+ALGHAFRI(2012) / EXP_CaCl_T298K.txt,ALGHAFRI2012,alghafri,24,rho
+ALGHAFRI(2012) / EXP_CaCl_T323K.txt,ALGHAFRI2012,alghafri,24,rho
+ALGHAFRI(2012) / EXP_CaCl_T348K.txt,ALGHAFRI2012,alghafri,24,rho
+ALGHAFRI(2012) / EXP_CaCl_T373K.txt,ALGHAFRI2012,alghafri,24,rho
+ALGHAFRI(2012) / EXP_CaCl_T398K.txt,ALGHAFRI2012,alghafri,24,rho
+ALGHAFRI(2012) / EXP_CaCl_T423K.txt,ALGHAFRI2012,alghafri,24,rho
+ALGHAFRI(2012) / EXP_CaCl_T448K.txt,ALGHAFRI2012,alghafri,24,rho
+ALGHAFRI(2012) / EXP_CaCl_T473K.txt,ALGHAFRI2012,alghafri,21,rho
+ALGHAFRI(2012) / EXP_KCl_T298K.txt,ALGHAFRI2012,alghafri,24,rho
+ALGHAFRI(2012) / EXP_KCl_T323K.txt,ALGHAFRI2012,alghafri,24,rho
+ALGHAFRI(2012) / EXP_KCl_T348K.txt,ALGHAFRI2012,alghafri,24,rho
+ALGHAFRI(2012) / EXP_KCl_T373K.txt,ALGHAFRI2012,alghafri,24,rho
+ALGHAFRI(2012) / EXP_KCl_T398K.txt,ALGHAFRI2012,alghafri,24,rho
+ALGHAFRI(2012) / EXP_KCl_T423K.txt,ALGHAFRI2012,alghafri,24,rho
+ALGHAFRI(2012) / EXP_KCl_T448K.txt,ALGHAFRI2012,alghafri,24,rho
+ALGHAFRI(2012) / EXP_KCl_T473K.txt,ALGHAFRI2012,alghafri,21,rho
+ALGHAFRI(2012) / EXP_MgCl_T283K.txt,ALGHAFRI2012,alghafri,16,rho
+ALGHAFRI(2012) / EXP_MgCl_T298K.txt,ALGHAFRI2012,alghafri,24,rho
+ALGHAFRI(2012) / EXP_MgCl_T323K.txt,ALGHAFRI2012,alghafri,24,rho
+ALGHAFRI(2012) / EXP_MgCl_T348K.txt,ALGHAFRI2012,alghafri,24,rho
+ALGHAFRI(2012) / EXP_MgCl_T373K.txt,ALGHAFRI2012,alghafri,24,rho
+ALGHAFRI(2012) / EXP_MgCl_T398K.txt,ALGHAFRI2012,alghafri,24,rho
+ALGHAFRI(2012) / EXP_MgCl_T423K.txt,ALGHAFRI2012,alghafri,24,rho
+ALGHAFRI(2012) / EXP_MgCl_T448K.txt,ALGHAFRI2012,alghafri,23,rho
+ALGHAFRI(2012) / EXP_MgCl_T473K.txt,ALGHAFRI2012,alghafri,21,rho
+ALGHAFRI(2012) / EXP_NaCl_T298K.txt,ALGHAFRI2012,alghafri,24,rho
+ALGHAFRI(2012) / EXP_NaCl_T323K.txt,ALGHAFRI2012,alghafri,24,rho
+ALGHAFRI(2012) / EXP_NaCl_T348K.txt,ALGHAFRI2012,alghafri,24,rho
+ALGHAFRI(2012) / EXP_NaCl_T373K.txt,ALGHAFRI2012,alghafri,24,rho
+ALGHAFRI(2012) / EXP_NaCl_T398K.txt,ALGHAFRI2012,alghafri,24,rho
+ALGHAFRI(2012) / EXP_NaCl_T423K.txt,ALGHAFRI2012,alghafri,24,rho
+ALGHAFRI(2012) / EXP_NaCl_T448K.txt,ALGHAFRI2012,alghafri,24,rho
+ALGHAFRI(2012) / EXP_NaCl_T473K.txt,ALGHAFRI2012,alghafri,21,rho
+ALGHAFRI(2013) / EXP_NaSO_T298K.txt,ALGHAFRI2013,alghafri,16,rho
+ALGHAFRI(2013) / EXP_NaSO_T323K.txt,ALGHAFRI2013,alghafri,16,rho
+ALGHAFRI(2013) / EXP_NaSO_T348K.txt,ALGHAFRI2013,alghafri,16,rho
+ALGHAFRI(2013) / EXP_NaSO_T373K.txt,ALGHAFRI2013,alghafri,16,rho
+ALGHAFRI(2013) / EXP_NaSO_T398K.txt,ALGHAFRI2013,alghafri,16,rho
+ALGHAFRI(2013) / EXP_NaSO_T423K.txt,ALGHAFRI2013,alghafri,16,rho
+ALGHAFRI(2013) / EXP_NaSO_T448K.txt,ALGHAFRI2013,alghafri,16,rho
+ALGHAFRI(2013) / EXP_NaSO_T473K.txt,ALGHAFRI2013,alghafri,14,rho
+ALGHAFRI(2014),ALGHAFRI2014,alghafri,30,ternary
+ALVAREZ(1988),ALVAREZ1988,alvarez,114,solubility
+AMIRIJAFARI(1972),AMIRIJAFARI1972,amirijafari,16,solubility
+AN(1978),AN1978,an,59,psat_ratio
+ANDERSON(1962),ANDERSON1962,anderson,10,solubility
+ANTHONY(1967),ANTHONY1967,anthony,22,y_h2o
+APELBLAT(1998),APELBLAT1998,apelblat,17,psat_ratio
+AWAN(2010),AWAN2010,awan,16,solubility
+BAMBERGE,BAMBERGER2000,bamberger,87,solubility;y_h2o
+BANDO(2003),BANDO2003,bando,72,solubility
+BASTAMI(2014),BASTAMI2014,bastami,44,solubility
+BERMEJO(2005),BERMEJO2005,bermejo,52,solubility
+BHATNAGAR(1982),BHATNAGAR1982,bhatnagar,30,phi_osm
+BLANCO(1977),BLANCO1978,blanco,30,solubility
+BLANCO(1999),BLANCO1999,blanco,152,y_h2o
+BOTGER(2016),BOTGER2016,botger,28,solubility
+BRUNNER(1994),BRUNNER1994,brunner,4,y_h2o
+BURGASS(2021),BURGASS2021,burgass,14,y_h2o
+Briones,BRIONES,briones,21,solubility;y_h2o
+CAMPOS(2010),CAMPOS2010,campos,30,solubility
+CARROLL(1998),CARROLL1998,carroll,72,solubility
+CARVALHO(2015),CARVALHO2015,carvalho,132,solubility
+CAUMON(2016),CAUMON2016,caumon,43,solubility;y_h2o
+CHABAB(2024),CHABAB2024,chabab,48,solubility
+CHAPOY(2003),CHAPOY2003,chapoy,39,y_h2o
+CHAPOY(2003b),CHAPOY2003B,chapoy,54,y_h2o
+CHAPOY(2004),CHAPOY2004,chapoy,32,solubility
+CHAPOY(2004b),CHAPOY2004B,chapoy,54,solubility
+CHAPOY(2004c),CHAPOY2004C,chapoy,104,solubility
+CHAPOY(2004d),CHAPOY2004D,chapoy,78,solubility
+CHAPOY(2005),CHAPOY2005,chapoy,21,y_h2o
+CHAPOY(2012),CHAPOY2012,chapoy,13,y_h2o
+CHEN(2020),CHEN2020,chen,100,psat_ratio
+CLAUSSEN(1952),CLAUSSEN1952,claussen,32,solubility
+CORTI(1990),CORTI1990,corti,20,solubility
+COSGROVE(1981),COSGROVE1981,cosgrove,114,solubility
+CROVETTO(1982),CROVETTO1982,crovetto,14,solubility
+CROVETTO(1993),CROVETTO1993,crovetto,199,psat_ratio;rho
+CROZIER(1974),CROZIER1974,crozier,417,solubility
+CULBERSON(1951),CULBERSON1951,culberson,144,solubility
+CULBERSONHORN(1950),CULBERSONHORN1950,culbersonhorn,60,solubility
+CULBERSONMCKETTA(1950),CULBERSONMCKETTA1950,culbersonmcketta,90,solubility
+Chabab2019_IJGGC91_T2,CHABAB2019,chabab,42,solubility
+Chabab2020_IJHE45_T4,CHABAB2020,chabab,74,solubility
+Chabab2021_JCED66_T2,CHABAB2021,chabab,28,solubility
+Chabab2021_JCED66_T3_tech1,CHABAB2021,chabab,48,solubility
+Chabab2021_JCED66_T3_tech2,CHABAB2021,chabab,40,solubility
+DEBELIUS(2009),DEBELIUS2009,debelius,616,solubility
+DEC(1984),DEC1984,dec,11,dh_sol
+DEC(1984b),DEC1984B,dec,36,dh_sol
+DEC(1985),DEC1985,dec,22,dh_sol
+DEVANEY(1978),DEVANEY1978,devaney,18,solubility
+DHIMA(1998),DHIMA1998,dhima,26,solubility
+DHIMA(1999),DHIMA1999,dhima,18,ternary
+DOHRN,DOHRN1993,dohrn,9,solubility;y_h2o
+DOUGLAS(1965),DOUGLAS1965,douglas,233,solubility
+DSOUZA,DSOUZA,dsouza,12,solubility;y_h2o
+DUFFY(1961),DUFFY1961,duffy,82,solubility
+ELLIS(1967),ELLIS1967,ellis,54,rho
+ELMAGHRABY_2012,ELMAGHRABY2012,elmaghraby,12,solubility
+FABUSS(1966),FABUSS1966,fabuss,75,psat_ratio
+FOLAS(2007),FOLAS2007,folas,52,y_h2o
+FOX(1909),FOX1909,fox,100,solubility
+FROST(2013),FROST2014,frost,63,solubility;y_h2o
+GAO(1997),GAO1997,gao,28,solubility
+GARDNER(1963),GARDNER1963,gardner,22,phi_osm
+GATES(1985),GATES1985,gates,148,rho
+GATES(1989),GATES1989,gates,256,rho
+GAUDETTE(2007),GAUDETTE2007,gaudette,26,solubility
+GILL(1982),GILL1982,gill,17,dh_sol
+GILLESPIE(1980),GILLESPIE1980,gillespie,32,solubility
+GORDON(1977),GORDON1977,gordon,78,solubility
+GRANTTAYLOR(1981),GRANTTAYLOR1981,granttaylor,68,rho
+GRUSZKIEWICZ(2005),GRUSZKIEWICZ2005,gruszkiewicz,158,phi_osm;psat_ratio
+GUO(2015),GUO2016,guo,312,solubility
+Guo,GUO,guo,262,solubility
+HAN(2009),HAN2009,han,56,solubility
+HE(2021),HE2021,he,40,solubility
+HOLMES(1994b),HOLMES1994B,holmes,182,phi_osm
+HOLMES(1996),HOLMES1996,holmes,192,phi_osm
+HOU,HOU2013,hou,105,solubility;y_h2o
+HOU(2013b),HOU2013B,hou,72,y_h2o
+HUBERT(1995b),HUBERT1995B,hubert,133,psat_ratio
+Haas1976_USGS1421A_T1_4_9_18,HAAS1976,haas,21,psat_ratio
+Hou2013_JSCF78_T2,HOU2013B,hou,72,solubility
+Hou2013_JSCF78_T3,HOU2013B,hou,72,solubility
+IPATEV(1934),IPATEV1934,ipatev,42,solubility
+JACKSON(1995),JACKSON1995,jackson,2,y_h2o
+JACOB(2016),JACOB2016,jacob,62,solubility
+JOOSS(2026),JOOSS2026,jooss,90,y_h2o
+JUNG(1968),JUNG1971,jung,76,solubility
+KAMP(2007),KAMPS2007,kamps,170,solubility
+KENNAN(1990),KENNAN1990,kennan,74,solubility
+KIEPE(2002),KIEPE2002,kiepe,278,solubility
+KIEPE(2003),KIEPE2003,kiepe,138,solubility
+KIM(2003),KIM2003,kim,12,solubility
+KING(1971),KING1971,king,77,y_h2o
+KLING(1991),KLING1991,kling,18,solubility
+KOBAYASHI(1951),KOBAYASHI1951,kobayashi,272,solubility
+KOBAYASHI(1953),KOBAYASHI1953,kobayashi,223,solubility;y_h2o
+KOSCHEL(2006),KOSCHEL2006,koschel,28,solubility
+KUMAR(1986),KUMAR1986,kumar,63,rho
+Koschel2006_FPE247_T4_T7,KOSCHEL2006,koschel,22,dh_sol
+LARACRUZ(2019),LARACRUZ2019,laracruz,23,solubility
+LARACRUZ(2020),LARACRUZ2020,laracruz,32,solubility
+LEKVAM(1997),LEKVAM1997,lekvam,30,solubility
+LEOPOLD(1927),LEOPOLD1927,leopold,28,psat_ratio
+LIU(1970),LIU1970,liu,38,phi_osm
+LIU(1971),LIU1971,liu,95,phi_osm
+LIU(2011),LIU2011,liu,48,solubility
+LIU(2021),LIU2021,liu,434,solubility
+LIU_2011,LIU2011,liu,198,solubility
+LI_2004,LI2004,li,12,solubility
+LORING(2017),LORING2017,loring,2,y_h2o
+LU(2008),LU2008,lu,88,solubility
+LUCILE(2012),LUCILE2012,lucile,60,solubility
+LUO(2021),LUO2021,luo,121,psat_ratio
+MAJER(1988),MAJER1988,majer,415,rho
+MARCUS(1988),MARCUS1988,marcus,7,psat_ratio
+MARCUS(1990),MARCUS1990,marcus,8,psat_ratio
+MARKHAM(1941),MARKHAM1941,markham,12,solubility
+MARLIACY(2002),MARLIACY2002,marliacy,209,psat_ratio
+MCGEE(1981),MCGEE1981,mcgee,30,solubility
+MESSABEB(2016),MESSABEB2016,messabeb,72,solubility
+MESSABEB(2017),MESSABEB2017,messabeb,72,solubility
+MICHELS(1936),MICHELS1936,michels,60,solubility
+MILLERO(2002),MILLERO2002,millero,178,solubility
+MILLERO(2002b),MILLERO2002B,millero,639,solubility
+MOHAMMADI(2004),MOHAMMADI2004,mohammadi,22,y_h2o
+MOHAMMADI(2004eth),MOHAMMADI2004ETH,mohammadi,82,solubility
+MOHAMMADI(2005),MOHAMMADI2005,mohammadi,35,y_h2o
+MOHAMMADI(2025),MOHAMMADI2025,mohammadi,26,rho
+MOHAMMADIAN(2015),MOHAMMADIAN2015,mohammadian,69,solubility
+MOKRAOUI(2007),MOKRAOUI2007,mokraoui,46,solubility
+MORRISON(1952),MORRISON1952,morrison,238,solubility
+MULLER,MULLER,muller,123,solubility;y_h2o
+MURRAY(1969),MURRAY1969,murray,108,solubility
+MURRAY(1969b),MURRAY1969B,murray,118,solubility
+MariboMogensen2013_Fig8_digitized,MARIBOMOGENSEN2013,maribomogensen,13,eps_r
+Meyer,MEYER,meyer,58,y_h2o
+NAGHIBI(1986),NAGHIBI1986,naghibi,13,dh_sol
+NAIM(1963),NAIM1963,naim,18,solubility
+NASIRZADEH(2004),NASIRZADEH2004,nasirzadeh,42,psat_ratio
+NIGHSWANDER,NIGHSWANDER1989,nighswander,38,solubility
+NIGHSWANDER(1989),NIGHSWANDER1989,nighswander,36,solubility
+OAKES(1990),OAKES1990,oakes,171,rho
+OAKES(1995),OAKES1995,oakes,131,rho
+OLDS(1942),OLDS1942,olds,76,y_h2o
+OLOFSSON(1984),OLOFSSON1984,olofsson,117,dh_sol
+OSULLIVAN(1966),OSULLIVAN1966,osullivan,12,solubility
+OSULLIVAN(1969),OSULLIVAN1970,osullivan,68,solubility
+OSULLIVAN(1970),OSULLIVAN1970,osullivan,102,solubility
+OU(2015),OU2015,ou,408,solubility
+PARISOD(1981),PARISOD1981,parisod,34,psat_ratio
+PEARCE(1937),PEARCE1937,pearce,14,psat_ratio
+PEREDA(2009),PEREDA2009,pereda,24,solubility
+PHUTELA(1986),PHUTELA1986,phutela,169,rho
+PORTIER_2005,PORTIER2005,portier,70,solubility
+POULANI_2019,POULAIN2019,poulain,96,solubility
+PRAY(1957),PRAY1952,pray,18,solubility
+PRICE(1979),PRICE1979,price,142,solubility
+PRUTTON(1945),PRUTTON1945,prutton,134,solubility
+PitzerMayorga1973_TI_TVI,PITZERMAYORGA1973,pitzermayorga,75,phi_osm
+QIN(2008),QIN2008,qin,66,solubility;ternary;y_h2o
+RARD(1981),RARD1981,rard,8,phi_osm
+REAMER(1943),REAMER1943,reamer,40,y_h2o
+RETTICH(1981),RETTICH1981,rettich,78,solubility
+RETTICH(1984),RETTICH1984,rettich,34,solubility
+RETTICH(2000),RETTICH2000,rettich,64,solubility
+RIGBY(1968),RIGBY1968,rigby,37,y_h2o
+ROBINSON(1968),ROBINSON1968,robinson,9,phi_osm
+ROGERS(1982),ROGERS1982,rogers,48,rho
+ROMANKIW(1983),ROMANKIW1983,romankiw,179,rho
+RUMPF,RUMPF1993,rumpf,10,solubility
+RUMPF(1993),RUMPF1993,rumpf,126,solubility
+RUMPFb(1993),RUMPF1993B,rumpf,180,solubility
+SABIRZYANOV(2002),SABIRZYANOV2002,sabirzyanov,14,y_h2o
+SABIRZYANOV(2003),SABIRZYANOV2003,sabirzyanov,34,solubility
+SACHS(1995),SACHS1995,sachs,22,solubility
+SADDINGTON(1934),SADDINGTON1934,saddington,54,solubility;y_h2o
+SAKO,SAKO1991,sako,22,solubility;y_h2o
+SAKO(1985),SAKO1985,sako,76,psat_ratio
+SALUJA(1987),SALUJA1987,saluja,53,rho
+SALUJA(1995),SALUJA1995,saluja,304,rho
+SANTOS(2020),SANTOS2020,santos,96,solubility
+SANTOS(2021),SANTOS2021,santos,66,solubility
+SAVARY(2012),SAVARY2012,savary,12,solubility
+SCHEUERMANN(2020),SCHEUERMANN2020,scheuermann,18,solubility
+SERRA(2006),SERRA2006,serra,26,solubility
+SERVIO(2001),SERVIO2001,servio,42,solubility
+SERVIO(2001b),SERVIO2001B,servio,30,solubility
+SHIAH(1996),SHIAH1996,shiah,80,psat_ratio
+SMITH(1962),SMITH1962,smith,10,solubility
+SONG(1987),SONG1987,song,53,y_h2o
+SONG(1994),SONG1994,song,8,y_h2o
+SONG(1997),SONG1997,song,22,solubility
+SONG(2013),SONG2013,song,100,rho
+SONG(2014),SONG2014,song,12,y_h2o
+SONG(2014b),SONG2014B,song,85,rho
+STEWART(1970),STEWART1970,stewart,12,solubility
+STOESSELL(1982),STOESSELL1982,stoessell,63,solubility
+SULTANOV(1972),SULTANOV1972,sultanov,142,solubility
+SUN(2023),SUN2023,sun,12,solubility
+SURDO(1982),SURDO1982,surdo,367,rho
+SUSAK(1980),SUSAK1980,susak,502,solubility
+Schlaikjer2018_Fig3_digitized,SCHLAIKJER2018,schlaikjer,26,phi_osm
+TABASINEJAD(2011),TABASINEJAD2011,tabasinejad,117,y_h2o
+TAKENOUCHI,TAKENOUCHI1964,takenouchi,324,solubility;y_h2o
+TAKENOUSHI(1965),TAKENOUCHI1965,takenouchi,54,solubility
+TENG(1997),TENG1997,teng,48,solubility
+TEYMOURI(2017),TEYMOURI2017,teymouri,346,solubility
+TEYMOURI_2017,TEYMOURI2017,teymouri,36,solubility
+TODHEIDE,TODHEIDE1963,todheide,315,solubility;y_h2o
+TONG,TONG,tong,10,solubility
+TONG(2013),TONG2013,tong,148,solubility
+TONG_2013,TONG2013,tong,28,solubility
+TORIN(2022),TORIN2021,torin,20,solubility
+TORRES(2026),TORRES2026,torres,9,y_h2o
+TRUCHE(2016),TRUCHE2016,truche,12,solubility
+UMANO(1958),UMANO1958,umano,270,solubility
+UUSIKYYNY(2016),UUSIKYYNY2016,uusikyyny,8,solubility
+Valtz,VALTZ,valtz,121,solubility;y_h2o
+WANG(1995),WANG1995,wang,42,solubility
+WANG(2003),WANG2003,wang,34,solubility
+WANG(2013),WANG2013,wang,4,y_h2o
+WANG(2019),WANG2019,wang,504,solubility
+WANG_2014,WANG2014,wang,128,solubility
+WEISS(1974),WEISS1974,weiss,30,solubility
+WIEBE(1932),WIEBE1932,wiebe,18,solubility
+WIEBE(1934),WIEBE1934,wiebe,80,solubility
+WIEBE(1939),WIEBE1939,wiebe,58,solubility
+WIEBE(1940),WIEBE1940,wiebe,84,solubility
+WIEBE(1941),WIEBE1941,wiebe,35,y_h2o
+WOOD(1984),WOOD1984,wood,223,psat_ratio
+YAMAMOTO(1976),YAMAMOTO1976,yamamoto,394,solubility
+YAN(2011),YAN2011,yan,72,solubility
+YANG(2001),YANG2001,yang,22,solubility
+YARRISON(2006),YARRISON2006,yarrison,37,y_h2o
+YARRISON(2006b),YARRISON2006B,yarrison,59,y_h2o
+YASUNISHI(1977),YASUNISHI1977,yasunishi,8,solubility
+YOKOYAMA(1988),YOKOYAMA1988,yokoyama,18,solubility;y_h2o
+ZAWISZA(1981),ZAWISZA1981,zawisza,80,solubility;y_h2o
+ZEZIN(2014),ZEZIN2014,zezin,740,rho
+ZEZIN(2014b),ZEZIN2014B,zezin,1339,rho
+ZEZIN(2015),ZEZIN2015,zezin,397,rho
+ZHAO(2015),ZHAO2015,zhao,36,solubility
+ZHAOb(2015),ZHAO2015B,zhao,108,solubility
+ZHAOc_2015,ZHAO2015C,zhao,48,solubility
+ZHENG(1997),ZHENG1997,zheng,68,solubility
+ZIRRAHI(2016),ZIRRAHI2016,zirrahi,62,y_h2o
+dosSantos2021_ChemGeol582_T7,DOSSANTOS2021,dossantos,30,solubility
+king,KING1992,king,62,solubility;y_h2o

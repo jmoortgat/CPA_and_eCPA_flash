@@ -1,0 +1,879 @@
+{
+ "run": "final fits (../fits)",
+ "fit_subsample_total": 4637,
+ "fit_subsample_measurements": 4552,
+ "fit_only_targets": 83,
+ "fit_only_by_file": {
+  "phi_osm.csv": 71,
+  "psat_ratio.csv": 12
+ },
+ "fold_fit_sizes": {
+  "srk": [
+   4254,
+   4275,
+   4151,
+   4182,
+   4253,
+   4247,
+   4201,
+   4238,
+   4040,
+   4060
+  ],
+  "pr": [
+   4254,
+   4275,
+   4151,
+   4182,
+   4253,
+   4247,
+   4201,
+   4238,
+   4040,
+   4060
+  ]
+ },
+ "cells": {
+  "CO2 x, salt-free": {
+   "label": "\\ce{CO2} in water, $x$",
+   "n": 746,
+   "labs": 26,
+   "pubs": 26,
+   "fit_n": 252,
+   "fit_labs": 26,
+   "notfit_n": 494,
+   "notfit_labs": 18,
+   "held_n": 746,
+   "held_labs": 26,
+   "largest_lab": "guo",
+   "largest_lab_share": 0.16621983914209115,
+   "median_lab_n": 26.5,
+   "min_lab_n": 3,
+   "aad_srk": 7.76376797838351,
+   "aad_pr": 6.361661223563201,
+   "aad_srk_fitpts": 8.216391134247527,
+   "aad_pr_fitpts": 6.713245350447874,
+   "aad_srk_notfit": 7.532875194420489,
+   "aad_pr_notfit": 6.182310616326484,
+   "states": 700,
+   "merge_repeats": 0,
+   "pts_repeated_within_lab": 2,
+   "states_repeated_within_lab": 1,
+   "pts_at_states_shared_by_labs": 85,
+   "states_shared_by_labs": 40
+  },
+  "CO2 y_H2O, salt-free": {
+   "label": "\\ce{CO2}-rich phase, $y_\\mathrm{H_2O}$",
+   "n": 519,
+   "labs": 20,
+   "pubs": 22,
+   "fit_n": 198,
+   "fit_labs": 20,
+   "notfit_n": 321,
+   "notfit_labs": 12,
+   "held_n": 519,
+   "held_labs": 20,
+   "largest_lab": "takenouchi",
+   "largest_lab_share": 0.1464354527938343,
+   "median_lab_n": 22.0,
+   "min_lab_n": 1,
+   "aad_srk": 14.085495192626363,
+   "aad_pr": 13.577234404894117,
+   "aad_srk_fitpts": 14.888519799228469,
+   "aad_pr_fitpts": 14.807738990452977,
+   "aad_srk_notfit": 13.590171603507303,
+   "aad_pr_notfit": 12.818231576418558,
+   "states": 495,
+   "merge_repeats": 0,
+   "pts_repeated_within_lab": 6,
+   "states_repeated_within_lab": 3,
+   "pts_at_states_shared_by_labs": 42,
+   "states_shared_by_labs": 21
+  },
+  "CO2 in brine": {
+   "label": "\\ce{CO2} in brines",
+   "n": 2027,
+   "labs": 30,
+   "pubs": 36,
+   "fit_n": 655,
+   "fit_labs": 30,
+   "notfit_n": 1372,
+   "notfit_labs": 24,
+   "held_n": 2027,
+   "held_labs": 30,
+   "largest_lab": "wang",
+   "largest_lab_share": 0.1509620128268377,
+   "median_lab_n": 36.5,
+   "min_lab_n": 5,
+   "aad_srk": 6.693515845620429,
+   "aad_pr": 6.024659293838149,
+   "aad_srk_fitpts": 7.7436772618185,
+   "aad_pr_fitpts": 7.081747568742325,
+   "aad_srk_notfit": 6.192163274476305,
+   "aad_pr_notfit": 5.5199998039968685,
+   "states": 1980,
+   "merge_repeats": 3,
+   "pts_repeated_within_lab": 40,
+   "states_repeated_within_lab": 14,
+   "pts_at_states_shared_by_labs": 42,
+   "states_shared_by_labs": 21
+  },
+  "CO2 mixed brines": {
+   "label": "\\ce{CO2} in mixed brines",
+   "n": 299,
+   "labs": 10,
+   "pubs": 10,
+   "fit_n": 163,
+   "fit_labs": 10,
+   "notfit_n": 136,
+   "notfit_labs": 7,
+   "held_n": 299,
+   "held_labs": 10,
+   "largest_lab": "liu",
+   "largest_lab_share": 0.3311036789297659,
+   "median_lab_n": 21.5,
+   "min_lab_n": 6,
+   "aad_srk": 7.360036061876471,
+   "aad_pr": 6.991331923050131,
+   "aad_srk_fitpts": 7.117043419510024,
+   "aad_pr_fitpts": 6.737090939708306,
+   "aad_srk_notfit": 7.651269890595084,
+   "aad_pr_notfit": 7.29604721926129,
+   "states": 278,
+   "merge_repeats": 3,
+   "pts_repeated_within_lab": 31,
+   "states_repeated_within_lab": 10,
+   "pts_at_states_shared_by_labs": 0,
+   "states_shared_by_labs": 0
+  },
+  "CH4 x, salt-free": {
+   "label": "\\ce{CH4} in water, $x$",
+   "n": 708,
+   "labs": 30,
+   "pubs": 31,
+   "fit_n": 296,
+   "fit_labs": 30,
+   "notfit_n": 412,
+   "notfit_labs": 16,
+   "held_n": 708,
+   "held_labs": 30,
+   "largest_lab": "ou",
+   "largest_lab_share": 0.288135593220339,
+   "median_lab_n": 13.5,
+   "min_lab_n": 3,
+   "aad_srk": 6.519647317272411,
+   "aad_pr": 7.272719670240994,
+   "aad_srk_fitpts": 5.621608586265369,
+   "aad_pr_fitpts": 6.0815736105486,
+   "aad_srk_notfit": 7.164840191976499,
+   "aad_pr_notfit": 8.128494509243298,
+   "states": 693,
+   "merge_repeats": 3,
+   "pts_repeated_within_lab": 4,
+   "states_repeated_within_lab": 1,
+   "pts_at_states_shared_by_labs": 24,
+   "states_shared_by_labs": 12
+  },
+  "CH4 y_H2O, salt-free": {
+   "label": "\\ce{CH4}-rich phase, $y_\\mathrm{H_2O}$",
+   "n": 285,
+   "labs": 10,
+   "pubs": 11,
+   "fit_n": 115,
+   "fit_labs": 10,
+   "notfit_n": 170,
+   "notfit_labs": 7,
+   "held_n": 285,
+   "held_labs": 10,
+   "largest_lab": "olds",
+   "largest_lab_share": 0.2631578947368421,
+   "median_lab_n": 20.5,
+   "min_lab_n": 1,
+   "aad_srk": 6.965122150172007,
+   "aad_pr": 12.505685451526379,
+   "aad_srk_fitpts": 6.610639621008025,
+   "aad_pr_fitpts": 10.351133325218225,
+   "aad_srk_notfit": 7.204919155194701,
+   "aad_pr_notfit": 13.963176595793662,
+   "states": 284,
+   "merge_repeats": 0,
+   "pts_repeated_within_lab": 0,
+   "states_repeated_within_lab": 0,
+   "pts_at_states_shared_by_labs": 2,
+   "states_shared_by_labs": 1
+  },
+  "CH4 in brine": {
+   "label": "\\ce{CH4} in brines",
+   "n": 276,
+   "labs": 6,
+   "pubs": 6,
+   "fit_n": 129,
+   "fit_labs": 6,
+   "notfit_n": 147,
+   "notfit_labs": 5,
+   "held_n": 276,
+   "held_labs": 6,
+   "largest_lab": "kiepe",
+   "largest_lab_share": 0.3115942028985507,
+   "median_lab_n": 40.0,
+   "min_lab_n": 23,
+   "aad_srk": 9.5592019298651,
+   "aad_pr": 9.362832094429322,
+   "aad_srk_fitpts": 9.706058267742064,
+   "aad_pr_fitpts": 9.874729517933849,
+   "aad_srk_notfit": 9.430328000707762,
+   "aad_pr_notfit": 8.913615988088614,
+   "states": 276,
+   "merge_repeats": 0,
+   "pts_repeated_within_lab": 0,
+   "states_repeated_within_lab": 0,
+   "pts_at_states_shared_by_labs": 0,
+   "states_shared_by_labs": 0
+  },
+  "N2 solubility": {
+   "label": "\\ce{N2} solubility",
+   "n": 179,
+   "labs": 8,
+   "pubs": 9,
+   "fit_n": 88,
+   "fit_labs": 8,
+   "notfit_n": 91,
+   "notfit_labs": 4,
+   "held_n": 179,
+   "held_labs": 8,
+   "largest_lab": "osullivan",
+   "largest_lab_share": 0.31843575418994413,
+   "median_lab_n": 13.0,
+   "min_lab_n": 1,
+   "aad_srk": 3.83608099969344,
+   "aad_pr": 3.9833943277580928,
+   "aad_srk_fitpts": 3.841008536470068,
+   "aad_pr_fitpts": 3.914625749466268,
+   "aad_srk_notfit": 3.831315909184172,
+   "aad_pr_notfit": 4.049895810062277,
+   "states": 173,
+   "merge_repeats": 0,
+   "pts_repeated_within_lab": 12,
+   "states_repeated_within_lab": 6,
+   "pts_at_states_shared_by_labs": 0,
+   "states_shared_by_labs": 0
+  },
+  "H2 solubility": {
+   "label": "\\ce{H2} solubility",
+   "n": 180,
+   "labs": 6,
+   "pubs": 7,
+   "fit_n": 99,
+   "fit_labs": 6,
+   "notfit_n": 81,
+   "notfit_labs": 4,
+   "held_n": 180,
+   "held_labs": 6,
+   "largest_lab": "chabab",
+   "largest_lab_share": 0.4111111111111111,
+   "median_lab_n": 21.0,
+   "min_lab_n": 9,
+   "aad_srk": 7.105995570262917,
+   "aad_pr": 8.232841016435462,
+   "aad_srk_fitpts": 6.43222271233949,
+   "aad_pr_fitpts": 6.957844720826777,
+   "aad_srk_notfit": 7.929495729947106,
+   "aad_pr_notfit": 9.79116982217941,
+   "states": 180,
+   "merge_repeats": 0,
+   "pts_repeated_within_lab": 0,
+   "states_repeated_within_lab": 0,
+   "pts_at_states_shared_by_labs": 0,
+   "states_shared_by_labs": 0
+  },
+  "C2H6 solubility": {
+   "label": "\\ce{C2H6} solubility",
+   "n": 61,
+   "labs": 5,
+   "pubs": 5,
+   "fit_n": 32,
+   "fit_labs": 5,
+   "notfit_n": 29,
+   "notfit_labs": 1,
+   "held_n": 61,
+   "held_labs": 5,
+   "largest_lab": "mohammadi",
+   "largest_lab_share": 0.6721311475409836,
+   "median_lab_n": 6.0,
+   "min_lab_n": 4,
+   "aad_srk": 6.0265568047595695,
+   "aad_pr": 5.75703200786309,
+   "aad_srk_fitpts": 6.8050113117774425,
+   "aad_pr_fitpts": 7.174034869085293,
+   "aad_srk_notfit": 5.167572521153639,
+   "aad_pr_notfit": 4.193442643755829,
+   "states": 61,
+   "merge_repeats": 0,
+   "pts_repeated_within_lab": 0,
+   "states_repeated_within_lab": 0,
+   "pts_at_states_shared_by_labs": 0,
+   "states_shared_by_labs": 0
+  },
+  "C3H8 solubility": {
+   "label": "\\ce{C3H8} solubility",
+   "n": 280,
+   "labs": 6,
+   "pubs": 7,
+   "fit_n": 73,
+   "fit_labs": 6,
+   "notfit_n": 207,
+   "notfit_labs": 3,
+   "held_n": 280,
+   "held_labs": 6,
+   "largest_lab": "umano",
+   "largest_lab_share": 0.4642857142857143,
+   "median_lab_n": 23.0,
+   "min_lab_n": 2,
+   "aad_srk": 7.611987046321643,
+   "aad_pr": 7.809379690461528,
+   "aad_srk_fitpts": 5.984536373908418,
+   "aad_pr_fitpts": 6.114201419451972,
+   "aad_srk_notfit": 8.185918925964952,
+   "aad_pr_notfit": 8.40719618217021,
+   "states": 279,
+   "merge_repeats": 0,
+   "pts_repeated_within_lab": 2,
+   "states_repeated_within_lab": 1,
+   "pts_at_states_shared_by_labs": 0,
+   "states_shared_by_labs": 0
+  },
+  "density": {
+   "label": "Brine density",
+   "n": 6180,
+   "labs": 16,
+   "pubs": 23,
+   "fit_n": 636,
+   "fit_labs": 16,
+   "notfit_n": 5544,
+   "notfit_labs": 16,
+   "held_n": 6180,
+   "held_labs": 16,
+   "largest_lab": "zezin",
+   "largest_lab_share": 0.4006472491909385,
+   "median_lab_n": 182.0,
+   "min_lab_n": 26,
+   "aad_srk": 1.034649682971109,
+   "aad_pr": 0.9756832974562474,
+   "aad_srk_fitpts": 1.0451819176983823,
+   "aad_pr_fitpts": 1.029022821536225,
+   "aad_srk_notfit": 1.0334414395933051,
+   "aad_pr_notfit": 0.9695642611440423,
+   "states": 5898,
+   "merge_repeats": 0,
+   "pts_repeated_within_lab": 547,
+   "states_repeated_within_lab": 265,
+   "pts_at_states_shared_by_labs": 0,
+   "states_shared_by_labs": 0
+  },
+  "osmotic coefficient (abs)": {
+   "label": "Osmotic coefficient",
+   "n": 262,
+   "labs": 3,
+   "pubs": 4,
+   "fit_n": 48,
+   "fit_labs": 3,
+   "notfit_n": 214,
+   "notfit_labs": 3,
+   "held_n": 0,
+   "held_labs": 0,
+   "largest_lab": "holmes",
+   "largest_lab_share": 0.6946564885496184,
+   "median_lab_n": 58.0,
+   "min_lab_n": 22,
+   "aad_srk": 0.03879902562902741,
+   "aad_pr": 0.03552133443910819,
+   "aad_srk_fitpts": 0.04300832250194018,
+   "aad_pr_fitpts": 0.041178809403669914,
+   "aad_srk_notfit": 0.03785488427435539,
+   "aad_pr_notfit": 0.03425236809191678,
+   "states": 260,
+   "merge_repeats": 0,
+   "pts_repeated_within_lab": 3,
+   "states_repeated_within_lab": 1,
+   "pts_at_states_shared_by_labs": 0,
+   "states_shared_by_labs": 0
+  },
+  "vapor-pressure ratio (abs)": {
+   "label": "Vapor-pressure ratio",
+   "n": 907,
+   "labs": 13,
+   "pubs": 14,
+   "fit_n": 240,
+   "fit_labs": 13,
+   "notfit_n": 667,
+   "notfit_labs": 9,
+   "held_n": 900,
+   "held_labs": 13,
+   "largest_lab": "marliacy",
+   "largest_lab_share": 0.23042998897464168,
+   "median_lab_n": 42.0,
+   "min_lab_n": 14,
+   "aad_srk": 0.019936252777832408,
+   "aad_pr": 0.01950112143013366,
+   "aad_srk_fitpts": 0.019342418345179965,
+   "aad_pr_fitpts": 0.019057200689505692,
+   "aad_srk_notfit": 0.020149926336807802,
+   "aad_pr_notfit": 0.01966085303095932,
+   "states": 898,
+   "merge_repeats": 0,
+   "pts_repeated_within_lab": 14,
+   "states_repeated_within_lab": 6,
+   "pts_at_states_shared_by_labs": 2,
+   "states_shared_by_labs": 1
+  },
+  "dissolution enthalpy (abs)": {
+   "label": "\\ce{CO2} dissolution enthalpy",
+   "n": 22,
+   "labs": 1,
+   "pubs": 1,
+   "fit_n": 0,
+   "fit_labs": 0,
+   "notfit_n": 22,
+   "notfit_labs": 1,
+   "held_n": 0,
+   "held_labs": 0,
+   "largest_lab": "koschel",
+   "largest_lab_share": 1.0,
+   "median_lab_n": 22.0,
+   "min_lab_n": 22,
+   "aad_srk": 0.7860861287222644,
+   "aad_pr": 0.7185409948164309,
+   "aad_srk_fitpts": null,
+   "aad_pr_fitpts": null,
+   "aad_srk_notfit": 0.7860861287222644,
+   "aad_pr_notfit": 0.7185409948164309,
+   "states": 22,
+   "merge_repeats": 0,
+   "pts_repeated_within_lab": 0,
+   "states_repeated_within_lab": 0,
+   "pts_at_states_shared_by_labs": 0,
+   "states_shared_by_labs": 0
+  },
+  "held out CO2 solubility_molality": {
+   "n": 3080,
+   "labs": 50,
+   "pubs": 60,
+   "largest_lab": "wang",
+   "largest_lab_share": 0.16363636363636364,
+   "folds_used": 10
+  },
+  "held out CO2 y_h2o": {
+   "n": 693,
+   "labs": 20,
+   "pubs": 23,
+   "largest_lab": "takenouchi",
+   "largest_lab_share": 0.15584415584415584,
+   "folds_used": 10
+  },
+  "held out CH4 solubility_molality": {
+   "n": 990,
+   "labs": 32,
+   "pubs": 33,
+   "largest_lab": "ou",
+   "largest_lab_share": 0.20606060606060606,
+   "folds_used": 10
+  },
+  "held out CH4 y_h2o": {
+   "n": 285,
+   "labs": 10,
+   "pubs": 11,
+   "largest_lab": "olds",
+   "largest_lab_share": 0.2631578947368421,
+   "folds_used": 9
+  },
+  "held out H2 solubility_molality": {
+   "n": 180,
+   "labs": 6,
+   "pubs": 7,
+   "largest_lab": "chabab",
+   "largest_lab_share": 0.4111111111111111,
+   "folds_used": 6
+  }
+ },
+ "sensitivity": {
+  "CO2 x, salt-free": {
+   "point_weighted": {
+    "mean": 1.4021067548203099,
+    "lo": 0.9547632951608215,
+    "hi": 1.864302662137916,
+    "n": 746,
+    "labs": 26
+   },
+   "lab_weighted": {
+    "mean": 1.182324430499878,
+    "lo": 0.6896501124486225,
+    "hi": 1.6927723960038015,
+    "n": 746,
+    "labs": 26
+   },
+   "sig_pw": true,
+   "sig_eq": true
+  },
+  "CO2 y_H2O, salt-free": {
+   "point_weighted": {
+    "mean": 0.5082607877322437,
+    "lo": -0.2951618518471738,
+    "hi": 1.2705102217272377,
+    "n": 519,
+    "labs": 20
+   },
+   "lab_weighted": {
+    "mean": 0.7729594450305278,
+    "lo": 0.010346029266285348,
+    "hi": 1.647260877093521,
+    "n": 519,
+    "labs": 20
+   },
+   "sig_pw": false,
+   "sig_eq": true
+  },
+  "CO2 in brine": {
+   "point_weighted": {
+    "mean": 0.6688565517822804,
+    "lo": 0.4974801105865691,
+    "hi": 0.8700583708899866,
+    "n": 2027,
+    "labs": 30
+   },
+   "lab_weighted": {
+    "mean": 0.7547224021202747,
+    "lo": 0.49416360575210394,
+    "hi": 1.039443019298076,
+    "n": 2027,
+    "labs": 30
+   },
+   "sig_pw": true,
+   "sig_eq": true
+  },
+  "CO2 mixed brines": {
+   "point_weighted": {
+    "mean": 0.3687041388263401,
+    "lo": -0.24017052512436146,
+    "hi": 0.9290204042449142,
+    "n": 299,
+    "labs": 10
+   },
+   "lab_weighted": {
+    "mean": 0.3632752471231915,
+    "lo": -0.2639758121251039,
+    "hi": 0.9608649387635777,
+    "n": 299,
+    "labs": 10
+   },
+   "sig_pw": false,
+   "sig_eq": false
+  },
+  "CH4 x, salt-free": {
+   "point_weighted": {
+    "mean": -0.7530723529685839,
+    "lo": -1.3863548521261024,
+    "hi": 0.11300705705204057,
+    "n": 708,
+    "labs": 30
+   },
+   "lab_weighted": {
+    "mean": -0.7052696087357105,
+    "lo": -1.1285303602867822,
+    "hi": -0.3184036440772394,
+    "n": 708,
+    "labs": 30
+   },
+   "sig_pw": false,
+   "sig_eq": true
+  },
+  "CH4 y_H2O, salt-free": {
+   "point_weighted": {
+    "mean": -5.540563301354373,
+    "lo": -7.568389516594507,
+    "hi": -2.4508370363173406,
+    "n": 285,
+    "labs": 10
+   },
+   "lab_weighted": {
+    "mean": -3.7620364100168993,
+    "lo": -6.041275463926551,
+    "hi": -1.651760896050765,
+    "n": 285,
+    "labs": 10
+   },
+   "sig_pw": true,
+   "sig_eq": true
+  },
+  "CH4 in brine": {
+   "point_weighted": {
+    "mean": 0.19636983543577768,
+    "lo": -0.4308894302637107,
+    "hi": 0.8632173377658012,
+    "n": 276,
+    "labs": 6
+   },
+   "lab_weighted": {
+    "mean": 0.20911803146217753,
+    "lo": -0.44401687272383233,
+    "hi": 1.0221417609544616,
+    "n": 276,
+    "labs": 6
+   },
+   "sig_pw": false,
+   "sig_eq": false
+  },
+  "N2 solubility": {
+   "point_weighted": {
+    "mean": -0.14731332806465414,
+    "lo": -0.36915574954841435,
+    "hi": 0.1615610747684625,
+    "n": 179,
+    "labs": 8
+   },
+   "lab_weighted": {
+    "mean": 0.21023219892160103,
+    "lo": -0.2363460376726276,
+    "hi": 0.709011433554012,
+    "n": 179,
+    "labs": 8
+   },
+   "sig_pw": false,
+   "sig_eq": false
+  },
+  "H2 solubility": {
+   "point_weighted": {
+    "mean": -1.126845446172546,
+    "lo": -2.224895236465518,
+    "hi": 0.5323913612748017,
+    "n": 180,
+    "labs": 6
+   },
+   "lab_weighted": {
+    "mean": -0.4602893929419107,
+    "lo": -1.5153745283704292,
+    "hi": 0.5841592225747158,
+    "n": 180,
+    "labs": 6
+   },
+   "sig_pw": false,
+   "sig_eq": false
+  },
+  "C2H6 solubility": {
+   "point_weighted": {
+    "mean": 0.2695247968964795,
+    "lo": -2.133143326893503,
+    "hi": 0.8594100814182444,
+    "n": 61,
+    "labs": 5
+   },
+   "lab_weighted": {
+    "mean": -1.0202012586463023,
+    "lo": -2.306233633388044,
+    "hi": 0.2658311160954391,
+    "n": 61,
+    "labs": 5
+   },
+   "sig_pw": false,
+   "sig_eq": false
+  },
+  "C3H8 solubility": {
+   "point_weighted": {
+    "mean": -0.19739264413988744,
+    "lo": -0.4767662588000406,
+    "hi": 0.19581242508595303,
+    "n": 280,
+    "labs": 6
+   },
+   "lab_weighted": {
+    "mean": -0.22769194212171237,
+    "lo": -0.48131906531194907,
+    "hi": 0.04197566770148775,
+    "n": 280,
+    "labs": 6
+   },
+   "sig_pw": false,
+   "sig_eq": false
+  },
+  "density": {
+   "point_weighted": {
+    "mean": 0.05896638551486178,
+    "lo": -0.149814857280143,
+    "hi": 0.1949829107188536,
+    "n": 6180,
+    "labs": 16
+   },
+   "lab_weighted": {
+    "mean": 0.12949041153481022,
+    "lo": -0.056590987957942776,
+    "hi": 0.319787513077512,
+    "n": 6180,
+    "labs": 16
+   },
+   "sig_pw": false,
+   "sig_eq": false
+  },
+  "osmotic coefficient (abs)": {
+   "point_weighted": {
+    "mean": 0.003277691189919221,
+    "lo": -0.005639360382100823,
+    "hi": 0.00496074003820102,
+    "n": 262,
+    "labs": 3
+   },
+   "lab_weighted": {
+    "mean": 0.00023336984635792947,
+    "lo": -0.005639360382100823,
+    "hi": 0.00496074003820102,
+    "n": 262,
+    "labs": 3
+   },
+   "sig_pw": false,
+   "sig_eq": false
+  },
+  "vapor-pressure ratio (abs)": {
+   "point_weighted": {
+    "mean": 0.00043513134769874865,
+    "lo": -0.0002500835696904096,
+    "hi": 0.0016236603227309013,
+    "n": 907,
+    "labs": 13
+   },
+   "lab_weighted": {
+    "mean": 0.00020286434736256945,
+    "lo": -0.0002872345501513717,
+    "hi": 0.0009494893247047286,
+    "n": 907,
+    "labs": 13
+   },
+   "sig_pw": false,
+   "sig_eq": false
+  },
+  "held out CO2 solubility_molality": {
+   "point_weighted": {
+    "mean": 0.793193045039657,
+    "lo": 0.48516476487413884,
+    "hi": 1.068732921284909,
+    "n": 3080,
+    "labs": 50
+   },
+   "lab_weighted": {
+    "mean": 0.8633701234017223,
+    "lo": 0.5621553063382653,
+    "hi": 1.1623134127841044,
+    "n": 3080,
+    "labs": 50
+   },
+   "sig_pw": true,
+   "sig_eq": true
+  },
+  "held out CO2 y_h2o": {
+   "point_weighted": {
+    "mean": 0.3908856118381346,
+    "lo": -0.32836927783167547,
+    "hi": 1.0546840674106717,
+    "n": 693,
+    "labs": 20
+   },
+   "lab_weighted": {
+    "mean": 0.667335413959383,
+    "lo": -0.08748050111667481,
+    "hi": 1.5310782142555692,
+    "n": 693,
+    "labs": 20
+   },
+   "sig_pw": false,
+   "sig_eq": false
+  },
+  "held out CH4 solubility_molality": {
+   "point_weighted": {
+    "mean": -0.32339573871431,
+    "lo": -0.9241846063800988,
+    "hi": 0.35520105959292453,
+    "n": 990,
+    "labs": 32
+   },
+   "lab_weighted": {
+    "mean": -0.5710000508206875,
+    "lo": -1.019660952026649,
+    "hi": -0.13683962436378497,
+    "n": 990,
+    "labs": 32
+   },
+   "sig_pw": false,
+   "sig_eq": true
+  },
+  "held out CH4 y_h2o": {
+   "point_weighted": {
+    "mean": -5.528233504098555,
+    "lo": -7.542934028998693,
+    "hi": -2.451782411194758,
+    "n": 285,
+    "labs": 10
+   },
+   "lab_weighted": {
+    "mean": -3.7530854133444813,
+    "lo": -6.000324582492814,
+    "hi": -1.6580099013993714,
+    "n": 285,
+    "labs": 10
+   },
+   "sig_pw": true,
+   "sig_eq": true
+  },
+  "held out H2 solubility_molality": {
+   "point_weighted": {
+    "mean": -1.1785788526620555,
+    "lo": -2.296682400427769,
+    "hi": 0.48773851378171595,
+    "n": 180,
+    "labs": 6
+   },
+   "lab_weighted": {
+    "mean": -0.5025450197787533,
+    "lo": -1.5615648144541565,
+    "hi": 0.5052831103903156,
+    "n": 180,
+    "labs": 6
+   },
+   "sig_pw": false,
+   "sig_eq": false
+  }
+ },
+ "co2_brine_split": {
+  "all_brines": 2027,
+  "mixed": 299
+ },
+ "scored_total": {
+  "points": 17353,
+  "pubs": 179,
+  "labs": 132,
+  "sources": 228
+ },
+ "reliable_total": {
+  "points": 18566,
+  "pubs": 189,
+  "labs": 140
+ },
+ "pubs_per_lab": {
+  "labs_with_1_pub": 102,
+  "labs_with_2plus": 30,
+  "max_pubs": 7,
+  "max_lab": "chapoy"
+ },
+ "pubs_per_lab_reliable": {
+  "labs_with_1_pub": 109,
+  "labs_with_2plus": 31,
+  "max_pubs": 7,
+  "max_lab": "chapoy"
+ },
+ "fit_measurements_total": {
+  "points": 4555,
+  "pubs": 179,
+  "labs": 132
+ },
+ "fit_points_not_common_ok": -3,
+ "cv_groups_with_fold": 134,
+ "n_comparisons": 19,
+ "n_sig_point_weighted": 5,
+ "n_sig_lab_weighted": 8
+}

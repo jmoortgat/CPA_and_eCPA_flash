@@ -1,0 +1,4 @@
+tables/
+# Stored fits and model results are inputs here (multisalt/.gitignore ignores them elsewhere)
+!results_cache/
+!fits/*.parquet
