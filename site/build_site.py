@@ -43,6 +43,7 @@ NB_TITLES = {                                          # navbar entries; other n
     "ms_ecpa_parametrization_tutorial.ipynb": "Paper II: tutorial",
     "ms_ecpa_flash_paper.ipynb": "Paper III: executable paper",
     "ms_ecpa_flash_tutorial.ipynb": "Paper III: tutorial",
+    "ms_ecpa_plus_pr_srk_paper.ipynb": "PR vs SRK paper: executable paper",
 }
 PAGES = {"README.md": "index.md"}
 for f in sorted((REPO / "docs").glob("*.md"),
