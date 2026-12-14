@@ -1,15 +1,18 @@
 # The papers and their code
 
-This repository holds the code of four journal articles by J. Moortgat and
+This repository holds the code of five journal articles by J. Moortgat and
 A. Firoozabadi, the first three with F. M. Coelho. Throughout the repository
-they are called **Paper I**, **Paper II**, **Paper III** and the **PR paper**,
-in order of publication. The names are ours; the journals do not use them.
+they are called **Paper I**, **Paper II**, **Paper III**, **Paper IV** and
+the **PR paper**. Paper IV, accepted in *Energy & Fuels*, introduces
+ms-eCPA+; the PR paper, published earlier, extends it. The names are ours;
+the journals do not use them.
 
 | Name | Article | Model | Code | Executable paper |
 |---|---|---|---|---|
 | Paper I | *Ind. Eng. Chem. Res.* 2026, 65, 20081–20103 | eCPA for CO₂ + H₂O + NaCl | [`code/`](../code/README.md) (package `ecpa`) | [`ecpa_flash_paper.ipynb`](../notebooks/ecpa_flash_paper.ipynb) |
 | Paper II | *Energy Fuels* 2026, 40, 23472–23484 | ms-eCPA, parametrization and validation | [`multisalt/`](../multisalt/README.md) (package `ms_ecpa`) | [`ms_ecpa_parametrization_paper.ipynb`](../notebooks/ms_ecpa_parametrization_paper.ipynb) |
 | Paper III | *Energy Fuels* 2026, 40, 24867–24882 | ms-eCPA, stability and flash computations, more gases | [`multisalt/`](../multisalt/README.md) (package `ms_ecpa`) | [`ms_ecpa_flash_paper.ipynb`](../notebooks/ms_ecpa_flash_paper.ipynb) |
+| Paper IV | *Energy Fuels*, accepted (2026) | ms-eCPA+, explicit ion hydration | [`multisalt/papers/ms_ecpa_plus_hydration/`](../multisalt/papers/ms_ecpa_plus_hydration/README.md) (package `ms_ecpa_plus`) | [`ms_ecpa_plus_hydration_paper.ipynb`](../notebooks/ms_ecpa_plus_hydration_paper.ipynb) |
 | PR paper | *Ind. Eng. Chem. Res.* 2026, 65, 25497–25513 | ms-eCPA+ with the SRK and with the PR cubic term | [`multisalt/papers/ms_ecpa_plus_pr_srk/`](../multisalt/papers/ms_ecpa_plus_pr_srk/README.md) (package `ms_ecpa_plus`) | [`ms_ecpa_plus_pr_srk_paper.ipynb`](../notebooks/ms_ecpa_plus_pr_srk_paper.ipynb) |
 
 Each executable paper is a Jupyter notebook with the full text of the
@@ -17,8 +20,9 @@ article and its Supporting Information, and code cells that regenerate every
 figure and table. [`models.md`](models.md) compares the models and
 explains which one to use.
 
-All four articles are open access under the
+The four published articles are open access under the
 [Creative Commons Attribution 4.0 license](https://creativecommons.org/licenses/by/4.0/).
+The notebook of Paper IV holds the accepted manuscript.
 
 ---
 
@@ -112,14 +116,54 @@ of State. *Energy & Fuels* **2026**, 40 (45), 24867–24882.
   cover its 302.15 K point. See
   [`multisalt/PUBLISHED_VS_RELEASED.md`](../multisalt/PUBLISHED_VS_RELEASED.md).
 
+## Paper IV
+
+J. Moortgat, A. Firoozabadi. Explicit Ion-Hydration Physics in an
+Ion-Specific Electrolyte Cubic-Plus-Association Equation of State.
+*Energy & Fuels*, accepted (2026).
+
+- **Content.** ms-eCPA+, the ms-eCPA model with explicit ion hydration: a
+  hydration depression of the static permittivity and a Wertheim
+  ion–solvent association term, both evaluated at the density-consistent
+  volume, and a CO₂–water cross association with one electron-acceptor site
+  on CO₂. The parameters are refitted to osmotic coefficients, brine
+  densities, NaCl brine vapor pressures, the CO₂–water and CH₄–water
+  binaries, and CO₂ and CH₄ solubilities in single-salt brines. They are
+  tested on data that enter no fit: held-out densities, CO₂ in mixed brines,
+  test-only single-salt solubilities, the water content of the CO₂-rich
+  phase over brine, the CO₂–water critical curve, the enthalpy of CO₂
+  dissolution, and N₂, H₂ and C₃H₈ in NaCl brine.
+- **Code.** [`multisalt/ms_ecpa_plus/`](../multisalt/ms_ecpa_plus/) (package
+  `ms_ecpa_plus`): `ms_ecpa_plus.model.load("ms-eCPA+")`, with the parameters
+  in `multisalt/params/published/ms_ecpa_plus/` and the refit driver in
+  `multisalt/ms_ecpa_plus/refit/`.
+- **Notebook.** [`ms_ecpa_plus_hydration_paper.ipynb`](../notebooks/ms_ecpa_plus_hydration_paper.ipynb)
+  (the executable paper, with the text of the accepted manuscript).
+- **Reproduction.** [`multisalt/papers/ms_ecpa_plus_hydration/README.md`](../multisalt/papers/ms_ecpa_plus_hydration/README.md):
+  `run_final.sh` recomputes every figure and table from the published
+  parameters (about 8 minutes on a laptop) or redraws them from the stored
+  results. The fits are stored, not repeated.
+- **Experimental data.** GasBrineBench v1.1.1
+  ([doi:10.5281/zenodo.22898153](https://doi.org/10.5281/zenodo.22898153)),
+  downloaded on first use.
+- **Published and released numbers.** The article was computed with rounded
+  physical constants; the released code uses the exact SI values with the
+  same parameters. Deviations in Table 2 and Tables S7, S9, S12 and S13
+  change by 0.01 to 0.09 percentage points; the other tables are reproduced
+  exactly. The README of the folder and
+  [`multisalt/params/published/PAPER_IV_CHECK.md`](../multisalt/params/published/PAPER_IV_CHECK.md)
+  list the differences. Table S5 (constants held fixed) is shown as
+  published.
+
 ## PR paper
 
 J. Moortgat, A. Firoozabadi. Peng–Robinson versus Soave–Redlich–Kwong in a Multi-Salt Electrolyte Cubic-Plus-Association Equation of State. *Industrial & Engineering Chemistry
 Research* **2026**, 65 (48), 25497–25513.
 [doi:10.1021/acs.iecr.6c05263](https://doi.org/10.1021/acs.iecr.6c05263)
 
-- **Content.** Two versions of ms-eCPA+, the ms-eCPA model with explicit ion
-  hydration: one with the Soave–Redlich–Kwong (SRK) cubic term and one with
+- **Content.** Two versions of ms-eCPA+ (Paper IV) with a
+  temperature-dependent Born radius and volume shift for Ca²⁺ and Mg²⁺: one
+  with the Soave–Redlich–Kwong (SRK) cubic term and one with
   the Peng–Robinson (PR) cubic term. Both are fitted with the same objective
   to the same data and tested on laboratories left out of the fit. The paper
   compares gas solubility, the water content of the gas-rich phase, brine
@@ -166,6 +210,7 @@ J. Moortgat. A comprehensive benchmark of eight thermodynamic models for gas–b
 | Paper I | 1.0.0 (published code), 1.0.2 and later (corrected) | see `CHANGELOG.md` |
 | Paper II | 1.1.0 and later | CH₄ tables S6 and S7: see `multisalt/PUBLISHED_VS_RELEASED.md` |
 | Paper III | 1.1.0 and later | |
+| Paper IV | not yet in a release (branch `main`) | constants: see `multisalt/papers/ms_ecpa_plus_hydration/README.md` |
 | PR paper | not yet in a release (branch `main`) | see `multisalt/papers/ms_ecpa_plus_pr_srk/README.md` |
 
 The releases are archived on Zenodo

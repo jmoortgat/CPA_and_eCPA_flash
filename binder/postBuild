@@ -1,0 +1,4 @@
+#!/bin/bash
+# Binder: install the ecpa package of this repository (Paper I) in the environment.
+set -e
+pip install --no-deps -e .

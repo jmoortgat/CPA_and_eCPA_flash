@@ -1,0 +1,24 @@
+# Environment for Binder and Codespaces (.devcontainer/devcontainer.json): the packages of
+# code/environment.yml, plus a Fortran compiler and make for the optional compiled libraries
+# (RUN_LONG in the notebooks). binder/postBuild installs the ecpa package of this repository.
+name: ecpa
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - numpy
+  - scipy
+  - pandas
+  - pyarrow          # parquet read/write
+  - matplotlib
+  - coolprop         # reference fluid properties used by multisalt/
+  - pytest
+  - jupyterlab
+  - ipykernel
+  - gfortran         # optional Fortran libraries (multisalt/fortran, ms_ecpa_plus/fortran)
+  - make
+  - git
+  - pip
+  - pip:
+    - colour          # color interpolation used by benchmark_flash.py
+    - iapws           # IAPWS-95 reference, used by scripts/benchmark_pure_water_density.py

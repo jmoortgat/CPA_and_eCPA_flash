@@ -7,6 +7,8 @@
 /*
 !/.gitattributes
 !/.github/
+!/.devcontainer/
+!/binder/
 !/.gitignore
 !/.zenodo.json
 !/CHANGELOG.md

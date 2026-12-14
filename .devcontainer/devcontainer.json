@@ -1,0 +1,11 @@
+{
+  "name": "CPA and eCPA flash",
+  "image": "mcr.microsoft.com/devcontainers/miniconda:latest",
+  "postCreateCommand": "conda env update -n base -f binder/environment.yml && pip install --no-deps -e .",
+  "customizations": {
+    "vscode": {
+      "extensions": ["ms-python.python", "ms-toolsai.jupyter"],
+      "settings": {"python.defaultInterpreterPath": "/opt/conda/bin/python"}
+    }
+  }
+}

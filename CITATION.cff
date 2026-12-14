@@ -80,6 +80,19 @@ references:
     doi: 10.1021/acs.energyfuels.6c04569
   - type: article
     title: >-
+      Explicit Ion-Hydration Physics in an Ion-Specific Electrolyte
+      Cubic-Plus-Association Equation of State
+    authors:
+    - family-names: Moortgat
+      given-names: Joachim
+    - family-names: Firoozabadi
+      given-names: Abbas
+    journal: "Energy & Fuels"
+    year: 2026
+    status: in-press
+    notes: "Accepted"
+  - type: article
+    title: >-
       Peng–Robinson versus Soave–Redlich–Kwong in a Multi-Salt Electrolyte
       Cubic-Plus-Association Equation of State
     authors:

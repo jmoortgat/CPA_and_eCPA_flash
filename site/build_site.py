@@ -43,6 +43,7 @@ NB_TITLES = {                                          # navbar entries; other n
     "ms_ecpa_parametrization_tutorial.ipynb": "Paper II: tutorial",
     "ms_ecpa_flash_paper.ipynb": "Paper III: executable paper",
     "ms_ecpa_flash_tutorial.ipynb": "Paper III: tutorial",
+    "ms_ecpa_plus_hydration_paper.ipynb": "Paper IV: executable paper",
     "ms_ecpa_plus_pr_srk_paper.ipynb": "PR vs SRK paper: executable paper",
 }
 PAGES = {"README.md": "index.md"}
@@ -65,11 +66,15 @@ def site_name(target: str) -> str:
 
 def resolve(target: str, source: str) -> str:
     """Rewrite one link target of the file `source` (both relative to the repository)."""
+    here = Path(PAGES[source]).parent
+    if target.startswith(SITE_URL) and target != SITE_URL:
+        # a page of this site, written as an absolute URL in the repository: a site link
+        rel = target[len(SITE_URL):]
+        return os.path.relpath(rel + ("index.html" if rel.endswith("/") else ""), here)
     if re.match(r"[a-z][a-z0-9+.-]*:", target) or target.startswith("#"):
         return target
     path, _, anchor = target.partition("#")
     repo_path = (REPO / Path(source).parent / path).resolve().relative_to(REPO).as_posix()
-    here = Path(PAGES[source]).parent
     if repo_path in PAGES:
         url = os.path.relpath(site_name(PAGES[repo_path]), here)
     elif any(repo_path == a or repo_path.startswith(a + "/") for a in ASSETS):
@@ -83,6 +88,8 @@ def resolve(target: str, source: str) -> str:
 
 def is_notebook(url: str) -> bool:
     return (url.split("#")[0].endswith(".ipynb") or "colab.research.google.com/github" in url
+            or any(h in url for h in ("mybinder.org/v2/gh/", "kaggle.com/kernels/welcome",
+                                       "github.com/codespaces/new"))
             or re.search(r"(^|/)notebooks/[^/#]+\.html", url) is not None
             or re.fullmatch(r"[^/:#]+_paper\.html|[^/:#]+_tutorial\.html", url.split("#")[0]) is not None)
 
@@ -102,8 +109,8 @@ def relink(text: str, source: str) -> str:
 
 def md_page(source: str) -> tuple[str, str]:
     text = (REPO / source).read_text()
-    # the home page does not link to itself
-    text = "\n".join(l for l in text.splitlines() if SITE_URL not in l) + "\n"
+    # the home page does not link to itself (links to other site pages become site links)
+    text = "\n".join(l for l in text.splitlines() if f"]({SITE_URL})" not in l) + "\n"
     m = H1.search(text)
     title = m.group(1).strip() if m else Path(source).stem
     if m:
