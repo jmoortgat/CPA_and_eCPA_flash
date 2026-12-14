@@ -1,0 +1,24 @@
+# refit_iv.py predict --variant final --fixed-ehyd 0 --x papers/ms_ecpa_plus_hydration/fits/paperIV_v2_2026_09/chain_S13/allst_a/joint/stage2/stage2_full.json --bin papers/ms_ecpa_plus_hydration/fits/paperIV_v2_2026_09/bin_v2_S13_pubkij.json --blocks dh_sol --with-validation
+dataset_id,source,gas,property,T_K,P_bar,m_Na,m_Cl,m_K,m_Ca,m_Mg,m_SO4,value,uncertainty,quality,tag,source_group,pred,block
+koschel2006,Koschel2006_FPE247_T4_T7,co2,dh_sol,323.1,20.6,0,0,0,0,0,0,-14.8,0.7,T,test-only,Koschel2006_FPE247_T4_T7,-13.586265701056114,dh_sol
+koschel2006,Koschel2006_FPE247_T4_T7,co2,dh_sol,323.1,51.0,0,0,0,0,0,0,-13.1,0.3,T,test-only,Koschel2006_FPE247_T4_T7,-12.260567118519141,dh_sol
+koschel2006,Koschel2006_FPE247_T4_T7,co2,dh_sol,323.1,105.3,0,0,0,0,0,0,-7.5,0.3,T,test-only,Koschel2006_FPE247_T4_T7,-7.237381425666711,dh_sol
+koschel2006,Koschel2006_FPE247_T4_T7,co2,dh_sol,323.1,142.0,0,0,0,0,0,0,-5.6,0.2,T,test-only,Koschel2006_FPE247_T4_T7,-4.850944959393184,dh_sol
+koschel2006,Koschel2006_FPE247_T4_T7,co2,dh_sol,323.1,202.0,0,0,0,0,0,0,-4.7,0.2,T,test-only,Koschel2006_FPE247_T4_T7,-3.784838997416494,dh_sol
+koschel2006,Koschel2006_FPE247_T4_T7,co2,dh_sol,373.1,50.5,0,0,0,0,0,0,-6.3,0.4,T,test-only,Koschel2006_FPE247_T4_T7,-6.133458004715076,dh_sol
+koschel2006,Koschel2006_FPE247_T4_T7,co2,dh_sol,373.1,100.8,0,0,0,0,0,0,-4.6,0.2,T,test-only,Koschel2006_FPE247_T4_T7,-4.448594099312468,dh_sol
+koschel2006,Koschel2006_FPE247_T4_T7,co2,dh_sol,373.1,194.7,0,0,0,0,0,0,-1.8,0.1,T,test-only,Koschel2006_FPE247_T4_T7,-1.0869213645825115,dh_sol
+koschel2006,Koschel2006_FPE247_T4_T7,co2,dh_sol,323.1,51.0,1,1,0,0,0,0,-13.1,0.5,T,test-only,Koschel2006_FPE247_T4_T7,-12.010072948267752,dh_sol
+koschel2006,Koschel2006_FPE247_T4_T7,co2,dh_sol,323.1,100.3,1,1,0,0,0,0,-8.1,0.2,T,test-only,Koschel2006_FPE247_T4_T7,-7.806639793317467,dh_sol
+koschel2006,Koschel2006_FPE247_T4_T7,co2,dh_sol,323.1,143.8,1,1,0,0,0,0,-5.3,0.2,T,test-only,Koschel2006_FPE247_T4_T7,-4.5425248823351785,dh_sol
+koschel2006,Koschel2006_FPE247_T4_T7,co2,dh_sol,323.1,202.4,1,1,0,0,0,0,-4.4,0.2,T,test-only,Koschel2006_FPE247_T4_T7,-3.519291240343567,dh_sol
+koschel2006,Koschel2006_FPE247_T4_T7,co2,dh_sol,373.1,50.7,1,1,0,0,0,0,-6.7,0.5,T,test-only,Koschel2006_FPE247_T4_T7,-5.474195672449608,dh_sol
+koschel2006,Koschel2006_FPE247_T4_T7,co2,dh_sol,373.1,104.0,1,1,0,0,0,0,-4.6,0.3,T,test-only,Koschel2006_FPE247_T4_T7,-3.670710540489485,dh_sol
+koschel2006,Koschel2006_FPE247_T4_T7,co2,dh_sol,373.1,191.4,1,1,0,0,0,0,-1.6,0.1,T,test-only,Koschel2006_FPE247_T4_T7,-0.5093795666037549,dh_sol
+koschel2006,Koschel2006_FPE247_T4_T7,co2,dh_sol,323.1,50.0,3,3,0,0,0,0,-11.4,0.3,T,test-only,Koschel2006_FPE247_T4_T7,-11.766200235068565,dh_sol
+koschel2006,Koschel2006_FPE247_T4_T7,co2,dh_sol,323.1,100.4,3,3,0,0,0,0,-7.3,0.2,T,test-only,Koschel2006_FPE247_T4_T7,-7.489623156856653,dh_sol
+koschel2006,Koschel2006_FPE247_T4_T7,co2,dh_sol,323.1,144.1,3,3,0,0,0,0,-4.3,0.1,T,test-only,Koschel2006_FPE247_T4_T7,-4.228404750691909,dh_sol
+koschel2006,Koschel2006_FPE247_T4_T7,co2,dh_sol,323.1,202.4,3,3,0,0,0,0,-3.4,0.2,T,test-only,Koschel2006_FPE247_T4_T7,-3.206633983498025,dh_sol
+koschel2006,Koschel2006_FPE247_T4_T7,co2,dh_sol,373.1,50.4,3,3,0,0,0,0,-6.85,0.4,T,test-only,Koschel2006_FPE247_T4_T7,-4.760284838033617,dh_sol
+koschel2006,Koschel2006_FPE247_T4_T7,co2,dh_sol,373.1,102.9,3,3,0,0,0,0,-4.6,0.4,T,test-only,Koschel2006_FPE247_T4_T7,-2.9734951879957014,dh_sol
+koschel2006,Koschel2006_FPE247_T4_T7,co2,dh_sol,373.1,190.2,3,3,0,0,0,0,-1.55,0.1,T,test-only,Koschel2006_FPE247_T4_T7,0.21441443323478634,dh_sol

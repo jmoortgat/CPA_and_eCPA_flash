@@ -1,0 +1,118 @@
+{
+ "co2": {
+  "all": {
+   "msecpa": 6.360778166037204,
+   "final": 6.03853981900309,
+   "n": 1833,
+   "floor": 3.3971943889818017,
+   "n_comparisons": 494,
+   "n_source_pairs": 42
+  },
+  "NaCl": {
+   "msecpa": 5.227666887951832,
+   "final": 5.841402481563943,
+   "n": 952,
+   "floor": 2.8727092623668105,
+   "n_comparisons": 359,
+   "n_source_pairs": 26
+  },
+  "KCl": {
+   "msecpa": 6.036392006836043,
+   "final": 6.067284455849188,
+   "n": 232,
+   "floor": 16.421250350463733,
+   "n_comparisons": 29,
+   "n_source_pairs": 1
+  },
+  "CaCl2": {
+   "msecpa": 10.9862037633117,
+   "final": 8.074103991089764,
+   "n": 290,
+   "floor": 7.322986336598057,
+   "n_comparisons": 59,
+   "n_source_pairs": 10
+  },
+  "MgCl2": {
+   "msecpa": 7.10172988653973,
+   "final": 5.9180587997268335,
+   "n": 199,
+   "floor": 4.103453333905828,
+   "n_comparisons": 29,
+   "n_source_pairs": 3
+  },
+  "MgSO4": {
+   "msecpa": null,
+   "final": null,
+   "n": 0,
+   "floor": null,
+   "n_comparisons": 0,
+   "n_source_pairs": 0
+  },
+  "Na2SO4": {
+   "msecpa": 4.268007604051816,
+   "final": 3.6302154591569282,
+   "n": 160,
+   "floor": 2.5067999540901935,
+   "n_comparisons": 18,
+   "n_source_pairs": 3
+  }
+ },
+ "ch4": {
+  "all": {
+   "msecpa": 7.270628436495119,
+   "final": 6.287111329292915,
+   "n": 469,
+   "floor": null,
+   "n_comparisons": 0,
+   "n_source_pairs": 0
+  },
+  "NaCl": {
+   "msecpa": 7.644703990141371,
+   "final": 5.765969716295978,
+   "n": 308,
+   "floor": null,
+   "n_comparisons": 0,
+   "n_source_pairs": 0
+  },
+  "KCl": {
+   "msecpa": 8.461035902060745,
+   "final": 9.580805411090443,
+   "n": 98,
+   "floor": null,
+   "n_comparisons": 0,
+   "n_source_pairs": 0
+  },
+  "CaCl2": {
+   "msecpa": 4.748646393598418,
+   "final": 4.746032671081941,
+   "n": 39,
+   "floor": null,
+   "n_comparisons": 0,
+   "n_source_pairs": 0
+  },
+  "MgCl2": {
+   "msecpa": 1.5711096327105816,
+   "final": 1.5729609985551471,
+   "n": 9,
+   "floor": null,
+   "n_comparisons": 0,
+   "n_source_pairs": 0
+  },
+  "MgSO4": {
+   "msecpa": 1.7121323644181494,
+   "final": 1.515307304368169,
+   "n": 9,
+   "floor": null,
+   "n_comparisons": 0,
+   "n_source_pairs": 0
+  },
+  "Na2SO4": {
+   "msecpa": 1.9046670043697664,
+   "final": 3.4879869389744997,
+   "n": 6,
+   "floor": null,
+   "n_comparisons": 0,
+   "n_source_pairs": 0
+  }
+ }
+}

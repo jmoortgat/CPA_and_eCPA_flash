@@ -1,0 +1,5 @@
+tables/
+figures/
+scripts/logs/
+# Stored model results are inputs of the figures here (multisalt/.gitignore ignores them elsewhere)
+!results_cache/

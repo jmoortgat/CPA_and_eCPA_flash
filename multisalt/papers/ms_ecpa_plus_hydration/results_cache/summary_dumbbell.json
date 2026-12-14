@@ -1,0 +1,122 @@
+[
+ {
+  "group": "Gas-free brines (fitted)",
+  "label": "$\\phi_{osm}$, five salts, 298 K",
+  "msecpa": 1.9716524045043495,
+  "msecpa_plus": 2.052883858683592
+ },
+ {
+  "group": "Gas-free brines (fitted)",
+  "label": "$\\phi_{osm}$, Na$_2$SO$_4$, 373 K",
+  "msecpa": 10.168775834989475,
+  "msecpa_plus": 2.6828784803300993
+ },
+ {
+  "group": "Gas-free brines (fitted)",
+  "label": "Brine density",
+  "msecpa": 1.2108595038232177,
+  "msecpa_plus": 0.8132040786809216
+ },
+ {
+  "group": "Gas-free brines (fitted)",
+  "label": "NaCl vapor pressure, 373-523 K",
+  "msecpa": 1.4735031083863337,
+  "msecpa_plus": 0.18202469242670982
+ },
+ {
+  "group": "Salt-free gas-water (fitted)",
+  "label": "CO$_2$ solubility in water",
+  "msecpa": 9.49,
+  "msecpa_plus": 7.61
+ },
+ {
+  "group": "Salt-free gas-water (fitted)",
+  "label": "Water in CO$_2$-rich phase",
+  "msecpa": 24.76,
+  "msecpa_plus": 14.24
+ },
+ {
+  "group": "Salt-free gas-water (fitted)",
+  "label": "Water in CO$_2$-rich phase, < 323 K",
+  "msecpa": 33.84,
+  "msecpa_plus": 9.15
+ },
+ {
+  "group": "Salt-free gas-water (fitted)",
+  "label": "CH$_4$ solubility in water",
+  "msecpa": 6.65,
+  "msecpa_plus": 6.69
+ },
+ {
+  "group": "Salt-free gas-water (fitted)",
+  "label": "Water in CH$_4$-rich phase",
+  "msecpa": 17.86,
+  "msecpa_plus": 17.78
+ },
+ {
+  "group": "Gas in single-salt brines (fitted)",
+  "label": "CO$_2$ solubility",
+  "msecpa": 6.36,
+  "msecpa_plus": 6.04
+ },
+ {
+  "group": "Gas in single-salt brines (fitted)",
+  "label": "CH$_4$ solubility",
+  "msecpa": 7.27,
+  "msecpa_plus": 6.29
+ },
+ {
+  "group": "Validation: data not used in any fit",
+  "label": "Brine density, 448-473 K",
+  "msecpa": 1.66,
+  "msecpa_plus": 1.2
+ },
+ {
+  "group": "Validation: data not used in any fit",
+  "label": "CO$_2$ in mixed brines",
+  "msecpa": 6.72,
+  "msecpa_plus": 6.89
+ },
+ {
+  "group": "Validation: data not used in any fit",
+  "label": "CO$_2$, test-only data",
+  "msecpa": 9.94,
+  "msecpa_plus": 10.83
+ },
+ {
+  "group": "Validation: data not used in any fit",
+  "label": "CH$_4$, test-only data",
+  "msecpa": 18.1,
+  "msecpa_plus": 16.37
+ },
+ {
+  "group": "Validation: data not used in any fit",
+  "label": "N$_2$ in NaCl brine",
+  "msecpa": 3.64,
+  "msecpa_plus": 3.75
+ },
+ {
+  "group": "Validation: data not used in any fit",
+  "label": "H$_2$ in NaCl brine",
+  "msecpa": 9.09,
+  "msecpa_plus": 8.71
+ },
+ {
+  "group": "Validation: data not used in any fit",
+  "label": "C$_3$H$_8$ in NaCl brine",
+  "msecpa": 16.08,
+  "msecpa_plus": 10.65
+ },
+ {
+  "group": "Validation: data not used in any fit",
+  "label": "Water in CO$_2$-rich phase over brine, Jooss",
+  "msecpa": 15.63,
+  "msecpa_plus": 5.32
+ },
+ {
+  "group": "Validation: data not used in any fit",
+  "label": "Water in CO$_2$-rich phase over brine, Hou",
+  "msecpa": 30.66,
+  "msecpa_plus": 36.36
+ }
+]

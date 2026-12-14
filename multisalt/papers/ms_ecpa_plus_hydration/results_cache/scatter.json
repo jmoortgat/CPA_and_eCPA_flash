@@ -1,0 +1,32 @@
+{
+ "gbb": "v1.1.1",
+ "method": "interlab.pairwise_spreads (gas-brine EoS benchmark)",
+ "co2_x_saltfree": {
+  "n_rows": 467,
+  "n_comparisons": 299,
+  "n_source_pairs": 33,
+  "median_pct": 3.0829459261071746,
+  "mean_pct": 5.284504091184549
+ },
+ "co2_y_saltfree": {
+  "n_rows": 358,
+  "n_comparisons": 135,
+  "n_source_pairs": 15,
+  "median_pct": 17.504454403109975,
+  "mean_pct": 29.679689467650533
+ },
+ "ch4_x_saltfree": {
+  "n_rows": 752,
+  "n_comparisons": 1491,
+  "n_source_pairs": 162,
+  "median_pct": 5.768038593426103,
+  "mean_pct": 7.994735960302288
+ },
+ "ch4_y_saltfree": {
+  "n_rows": 205,
+  "n_comparisons": 63,
+  "n_source_pairs": 6,
+  "median_pct": 20.294926484918026,
+  "mean_pct": 33.13260468324626
+ }
+}

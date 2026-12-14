@@ -1,0 +1,1042 @@
+# refit_iv.py predict --variant final --fixed-ehyd 0 --x papers/ms_ecpa_plus_hydration/fits/paperIV_refit_2026_09/round5_Ehyd0/allst_a/stage1/stage1_allst_a_start.json --bin papers/ms_ecpa_plus_hydration/fits/paperIV_v2_2026_09/bin_v2_V2_pubkij.json --blocks phi298,phi373,rho,psat,eps
+dataset_id,source,gas,property,T_K,P_bar,m_Na,m_Cl,m_K,m_Ca,m_Mg,m_SO4,value,uncertainty,quality,tag,salt,m,source_group,pred,block
+phi_osm_harness,PitzerMayorga1973_TI_TVI,,phi_osm,298.15,1.0,0.01,0.01,0.0,0.0,0.0,0.0,0.9679462257,0.005,R,fit-eligible,NaCl,0.01,PitzerMayorga1973_TI_TVI,0.9668855898719977,phi298
+phi_osm_harness,PitzerMayorga1973_TI_TVI,,phi_osm,298.15,1.0,0.05,0.05,0.0,0.0,0.0,0.0,0.9432353125,0.005,R,fit-eligible,NaCl,0.05,PitzerMayorga1973_TI_TVI,0.9395613700104728,phi298
+phi_osm_harness,PitzerMayorga1973_TI_TVI,,phi_osm,298.15,1.0,0.1,0.1,0.0,0.0,0.0,0.0,0.9319548352,0.005,R,fit-eligible,NaCl,0.1,PitzerMayorga1973_TI_TVI,0.9266306782690826,phi298
+phi_osm_harness,PitzerMayorga1973_TI_TVI,,phi_osm,298.15,1.0,0.2,0.2,0.0,0.0,0.0,0.0,0.9230499972,0.005,R,fit-eligible,NaCl,0.2,PitzerMayorga1973_TI_TVI,0.9166167086202649,phi298
+phi_osm_harness,PitzerMayorga1973_TI_TVI,,phi_osm,298.15,1.0,0.35,0.35,0.0,0.0,0.0,0.0,0.919863593,0.005,R,fit-eligible,NaCl,0.35,PitzerMayorga1973_TI_TVI,0.9142164466564172,phi298
+phi_osm_harness,PitzerMayorga1973_TI_TVI,,phi_osm,298.15,1.0,0.5,0.5,0.0,0.0,0.0,0.0,0.9210011554,0.005,R,fit-eligible,NaCl,0.5,PitzerMayorga1973_TI_TVI,0.9173661647518703,phi298
+phi_osm_harness,PitzerMayorga1973_TI_TVI,,phi_osm,298.15,1.0,0.75,0.75,0.0,0.0,0.0,0.0,0.9269627106,0.005,R,fit-eligible,NaCl,0.75,PitzerMayorga1973_TI_TVI,0.9275280900826531,phi298
+phi_osm_harness,PitzerMayorga1973_TI_TVI,,phi_osm,298.15,1.0,1.0,1.0,0.0,0.0,0.0,0.0,0.9356415013,0.005,R,fit-eligible,NaCl,1.0,PitzerMayorga1973_TI_TVI,0.9403823317854412,phi298
+phi_osm_harness,PitzerMayorga1973_TI_TVI,,phi_osm,298.15,1.0,1.25,1.25,0.0,0.0,0.0,0.0,0.9460363787,0.005,R,fit-eligible,NaCl,1.25,PitzerMayorga1973_TI_TVI,0.9544087873274449,phi298
+phi_osm_harness,PitzerMayorga1973_TI_TVI,,phi_osm,298.15,1.0,1.5,1.5,0.0,0.0,0.0,0.0,0.9577114561,0.005,R,fit-eligible,NaCl,1.5,PitzerMayorga1973_TI_TVI,0.9689594931030037,phi298
+phi_osm_harness,PitzerMayorga1973_TI_TVI,,phi_osm,298.15,1.0,2.0,2.0,0.0,0.0,0.0,0.0,0.9840245824,0.005,R,fit-eligible,NaCl,2.0,PitzerMayorga1973_TI_TVI,0.9984759134222269,phi298
+phi_osm_harness,PitzerMayorga1973_TI_TVI,,phi_osm,298.15,1.0,2.5,2.5,0.0,0.0,0.0,0.0,1.013458153,0.005,R,fit-eligible,NaCl,2.5,PitzerMayorga1973_TI_TVI,1.0276637678007141,phi298
+phi_osm_harness,PitzerMayorga1973_TI_TVI,,phi_osm,298.15,1.0,3.0,3.0,0.0,0.0,0.0,0.0,1.045392813,0.005,R,fit-eligible,NaCl,3.0,PitzerMayorga1973_TI_TVI,1.0560452194380725,phi298
+phi_osm_harness,PitzerMayorga1973_TI_TVI,,phi_osm,298.15,1.0,3.5,3.5,0.0,0.0,0.0,0.0,1.079420348,0.005,R,fit-eligible,NaCl,3.5,PitzerMayorga1973_TI_TVI,1.0834180666691353,phi298
+phi_osm_harness,PitzerMayorga1973_TI_TVI,,phi_osm,298.15,1.0,4.0,4.0,0.0,0.0,0.0,0.0,1.11524891,0.005,R,fit-eligible,NaCl,4.0,PitzerMayorga1973_TI_TVI,1.1097006016063176,phi298
+phi_osm_harness,PitzerMayorga1973_TI_TVI,,phi_osm,298.15,1.0,4.5,4.5,0.0,0.0,0.0,0.0,1.152660483,0.005,R,fit-eligible,NaCl,4.5,PitzerMayorga1973_TI_TVI,1.1348658540125376,phi298
+phi_osm_harness,PitzerMayorga1973_TI_TVI,,phi_osm,298.15,1.0,5.0,5.0,0.0,0.0,0.0,0.0,1.191487653,0.005,R,fit-eligible,NaCl,5.0,PitzerMayorga1973_TI_TVI,1.1589162011357534,phi298
+phi_osm_harness,PitzerMayorga1973_TI_TVI,,phi_osm,298.15,1.0,5.5,5.5,0.0,0.0,0.0,0.0,1.231599331,0.005,R,fit-eligible,NaCl,5.5,PitzerMayorga1973_TI_TVI,1.1818702363403366,phi298
+phi_osm_harness,PitzerMayorga1973_TI_TVI,,phi_osm,298.15,1.0,6.0,6.0,0.0,0.0,0.0,0.0,1.272891313,0.005,R,fit-eligible,NaCl,6.0,PitzerMayorga1973_TI_TVI,1.203751622496132,phi298
+phi_osm_harness,PitzerMayorga1973_TI_TVI,,phi_osm,298.15,1.0,0.0,0.01,0.01,0.0,0.0,0.0,0.9672207627,0.005,R,fit-eligible,KCl,0.01,PitzerMayorga1973_TI_TVI,0.966563161546351,phi298
+phi_osm_harness,PitzerMayorga1973_TI_TVI,,phi_osm,298.15,1.0,0.0,0.05,0.05,0.0,0.0,0.0,0.9400897436,0.005,R,fit-eligible,KCl,0.05,PitzerMayorga1973_TI_TVI,0.9378427005114557,phi298
+phi_osm_harness,PitzerMayorga1973_TI_TVI,,phi_osm,298.15,1.0,0.0,0.1,0.1,0.0,0.0,0.0,0.9262391672,0.005,R,fit-eligible,KCl,0.1,PitzerMayorga1973_TI_TVI,0.9226495508521779,phi298
+phi_osm_harness,PitzerMayorga1973_TI_TVI,,phi_osm,298.15,1.0,0.0,0.2,0.2,0.0,0.0,0.0,0.9129037529,0.005,R,fit-eligible,KCl,0.2,PitzerMayorga1973_TI_TVI,0.9075878696443431,phi298
+phi_osm_harness,PitzerMayorga1973_TI_TVI,,phi_osm,298.15,1.0,0.0,0.35,0.35,0.0,0.0,0.0,0.9039422563,0.005,R,fit-eligible,KCl,0.35,PitzerMayorga1973_TI_TVI,0.8972212477141482,phi298
+phi_osm_harness,PitzerMayorga1973_TI_TVI,,phi_osm,298.15,1.0,0.0,0.5,0.5,0.0,0.0,0.0,0.8998101919,0.005,R,fit-eligible,KCl,0.5,PitzerMayorga1973_TI_TVI,0.8923991408964113,phi298
+phi_osm_harness,PitzerMayorga1973_TI_TVI,,phi_osm,298.15,1.0,0.0,0.75,0.75,0.0,0.0,0.0,0.8974714885,0.005,R,fit-eligible,KCl,0.75,PitzerMayorga1973_TI_TVI,0.8897294666212913,phi298
+phi_osm_harness,PitzerMayorga1973_TI_TVI,,phi_osm,298.15,1.0,0.0,1.0,1.0,0.0,0.0,0.0,0.8980463289,0.005,R,fit-eligible,KCl,1.0,PitzerMayorga1973_TI_TVI,0.8905515919002913,phi298
+phi_osm_harness,PitzerMayorga1973_TI_TVI,,phi_osm,298.15,1.0,0.0,1.25,1.25,0.0,0.0,0.0,0.9003110243,0.005,R,fit-eligible,KCl,1.25,PitzerMayorga1973_TI_TVI,0.8934047726885194,phi298
+phi_osm_harness,PitzerMayorga1973_TI_TVI,,phi_osm,298.15,1.0,0.0,1.5,1.5,0.0,0.0,0.0,0.9037197068,0.005,R,fit-eligible,KCl,1.5,PitzerMayorga1973_TI_TVI,0.8976296177847982,phi298
+phi_osm_harness,PitzerMayorga1973_TI_TVI,,phi_osm,298.15,1.0,0.0,2.0,2.0,0.0,0.0,0.0,0.9128775195,0.005,R,fit-eligible,KCl,2.0,PitzerMayorga1973_TI_TVI,0.9088622879153857,phi298
+phi_osm_harness,PitzerMayorga1973_TI_TVI,,phi_osm,298.15,1.0,0.0,2.5,2.5,0.0,0.0,0.0,0.9241600439,0.005,R,fit-eligible,KCl,2.5,PitzerMayorga1973_TI_TVI,0.922592036579568,phi298
+phi_osm_harness,PitzerMayorga1973_TI_TVI,,phi_osm,298.15,1.0,0.0,3.0,3.0,0.0,0.0,0.0,0.9368632515,0.005,R,fit-eligible,KCl,3.0,PitzerMayorga1973_TI_TVI,0.9379546275877129,phi298
+phi_osm_harness,PitzerMayorga1973_TI_TVI,,phi_osm,298.15,1.0,0.0,3.5,3.5,0.0,0.0,0.0,0.9505491567,0.005,R,fit-eligible,KCl,3.5,PitzerMayorga1973_TI_TVI,0.9544143035183907,phi298
+phi_osm_harness,PitzerMayorga1973_TI_TVI,,phi_osm,298.15,1.0,0.0,4.0,4.0,0.0,0.0,0.0,0.964918079,0.005,R,fit-eligible,KCl,4.0,PitzerMayorga1973_TI_TVI,0.9716076259003674,phi298
+phi_osm_harness,PitzerMayorga1973_TI_TVI,,phi_osm,298.15,1.0,0.0,4.5,4.5,0.0,0.0,0.0,0.979753238,0.005,R,fit-eligible,KCl,4.5,PitzerMayorga1973_TI_TVI,0.9892732158654929,phi298
+phi_osm_harness,PitzerMayorga1973_TI_TVI,,phi_osm,298.15,1.0,0.0,4.8,4.8,0.0,0.0,0.0,0.9888087894,0.005,R,fit-eligible,KCl,4.8,PitzerMayorga1973_TI_TVI,1.0000166911584583,phi298
+phi_osm_harness,PitzerMayorga1973_TI_TVI,,phi_osm,298.15,1.0,0.0,0.02,0.0,0.01,0.0,0.0,0.9070057932,0.005,R,fit-eligible,CaCl2,0.01,PitzerMayorga1973_TI_TVI,0.8942721508218459,phi298
+phi_osm_harness,PitzerMayorga1973_TI_TVI,,phi_osm,298.15,1.0,0.0,0.1,0.0,0.05,0.0,0.0,0.86335179,0.005,R,fit-eligible,CaCl2,0.05,PitzerMayorga1973_TI_TVI,0.8273252059135444,phi298
+phi_osm_harness,PitzerMayorga1973_TI_TVI,,phi_osm,298.15,1.0,0.0,0.2,0.0,0.1,0.0,0.0,0.8549644765,0.005,R,fit-eligible,CaCl2,0.1,PitzerMayorga1973_TI_TVI,0.8092919225983759,phi298
+phi_osm_harness,PitzerMayorga1973_TI_TVI,,phi_osm,298.15,1.0,0.0,0.4,0.0,0.2,0.0,0.0,0.8609059071,0.005,R,fit-eligible,CaCl2,0.2,PitzerMayorga1973_TI_TVI,0.8171972203358,phi298
+phi_osm_harness,PitzerMayorga1973_TI_TVI,,phi_osm,298.15,1.0,0.0,0.7,0.0,0.35,0.0,0.0,0.8840532161,0.005,R,fit-eligible,CaCl2,0.35,PitzerMayorga1973_TI_TVI,0.85905900529866,phi298
+phi_osm_harness,PitzerMayorga1973_TI_TVI,,phi_osm,298.15,1.0,0.0,1.0,0.0,0.5,0.0,0.0,0.9145461681,0.005,R,fit-eligible,CaCl2,0.5,PitzerMayorga1973_TI_TVI,0.9107962174523254,phi298
+phi_osm_harness,PitzerMayorga1973_TI_TVI,,phi_osm,298.15,1.0,0.0,1.5,0.0,0.75,0.0,0.0,0.9758963283,0.005,R,fit-eligible,CaCl2,0.75,PitzerMayorga1973_TI_TVI,1.0008781985443944,phi298
+phi_osm_harness,PitzerMayorga1973_TI_TVI,,phi_osm,298.15,1.0,0.0,2.0,0.0,1.0,0.0,0.0,1.046813921,0.005,R,fit-eligible,CaCl2,1.0,PitzerMayorga1973_TI_TVI,1.0885512510406756,phi298
+phi_osm_harness,PitzerMayorga1973_TI_TVI,,phi_osm,298.15,1.0,0.0,2.5,0.0,1.25,0.0,0.0,1.124671296,0.005,R,fit-eligible,CaCl2,1.25,PitzerMayorga1973_TI_TVI,1.1712929006441932,phi298
+phi_osm_harness,PitzerMayorga1973_TI_TVI,,phi_osm,298.15,1.0,0.0,3.0,0.0,1.5,0.0,0.0,1.207678478,0.005,R,fit-eligible,CaCl2,1.5,PitzerMayorga1973_TI_TVI,1.248456257352769,phi298
+phi_osm_harness,PitzerMayorga1973_TI_TVI,,phi_osm,298.15,1.0,0.0,4.0,0.0,2.0,0.0,0.0,1.384435901,0.005,R,fit-eligible,CaCl2,2.0,PitzerMayorga1973_TI_TVI,1.3861286758652502,phi298
+phi_osm_harness,PitzerMayorga1973_TI_TVI,,phi_osm,298.15,1.0,0.0,5.0,0.0,2.5,0.0,0.0,1.570582336,0.005,R,fit-eligible,CaCl2,2.5,PitzerMayorga1973_TI_TVI,1.5032777447603847,phi298
+phi_osm_harness,PitzerMayorga1973_TI_TVI,,phi_osm,298.15,1.0,0.0,0.02,0.0,0.0,0.01,0.0,0.9081293363,0.005,R,fit-eligible,MgCl2,0.01,PitzerMayorga1973_TI_TVI,0.8960753777376653,phi298
+phi_osm_harness,PitzerMayorga1973_TI_TVI,,phi_osm,298.15,1.0,0.0,0.1,0.0,0.0,0.05,0.0,0.8678818684,0.005,R,fit-eligible,MgCl2,0.05,PitzerMayorga1973_TI_TVI,0.8335302373681801,phi298
+phi_osm_harness,PitzerMayorga1973_TI_TVI,,phi_osm,298.15,1.0,0.0,0.2,0.0,0.0,0.1,0.0,0.862938293,0.005,R,fit-eligible,MgCl2,0.1,PitzerMayorga1973_TI_TVI,0.8191505721199986,phi298
+phi_osm_harness,PitzerMayorga1973_TI_TVI,,phi_osm,298.15,1.0,0.0,0.4,0.0,0.0,0.2,0.0,0.8748666537,0.005,R,fit-eligible,MgCl2,0.2,PitzerMayorga1973_TI_TVI,0.8324495075798201,phi298
+phi_osm_harness,PitzerMayorga1973_TI_TVI,,phi_osm,298.15,1.0,0.0,0.7,0.0,0.0,0.35,0.0,0.9063985143,0.005,R,fit-eligible,MgCl2,0.35,PitzerMayorga1973_TI_TVI,0.8814816814431866,phi298
+phi_osm_harness,PitzerMayorga1973_TI_TVI,,phi_osm,298.15,1.0,0.0,1.0,0.0,0.0,0.5,0.0,0.9453388614,0.005,R,fit-eligible,MgCl2,0.5,PitzerMayorga1973_TI_TVI,0.9411304914179865,phi298
+phi_osm_harness,PitzerMayorga1973_TI_TVI,,phi_osm,298.15,1.0,0.0,1.5,0.0,0.0,0.75,0.0,1.02157383,0.005,R,fit-eligible,MgCl2,0.75,PitzerMayorga1973_TI_TVI,1.0476333342707538,phi298
+phi_osm_harness,PitzerMayorga1973_TI_TVI,,phi_osm,298.15,1.0,0.0,2.0,0.0,0.0,1.0,0.0,1.108661022,0.005,R,fit-eligible,MgCl2,1.0,PitzerMayorga1973_TI_TVI,1.1562692238924857,phi298
+phi_osm_harness,PitzerMayorga1973_TI_TVI,,phi_osm,298.15,1.0,0.0,2.5,0.0,0.0,1.25,0.0,1.204057747,0.005,R,fit-eligible,MgCl2,1.25,PitzerMayorga1973_TI_TVI,1.2644044723900514,phi298
+phi_osm_harness,PitzerMayorga1973_TI_TVI,,phi_osm,298.15,1.0,0.0,3.0,0.0,0.0,1.5,0.0,1.305985873,0.005,R,fit-eligible,MgCl2,1.5,PitzerMayorga1973_TI_TVI,1.3710347900459625,phi298
+phi_osm_harness,PitzerMayorga1973_TI_TVI,,phi_osm,298.15,1.0,0.0,4.0,0.0,0.0,2.0,0.0,1.524697655,0.005,R,fit-eligible,MgCl2,2.0,PitzerMayorga1973_TI_TVI,1.5781604429311822,phi298
+phi_osm_harness,PitzerMayorga1973_TI_TVI,,phi_osm,298.15,1.0,0.0,5.0,0.0,0.0,2.5,0.0,1.758210542,0.005,R,fit-eligible,MgCl2,2.5,PitzerMayorga1973_TI_TVI,1.7760338426819144,phi298
+phi_osm_harness,PitzerMayorga1973_TI_TVI,,phi_osm,298.15,1.0,0.0,6.0,0.0,0.0,3.0,0.0,2.002877739,0.005,R,fit-eligible,MgCl2,3.0,PitzerMayorga1973_TI_TVI,1.9642588919931114,phi298
+phi_osm_harness,PitzerMayorga1973_TI_TVI,,phi_osm,298.15,1.0,0.0,7.0,0.0,0.0,3.5,0.0,2.256569582,0.005,R,fit-eligible,MgCl2,3.5,PitzerMayorga1973_TI_TVI,2.142878158641014,phi298
+phi_osm_harness,PitzerMayorga1973_TI_TVI,,phi_osm,298.15,1.0,0.0,8.0,0.0,0.0,4.0,0.0,2.517983713,0.005,R,fit-eligible,MgCl2,4.0,PitzerMayorga1973_TI_TVI,2.3121451749822843,phi298
+phi_osm_harness,PitzerMayorga1973_TI_TVI,,phi_osm,298.15,1.0,0.0,9.0,0.0,0.0,4.5,0.0,2.786291736,0.005,R,fit-eligible,MgCl2,4.5,PitzerMayorga1973_TI_TVI,2.472415301865498,phi298
+phi_osm_harness,PitzerMayorga1973_TI_TVI,,phi_osm,298.15,1.0,0.02,0.0,0.0,0.0,0.0,0.01,0.8983315499,0.005,R,fit-eligible,Na2SO4,0.01,PitzerMayorga1973_TI_TVI,0.892029708406556,phi298
+phi_osm_harness,PitzerMayorga1973_TI_TVI,,phi_osm,298.15,1.0,0.1,0.0,0.0,0.0,0.0,0.05,0.8282281263,0.005,R,fit-eligible,Na2SO4,0.05,PitzerMayorga1973_TI_TVI,0.8106960737386284,phi298
+phi_osm_harness,PitzerMayorga1973_TI_TVI,,phi_osm,298.15,1.0,0.2,0.0,0.0,0.0,0.0,0.1,0.7932173756,0.005,R,fit-eligible,Na2SO4,0.1,PitzerMayorga1973_TI_TVI,0.7710088429656693,phi298
+phi_osm_harness,PitzerMayorga1973_TI_TVI,,phi_osm,298.15,1.0,0.4,0.0,0.0,0.0,0.0,0.2,0.7539074946,0.005,R,fit-eligible,Na2SO4,0.2,PitzerMayorga1973_TI_TVI,0.7320801627425074,phi298
+phi_osm_harness,PitzerMayorga1973_TI_TVI,,phi_osm,298.15,1.0,0.7,0.0,0.0,0.0,0.0,0.35,0.7168790847,0.005,R,fit-eligible,Na2SO4,0.35,PitzerMayorga1973_TI_TVI,0.7020826792192661,phi298
+phi_osm_harness,PitzerMayorga1973_TI_TVI,,phi_osm,298.15,1.0,1.0,0.0,0.0,0.0,0.0,0.5,0.6906643998,0.005,R,fit-eligible,Na2SO4,0.5,PitzerMayorga1973_TI_TVI,0.6833719779163202,phi298
+phi_osm_harness,PitzerMayorga1973_TI_TVI,,phi_osm,298.15,1.0,1.5,0.0,0.0,0.0,0.0,0.75,0.6602642571,0.005,R,fit-eligible,Na2SO4,0.75,PitzerMayorga1973_TI_TVI,0.661946888812627,phi298
+phi_osm_harness,PitzerMayorga1973_TI_TVI,,phi_osm,298.15,1.0,2.0,0.0,0.0,0.0,0.0,1.0,0.6408247777,0.005,R,fit-eligible,Na2SO4,1.0,PitzerMayorga1973_TI_TVI,0.6464406535930856,phi298
+phi_osm_harness,PitzerMayorga1973_TI_TVI,,phi_osm,298.15,1.0,2.5,0.0,0.0,0.0,0.0,1.25,0.6290876902,0.005,R,fit-eligible,Na2SO4,1.25,PitzerMayorga1973_TI_TVI,0.6342623470231197,phi298
+phi_osm_harness,PitzerMayorga1973_TI_TVI,,phi_osm,298.15,1.0,3.0,0.0,0.0,0.0,0.0,1.5,0.6231751423,0.005,R,fit-eligible,Na2SO4,1.5,PitzerMayorga1973_TI_TVI,0.6242939372959427,phi298
+phi_osm_harness,PitzerMayorga1973_TI_TVI,,phi_osm,298.15,1.0,4.0,0.0,0.0,0.0,0.0,2.0,0.6243571085,0.005,R,fit-eligible,Na2SO4,2.0,PitzerMayorga1973_TI_TVI,0.6086760602896245,phi298
+phi_osm_harness,Schlaikjer2018_Fig3_digitized,,phi_osm,373.15,1.5,0.308,0.0,0.0,0.0,0.0,0.154,0.7526,0.01,T,fit-eligible,Na2SO4,0.154,Schlaikjer2018_Fig3_digitized,0.7173368334510053,phi373
+phi_osm_harness,Schlaikjer2018_Fig3_digitized,,phi_osm,373.15,1.5,0.39,0.0,0.0,0.0,0.0,0.195,0.7322,0.01,T,fit-eligible,Na2SO4,0.195,Schlaikjer2018_Fig3_digitized,0.7061755554508089,phi373
+phi_osm_harness,Schlaikjer2018_Fig3_digitized,,phi_osm,373.15,1.5,0.598,0.0,0.0,0.0,0.0,0.299,0.7158,0.01,T,fit-eligible,Na2SO4,0.299,Schlaikjer2018_Fig3_digitized,0.6892323825916058,phi373
+phi_osm_harness,Schlaikjer2018_Fig3_digitized,,phi_osm,373.15,1.5,0.93,0.0,0.0,0.0,0.0,0.465,0.6937,0.01,T,fit-eligible,Na2SO4,0.465,Schlaikjer2018_Fig3_digitized,0.6769570994826778,phi373
+phi_osm_harness,Schlaikjer2018_Fig3_digitized,,phi_osm,373.15,1.5,1.008,0.0,0.0,0.0,0.0,0.504,0.695,0.01,T,fit-eligible,Na2SO4,0.504,Schlaikjer2018_Fig3_digitized,0.675354925422227,phi373
+phi_osm_harness,Schlaikjer2018_Fig3_digitized,,phi_osm,373.15,1.5,1.29,0.0,0.0,0.0,0.0,0.645,0.655,0.01,T,fit-eligible,Na2SO4,0.645,Schlaikjer2018_Fig3_digitized,0.6717741409295727,phi373
+phi_osm_harness,Schlaikjer2018_Fig3_digitized,,phi_osm,373.15,1.5,1.51,0.0,0.0,0.0,0.0,0.755,0.6486,0.01,T,fit-eligible,Na2SO4,0.755,Schlaikjer2018_Fig3_digitized,0.6705882005601023,phi373
+phi_osm_harness,Schlaikjer2018_Fig3_digitized,,phi_osm,373.15,1.5,1.62,0.0,0.0,0.0,0.0,0.81,0.6796,0.01,T,fit-eligible,Na2SO4,0.81,Schlaikjer2018_Fig3_digitized,0.6703522372445493,phi373
+phi_osm_harness,Schlaikjer2018_Fig3_digitized,,phi_osm,373.15,1.5,1.734,0.0,0.0,0.0,0.0,0.867,0.6439,0.01,T,fit-eligible,Na2SO4,0.867,Schlaikjer2018_Fig3_digitized,0.6703011134292435,phi373
+phi_osm_harness,Schlaikjer2018_Fig3_digitized,,phi_osm,373.15,1.5,1.944,0.0,0.0,0.0,0.0,0.972,0.6833,0.01,T,fit-eligible,Na2SO4,0.972,Schlaikjer2018_Fig3_digitized,0.6706248262790652,phi373
+phi_osm_harness,Schlaikjer2018_Fig3_digitized,,phi_osm,373.15,1.5,1.998,0.0,0.0,0.0,0.0,0.999,0.662,0.01,T,fit-eligible,Na2SO4,0.999,Schlaikjer2018_Fig3_digitized,0.6707805026197934,phi373
+phi_osm_harness,Schlaikjer2018_Fig3_digitized,,phi_osm,373.15,1.5,2.106,0.0,0.0,0.0,0.0,1.053,0.6848,0.01,T,fit-eligible,Na2SO4,1.053,Schlaikjer2018_Fig3_digitized,0.6711657684233162,phi373
+phi_osm_harness,Schlaikjer2018_Fig3_digitized,,phi_osm,373.15,1.5,2.272,0.0,0.0,0.0,0.0,1.136,0.6862,0.01,T,fit-eligible,Na2SO4,1.136,Schlaikjer2018_Fig3_digitized,0.6719254108889731,phi373
+phi_osm_harness,Schlaikjer2018_Fig3_digitized,,phi_osm,373.15,1.5,2.432,0.0,0.0,0.0,0.0,1.216,0.6884,0.01,T,fit-eligible,Na2SO4,1.216,Schlaikjer2018_Fig3_digitized,0.6728136407614478,phi373
+phi_osm_harness,Schlaikjer2018_Fig3_digitized,,phi_osm,373.15,1.5,2.492,0.0,0.0,0.0,0.0,1.246,0.6749,0.01,T,fit-eligible,Na2SO4,1.246,Schlaikjer2018_Fig3_digitized,0.673180035203757,phi373
+phi_osm_harness,Schlaikjer2018_Fig3_digitized,,phi_osm,373.15,1.5,2.59,0.0,0.0,0.0,0.0,1.295,0.6904,0.01,T,fit-eligible,Na2SO4,1.295,Schlaikjer2018_Fig3_digitized,0.673813232885408,phi373
+phi_osm_harness,Schlaikjer2018_Fig3_digitized,,phi_osm,373.15,1.5,2.912,0.0,0.0,0.0,0.0,1.456,0.6951,0.01,T,fit-eligible,Na2SO4,1.456,Schlaikjer2018_Fig3_digitized,0.6761265071344287,phi373
+phi_osm_harness,Schlaikjer2018_Fig3_digitized,,phi_osm,373.15,1.5,3.04,0.0,0.0,0.0,0.0,1.52,0.6431,0.01,T,fit-eligible,Na2SO4,1.52,Schlaikjer2018_Fig3_digitized,0.6771215592806064,phi373
+phi_osm_harness,Schlaikjer2018_Fig3_digitized,,phi_osm,373.15,1.5,3.076,0.0,0.0,0.0,0.0,1.538,0.698,0.01,T,fit-eligible,Na2SO4,1.538,Schlaikjer2018_Fig3_digitized,0.677407286670542,phi373
+phi_osm_harness,Schlaikjer2018_Fig3_digitized,,phi_osm,373.15,1.5,3.262,0.0,0.0,0.0,0.0,1.631,0.6465,0.01,T,fit-eligible,Na2SO4,1.631,Schlaikjer2018_Fig3_digitized,0.6789143931383834,phi373
+phi_osm_harness,Schlaikjer2018_Fig3_digitized,,phi_osm,373.15,1.5,3.476,0.0,0.0,0.0,0.0,1.738,0.651,0.01,T,fit-eligible,Na2SO4,1.738,Schlaikjer2018_Fig3_digitized,0.6806947282601372,phi373
+phi_osm_harness,Schlaikjer2018_Fig3_digitized,,phi_osm,373.15,1.5,3.482,0.0,0.0,0.0,0.0,1.741,0.6807,0.01,T,fit-eligible,Na2SO4,1.741,Schlaikjer2018_Fig3_digitized,0.6807449783043432,phi373
+phi_osm_harness,Schlaikjer2018_Fig3_digitized,,phi_osm,373.15,1.5,3.7,0.0,0.0,0.0,0.0,1.85,0.6854,0.01,T,fit-eligible,Na2SO4,1.85,Schlaikjer2018_Fig3_digitized,0.6825811315395276,phi373
+phi_osm_harness,Schlaikjer2018_Fig3_digitized,,phi_osm,373.15,1.5,3.91,0.0,0.0,0.0,0.0,1.955,0.6616,0.01,T,fit-eligible,Na2SO4,1.955,Schlaikjer2018_Fig3_digitized,0.6843460465308878,phi373
+phi_osm_harness,Schlaikjer2018_Fig3_digitized,,phi_osm,373.15,1.5,4.126,0.0,0.0,0.0,0.0,2.063,0.6682,0.01,T,fit-eligible,Na2SO4,2.063,Schlaikjer2018_Fig3_digitized,0.6861364598779273,phi373
+phi_osm_harness,Schlaikjer2018_Fig3_digitized,,phi_osm,373.15,1.5,4.34,0.0,0.0,0.0,0.0,2.17,0.6751,0.01,T,fit-eligible,Na2SO4,2.17,Schlaikjer2018_Fig3_digitized,0.6878645606109608,phi373
+rho_alghafri,ALGHAFRI(2012) / EXP_NaCl_T298K.txt,,rho,298.0,9.0,1.06,1.06,0.0,0.0,0.0,0.0,1038.78,0.5,T,fit-eligible,NaCl,1.06,ALGHAFRI(2012),1040.382762150885,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_NaCl_T298K.txt,,rho,298.0,99.0,1.06,1.06,0.0,0.0,0.0,0.0,1042.49,0.5,T,fit-eligible,NaCl,1.06,ALGHAFRI(2012),1044.0338826265147,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_NaCl_T298K.txt,,rho,298.0,199.0,1.06,1.06,0.0,0.0,0.0,0.0,1046.61,0.5,T,fit-eligible,NaCl,1.06,ALGHAFRI(2012),1047.9260226749018,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_NaCl_T298K.txt,,rho,298.0,299.0,1.06,1.06,0.0,0.0,0.0,0.0,1050.58,0.5,T,fit-eligible,NaCl,1.06,ALGHAFRI(2012),1051.6577976588997,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_NaCl_T298K.txt,,rho,298.0,399.0,1.06,1.06,0.0,0.0,0.0,0.0,1054.45,0.5,T,fit-eligible,NaCl,1.06,ALGHAFRI(2012),1055.24112327378,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_NaCl_T298K.txt,,rho,298.0,499.0,1.06,1.06,0.0,0.0,0.0,0.0,1058.27,0.5,T,fit-eligible,NaCl,1.06,ALGHAFRI(2012),1058.686614105162,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_NaCl_T298K.txt,,rho,298.0,599.0,1.06,1.06,0.0,0.0,0.0,0.0,1061.93,0.5,T,fit-eligible,NaCl,1.06,ALGHAFRI(2012),1062.0037648932484,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_NaCl_T298K.txt,,rho,298.0,684.0,1.06,1.06,0.0,0.0,0.0,0.0,1065.11,0.5,T,fit-eligible,NaCl,1.06,ALGHAFRI(2012),1064.7288321869319,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_NaCl_T298K.txt,,rho,298.0,9.0,3.16,3.16,0.0,0.0,0.0,0.0,1111.08,0.5,T,fit-eligible,NaCl,3.16,ALGHAFRI(2012),1105.324563678702,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_NaCl_T298K.txt,,rho,298.0,99.0,3.16,3.16,0.0,0.0,0.0,0.0,1114.33,0.5,T,fit-eligible,NaCl,3.16,ALGHAFRI(2012),1109.5425153935319,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_NaCl_T298K.txt,,rho,298.0,199.0,3.16,3.16,0.0,0.0,0.0,0.0,1117.89,0.5,T,fit-eligible,NaCl,3.16,ALGHAFRI(2012),1114.0388394086433,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_NaCl_T298K.txt,,rho,298.0,299.0,3.16,3.16,0.0,0.0,0.0,0.0,1121.4,0.5,T,fit-eligible,NaCl,3.16,ALGHAFRI(2012),1118.349808731475,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_NaCl_T298K.txt,,rho,298.0,399.0,3.16,3.16,0.0,0.0,0.0,0.0,1124.91,0.5,T,fit-eligible,NaCl,3.16,ALGHAFRI(2012),1122.4891749989376,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_NaCl_T298K.txt,,rho,298.0,499.0,3.16,3.16,0.0,0.0,0.0,0.0,1128.21,0.5,T,fit-eligible,NaCl,3.16,ALGHAFRI(2012),1126.4691862590455,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_NaCl_T298K.txt,,rho,298.0,599.0,3.16,3.16,0.0,0.0,0.0,0.0,1131.46,0.5,T,fit-eligible,NaCl,3.16,ALGHAFRI(2012),1130.3008021458656,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_NaCl_T298K.txt,,rho,298.0,684.0,3.16,3.16,0.0,0.0,0.0,0.0,1134.29,0.5,T,fit-eligible,NaCl,3.16,ALGHAFRI(2012),1133.4483835570616,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_NaCl_T298K.txt,,rho,298.0,9.0,6.0,6.0,0.0,0.0,0.0,0.0,1194.53,0.5,T,fit-eligible,NaCl,6.0,ALGHAFRI(2012),1187.77077207512,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_NaCl_T298K.txt,,rho,298.0,99.0,6.0,6.0,0.0,0.0,0.0,0.0,1197.36,0.5,T,fit-eligible,NaCl,6.0,ALGHAFRI(2012),1192.5972975514167,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_NaCl_T298K.txt,,rho,298.0,199.0,6.0,6.0,0.0,0.0,0.0,0.0,1200.44,0.5,T,fit-eligible,NaCl,6.0,ALGHAFRI(2012),1197.7472125603356,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_NaCl_T298K.txt,,rho,298.0,299.0,6.0,6.0,0.0,0.0,0.0,0.0,1203.47,0.5,T,fit-eligible,NaCl,6.0,ALGHAFRI(2012),1202.6893258003136,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_NaCl_T298K.txt,,rho,298.0,399.0,6.0,6.0,0.0,0.0,0.0,0.0,1206.51,0.5,T,fit-eligible,NaCl,6.0,ALGHAFRI(2012),1207.4386681621743,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_NaCl_T298K.txt,,rho,298.0,499.0,6.0,6.0,0.0,0.0,0.0,0.0,1209.49,0.5,T,fit-eligible,NaCl,6.0,ALGHAFRI(2012),1212.0086636054145,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_NaCl_T298K.txt,,rho,298.0,599.0,6.0,6.0,0.0,0.0,0.0,0.0,1212.31,0.5,T,fit-eligible,NaCl,6.0,ALGHAFRI(2012),1216.4113602000175,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_NaCl_T298K.txt,,rho,298.0,684.0,6.0,6.0,0.0,0.0,0.0,0.0,1214.78,0.5,T,fit-eligible,NaCl,6.0,ALGHAFRI(2012),1220.0302596080517,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_NaCl_T323K.txt,,rho,323.0,9.0,1.06,1.06,0.0,0.0,0.0,0.0,1028.45,0.5,T,fit-eligible,NaCl,1.06,ALGHAFRI(2012),1023.5214171615281,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_NaCl_T323K.txt,,rho,323.0,99.0,1.06,1.06,0.0,0.0,0.0,0.0,1032.1,0.5,T,fit-eligible,NaCl,1.06,ALGHAFRI(2012),1027.5281979353529,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_NaCl_T323K.txt,,rho,323.0,199.0,1.06,1.06,0.0,0.0,0.0,0.0,1036.09,0.5,T,fit-eligible,NaCl,1.06,ALGHAFRI(2012),1031.7911477563302,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_NaCl_T323K.txt,,rho,323.0,299.0,1.06,1.06,0.0,0.0,0.0,0.0,1039.95,0.5,T,fit-eligible,NaCl,1.06,ALGHAFRI(2012),1035.8708382099878,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_NaCl_T323K.txt,,rho,323.0,399.0,1.06,1.06,0.0,0.0,0.0,0.0,1043.77,0.5,T,fit-eligible,NaCl,1.06,ALGHAFRI(2012),1039.7816175859073,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_NaCl_T323K.txt,,rho,323.0,499.0,1.06,1.06,0.0,0.0,0.0,0.0,1047.49,0.5,T,fit-eligible,NaCl,1.06,ALGHAFRI(2012),1043.5361752808028,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_NaCl_T323K.txt,,rho,323.0,599.0,1.06,1.06,0.0,0.0,0.0,0.0,1051.1,0.5,T,fit-eligible,NaCl,1.06,ALGHAFRI(2012),1047.145794934908,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_NaCl_T323K.txt,,rho,323.0,684.0,1.06,1.06,0.0,0.0,0.0,0.0,1054.12,0.5,T,fit-eligible,NaCl,1.06,ALGHAFRI(2012),1050.107573006589,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_NaCl_T323K.txt,,rho,323.0,9.0,3.16,3.16,0.0,0.0,0.0,0.0,1098.8,0.5,T,fit-eligible,NaCl,3.16,ALGHAFRI(2012),1090.413400496211,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_NaCl_T323K.txt,,rho,323.0,99.0,3.16,3.16,0.0,0.0,0.0,0.0,1102.1,0.5,T,fit-eligible,NaCl,3.16,ALGHAFRI(2012),1094.99428834506,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_NaCl_T323K.txt,,rho,323.0,199.0,3.16,3.16,0.0,0.0,0.0,0.0,1105.63,0.5,T,fit-eligible,NaCl,3.16,ALGHAFRI(2012),1099.8709521461442,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_NaCl_T323K.txt,,rho,323.0,299.0,3.16,3.16,0.0,0.0,0.0,0.0,1109.07,0.5,T,fit-eligible,NaCl,3.16,ALGHAFRI(2012),1104.5406230409058,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_NaCl_T323K.txt,,rho,323.0,399.0,3.16,3.16,0.0,0.0,0.0,0.0,1112.54,0.5,T,fit-eligible,NaCl,3.16,ALGHAFRI(2012),1109.019257581519,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_NaCl_T323K.txt,,rho,323.0,499.0,3.16,3.16,0.0,0.0,0.0,0.0,1115.9,0.5,T,fit-eligible,NaCl,3.16,ALGHAFRI(2012),1113.3209948599126,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_NaCl_T323K.txt,,rho,323.0,599.0,3.16,3.16,0.0,0.0,0.0,0.0,1119.2,0.5,T,fit-eligible,NaCl,3.16,ALGHAFRI(2012),1117.4584289191332,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_NaCl_T323K.txt,,rho,323.0,684.0,3.16,3.16,0.0,0.0,0.0,0.0,1121.87,0.5,T,fit-eligible,NaCl,3.16,ALGHAFRI(2012),1120.8545179536552,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_NaCl_T323K.txt,,rho,323.0,9.0,6.0,6.0,0.0,0.0,0.0,0.0,1180.58,0.5,T,fit-eligible,NaCl,6.0,ALGHAFRI(2012),1176.589577311632,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_NaCl_T323K.txt,,rho,323.0,99.0,6.0,6.0,0.0,0.0,0.0,0.0,1183.46,0.5,T,fit-eligible,NaCl,6.0,ALGHAFRI(2012),1181.7567214216413,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_NaCl_T323K.txt,,rho,323.0,199.0,6.0,6.0,0.0,0.0,0.0,0.0,1186.57,0.5,T,fit-eligible,NaCl,6.0,ALGHAFRI(2012),1187.2670807759832,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_NaCl_T323K.txt,,rho,323.0,299.0,6.0,6.0,0.0,0.0,0.0,0.0,1189.69,0.5,T,fit-eligible,NaCl,6.0,ALGHAFRI(2012),1192.5524322471126,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_NaCl_T323K.txt,,rho,323.0,399.0,6.0,6.0,0.0,0.0,0.0,0.0,1192.73,0.5,T,fit-eligible,NaCl,6.0,ALGHAFRI(2012),1197.6293792856868,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_NaCl_T323K.txt,,rho,323.0,499.0,6.0,6.0,0.0,0.0,0.0,0.0,1195.77,0.5,T,fit-eligible,NaCl,6.0,ALGHAFRI(2012),1202.5127180949055,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_NaCl_T323K.txt,,rho,323.0,599.0,6.0,6.0,0.0,0.0,0.0,0.0,1198.7,0.5,T,fit-eligible,NaCl,6.0,ALGHAFRI(2012),1207.2156930878768,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_NaCl_T323K.txt,,rho,323.0,684.0,6.0,6.0,0.0,0.0,0.0,0.0,1201.09,0.5,T,fit-eligible,NaCl,6.0,ALGHAFRI(2012),1211.0803372560015,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_NaCl_T348K.txt,,rho,348.0,9.0,1.06,1.06,0.0,0.0,0.0,0.0,1014.93,0.5,T,fit-eligible,NaCl,1.06,ALGHAFRI(2012),1005.6339426707978,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_NaCl_T348K.txt,,rho,348.0,99.0,1.06,1.06,0.0,0.0,0.0,0.0,1018.61,0.5,T,fit-eligible,NaCl,1.06,ALGHAFRI(2012),1010.0575202721996,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_NaCl_T348K.txt,,rho,348.0,199.0,1.06,1.06,0.0,0.0,0.0,0.0,1022.67,0.5,T,fit-eligible,NaCl,1.06,ALGHAFRI(2012),1014.7523402165884,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_NaCl_T348K.txt,,rho,348.0,299.0,1.06,1.06,0.0,0.0,0.0,0.0,1026.61,0.5,T,fit-eligible,NaCl,1.06,ALGHAFRI(2012),1019.2348183685517,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_NaCl_T348K.txt,,rho,348.0,399.0,1.06,1.06,0.0,0.0,0.0,0.0,1030.49,0.5,T,fit-eligible,NaCl,1.06,ALGHAFRI(2012),1023.5226111256818,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_NaCl_T348K.txt,,rho,348.0,499.0,1.06,1.06,0.0,0.0,0.0,0.0,1034.25,0.5,T,fit-eligible,NaCl,1.06,ALGHAFRI(2012),1027.6312023858545,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_NaCl_T348K.txt,,rho,348.0,599.0,1.06,1.06,0.0,0.0,0.0,0.0,1037.94,0.5,T,fit-eligible,NaCl,1.06,ALGHAFRI(2012),1031.5742613249333,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_NaCl_T348K.txt,,rho,348.0,684.0,1.06,1.06,0.0,0.0,0.0,0.0,1041.08,0.5,T,fit-eligible,NaCl,1.06,ALGHAFRI(2012),1034.8048068277947,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_NaCl_T348K.txt,,rho,348.0,9.0,3.16,3.16,0.0,0.0,0.0,0.0,1084.57,0.5,T,fit-eligible,NaCl,3.16,ALGHAFRI(2012),1074.1153058811797,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_NaCl_T348K.txt,,rho,348.0,99.0,3.16,3.16,0.0,0.0,0.0,0.0,1087.94,0.5,T,fit-eligible,NaCl,3.16,ALGHAFRI(2012),1079.1239810004768,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_NaCl_T348K.txt,,rho,348.0,199.0,3.16,3.16,0.0,0.0,0.0,0.0,1091.54,0.5,T,fit-eligible,NaCl,3.16,ALGHAFRI(2012),1084.446615140851,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_NaCl_T348K.txt,,rho,348.0,299.0,3.16,3.16,0.0,0.0,0.0,0.0,1095.09,0.5,T,fit-eligible,NaCl,3.16,ALGHAFRI(2012),1089.5347579588606,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_NaCl_T348K.txt,,rho,348.0,399.0,3.16,3.16,0.0,0.0,0.0,0.0,1098.65,0.5,T,fit-eligible,NaCl,3.16,ALGHAFRI(2012),1094.4073348402976,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_NaCl_T348K.txt,,rho,348.0,499.0,3.16,3.16,0.0,0.0,0.0,0.0,1101.95,0.5,T,fit-eligible,NaCl,3.16,ALGHAFRI(2012),1099.0810127312752,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_NaCl_T348K.txt,,rho,348.0,599.0,3.16,3.16,0.0,0.0,0.0,0.0,1105.34,0.5,T,fit-eligible,NaCl,3.16,ALGHAFRI(2012),1103.5705527934306,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_NaCl_T348K.txt,,rho,348.0,684.0,3.16,3.16,0.0,0.0,0.0,0.0,1108.22,0.5,T,fit-eligible,NaCl,3.16,ALGHAFRI(2012),1107.2517412868272,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_NaCl_T348K.txt,,rho,348.0,9.0,6.0,6.0,0.0,0.0,0.0,0.0,1165.53,0.5,T,fit-eligible,NaCl,6.0,ALGHAFRI(2012),1163.8725221928194,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_NaCl_T348K.txt,,rho,348.0,99.0,6.0,6.0,0.0,0.0,0.0,0.0,1168.53,0.5,T,fit-eligible,NaCl,6.0,ALGHAFRI(2012),1169.4388588347692,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_NaCl_T348K.txt,,rho,348.0,199.0,6.0,6.0,0.0,0.0,0.0,0.0,1171.76,0.5,T,fit-eligible,NaCl,6.0,ALGHAFRI(2012),1175.3698888826414,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_NaCl_T348K.txt,,rho,348.0,299.0,6.0,6.0,0.0,0.0,0.0,0.0,1174.98,0.5,T,fit-eligible,NaCl,6.0,ALGHAFRI(2012),1181.0541778541547,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_NaCl_T348K.txt,,rho,348.0,399.0,6.0,6.0,0.0,0.0,0.0,0.0,1178.07,0.5,T,fit-eligible,NaCl,6.0,ALGHAFRI(2012),1186.5104254076361,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_NaCl_T348K.txt,,rho,348.0,499.0,6.0,6.0,0.0,0.0,0.0,0.0,1181.15,0.5,T,fit-eligible,NaCl,6.0,ALGHAFRI(2012),1191.7552276705483,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_NaCl_T348K.txt,,rho,348.0,599.0,6.0,6.0,0.0,0.0,0.0,0.0,1184.21,0.5,T,fit-eligible,NaCl,6.0,ALGHAFRI(2012),1196.8034073275423,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_NaCl_T348K.txt,,rho,348.0,684.0,6.0,6.0,0.0,0.0,0.0,0.0,1186.78,0.5,T,fit-eligible,NaCl,6.0,ALGHAFRI(2012),1200.949719148346,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_NaCl_T373K.txt,,rho,373.0,9.0,1.06,1.06,0.0,0.0,0.0,0.0,998.89,0.5,T,fit-eligible,NaCl,1.06,ALGHAFRI(2012),986.4554663060277,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_NaCl_T373K.txt,,rho,373.0,99.0,1.06,1.06,0.0,0.0,0.0,0.0,1002.77,0.5,T,fit-eligible,NaCl,1.06,ALGHAFRI(2012),991.375382415805,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_NaCl_T373K.txt,,rho,373.0,199.0,1.06,1.06,0.0,0.0,0.0,0.0,1007.0,0.5,T,fit-eligible,NaCl,1.06,ALGHAFRI(2012),996.5808356586972,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_NaCl_T373K.txt,,rho,373.0,299.0,1.06,1.06,0.0,0.0,0.0,0.0,1011.16,0.5,T,fit-eligible,NaCl,1.06,ALGHAFRI(2012),1001.5363113974456,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_NaCl_T373K.txt,,rho,373.0,399.0,1.06,1.06,0.0,0.0,0.0,0.0,1015.15,0.5,T,fit-eligible,NaCl,1.06,ALGHAFRI(2012),1006.2640788328121,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_NaCl_T373K.txt,,rho,373.0,499.0,1.06,1.06,0.0,0.0,0.0,0.0,1019.09,0.5,T,fit-eligible,NaCl,1.06,ALGHAFRI(2012),1010.7834730993411,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_NaCl_T373K.txt,,rho,373.0,599.0,1.06,1.06,0.0,0.0,0.0,0.0,1022.88,0.5,T,fit-eligible,NaCl,1.06,ALGHAFRI(2012),1015.1114030846782,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_NaCl_T373K.txt,,rho,373.0,684.0,1.06,1.06,0.0,0.0,0.0,0.0,1026.09,0.5,T,fit-eligible,NaCl,1.06,ALGHAFRI(2012),1018.6507683591783,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_NaCl_T373K.txt,,rho,373.0,9.0,3.16,3.16,0.0,0.0,0.0,0.0,1068.6,0.5,T,fit-eligible,NaCl,3.16,ALGHAFRI(2012),1056.147264127361,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_NaCl_T373K.txt,,rho,373.0,99.0,3.16,3.16,0.0,0.0,0.0,0.0,1072.14,0.5,T,fit-eligible,NaCl,3.16,ALGHAFRI(2012),1061.6642944188816,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_NaCl_T373K.txt,,rho,373.0,199.0,3.16,3.16,0.0,0.0,0.0,0.0,1075.95,0.5,T,fit-eligible,NaCl,3.16,ALGHAFRI(2012),1067.5139169253166,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_NaCl_T373K.txt,,rho,373.0,299.0,3.16,3.16,0.0,0.0,0.0,0.0,1079.61,0.5,T,fit-eligible,NaCl,3.16,ALGHAFRI(2012),1073.0938612874006,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_NaCl_T373K.txt,,rho,373.0,399.0,3.16,3.16,0.0,0.0,0.0,0.0,1083.24,0.5,T,fit-eligible,NaCl,3.16,ALGHAFRI(2012),1078.42709191834,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_NaCl_T373K.txt,,rho,373.0,499.0,3.16,3.16,0.0,0.0,0.0,0.0,1086.77,0.5,T,fit-eligible,NaCl,3.16,ALGHAFRI(2012),1083.533684555435,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_NaCl_T373K.txt,,rho,373.0,599.0,3.16,3.16,0.0,0.0,0.0,0.0,1090.25,0.5,T,fit-eligible,NaCl,3.16,ALGHAFRI(2012),1088.431296091901,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_NaCl_T373K.txt,,rho,373.0,684.0,3.16,3.16,0.0,0.0,0.0,0.0,1093.16,0.5,T,fit-eligible,NaCl,3.16,ALGHAFRI(2012),1092.441670324949,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_NaCl_T373K.txt,,rho,373.0,9.0,6.0,6.0,0.0,0.0,0.0,0.0,1149.58,0.5,T,fit-eligible,NaCl,6.0,ALGHAFRI(2012),1149.3755457137315,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_NaCl_T373K.txt,,rho,373.0,99.0,6.0,6.0,0.0,0.0,0.0,0.0,1152.7,0.5,T,fit-eligible,NaCl,6.0,ALGHAFRI(2012),1155.4084895076778,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_NaCl_T373K.txt,,rho,373.0,199.0,6.0,6.0,0.0,0.0,0.0,0.0,1156.09,0.5,T,fit-eligible,NaCl,6.0,ALGHAFRI(2012),1161.8292972381305,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_NaCl_T373K.txt,,rho,373.0,299.0,6.0,6.0,0.0,0.0,0.0,0.0,1159.48,0.5,T,fit-eligible,NaCl,6.0,ALGHAFRI(2012),1167.9762669583688,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_NaCl_T373K.txt,,rho,373.0,399.0,6.0,6.0,0.0,0.0,0.0,0.0,1162.74,0.5,T,fit-eligible,NaCl,6.0,ALGHAFRI(2012),1173.870835720972,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_NaCl_T373K.txt,,rho,373.0,499.0,6.0,6.0,0.0,0.0,0.0,0.0,1165.95,0.5,T,fit-eligible,NaCl,6.0,ALGHAFRI(2012),1179.531947209038,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_NaCl_T373K.txt,,rho,373.0,599.0,6.0,6.0,0.0,0.0,0.0,0.0,1169.0,0.5,T,fit-eligible,NaCl,6.0,ALGHAFRI(2012),1184.9764427485713,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_NaCl_T373K.txt,,rho,373.0,684.0,6.0,6.0,0.0,0.0,0.0,0.0,1171.6,0.5,T,fit-eligible,NaCl,6.0,ALGHAFRI(2012),1189.4452304903416,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_NaCl_T398K.txt,,rho,398.0,9.0,1.06,1.06,0.0,0.0,0.0,0.0,980.42,0.5,T,fit-eligible,NaCl,1.06,ALGHAFRI(2012),965.7055202516975,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_NaCl_T398K.txt,,rho,398.0,99.0,1.06,1.06,0.0,0.0,0.0,0.0,984.6,0.5,T,fit-eligible,NaCl,1.06,ALGHAFRI(2012),971.2252984812717,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_NaCl_T398K.txt,,rho,398.0,199.0,1.06,1.06,0.0,0.0,0.0,0.0,989.13,0.5,T,fit-eligible,NaCl,1.06,ALGHAFRI(2012),977.0427243384506,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_NaCl_T398K.txt,,rho,398.0,299.0,1.06,1.06,0.0,0.0,0.0,0.0,993.51,0.5,T,fit-eligible,NaCl,1.06,ALGHAFRI(2012),982.560569075022,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_NaCl_T398K.txt,,rho,398.0,399.0,1.06,1.06,0.0,0.0,0.0,0.0,997.76,0.5,T,fit-eligible,NaCl,1.06,ALGHAFRI(2012),987.8076948618819,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_NaCl_T398K.txt,,rho,398.0,499.0,1.06,1.06,0.0,0.0,0.0,0.0,1002.02,0.5,T,fit-eligible,NaCl,1.06,ALGHAFRI(2012),992.8088569082967,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_NaCl_T398K.txt,,rho,398.0,599.0,1.06,1.06,0.0,0.0,0.0,0.0,1006.01,0.5,T,fit-eligible,NaCl,1.06,ALGHAFRI(2012),997.5854637066301,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_NaCl_T398K.txt,,rho,398.0,684.0,1.06,1.06,0.0,0.0,0.0,0.0,1009.32,0.5,T,fit-eligible,NaCl,1.06,ALGHAFRI(2012),1001.4830208011042,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_NaCl_T398K.txt,,rho,398.0,9.0,3.16,3.16,0.0,0.0,0.0,0.0,1051.16,0.5,T,fit-eligible,NaCl,3.16,ALGHAFRI(2012),1036.2255532376105,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_NaCl_T398K.txt,,rho,398.0,99.0,3.16,3.16,0.0,0.0,0.0,0.0,1054.84,0.5,T,fit-eligible,NaCl,3.16,ALGHAFRI(2012),1042.3504497140168,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_NaCl_T398K.txt,,rho,398.0,199.0,3.16,3.16,0.0,0.0,0.0,0.0,1058.92,0.5,T,fit-eligible,NaCl,3.16,ALGHAFRI(2012),1048.8262743300086,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_NaCl_T398K.txt,,rho,398.0,299.0,3.16,3.16,0.0,0.0,0.0,0.0,1062.79,0.5,T,fit-eligible,NaCl,3.16,ALGHAFRI(2012),1054.9871127119334,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_NaCl_T398K.txt,,rho,398.0,399.0,3.16,3.16,0.0,0.0,0.0,0.0,1066.63,0.5,T,fit-eligible,NaCl,3.16,ALGHAFRI(2012),1060.8614876220572,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_NaCl_T398K.txt,,rho,398.0,499.0,3.16,3.16,0.0,0.0,0.0,0.0,1070.44,0.5,T,fit-eligible,NaCl,3.16,ALGHAFRI(2012),1066.4741062483185,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_NaCl_T398K.txt,,rho,398.0,599.0,3.16,3.16,0.0,0.0,0.0,0.0,1074.07,0.5,T,fit-eligible,NaCl,3.16,ALGHAFRI(2012),1071.8465142629207,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_NaCl_T398K.txt,,rho,398.0,684.0,3.16,3.16,0.0,0.0,0.0,0.0,1077.08,0.5,T,fit-eligible,NaCl,3.16,ALGHAFRI(2012),1076.238396542689,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_NaCl_T398K.txt,,rho,398.0,9.0,6.0,6.0,0.0,0.0,0.0,0.0,1132.48,0.5,T,fit-eligible,NaCl,6.0,ALGHAFRI(2012),1132.8785744154395,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_NaCl_T398K.txt,,rho,398.0,99.0,6.0,6.0,0.0,0.0,0.0,0.0,1135.74,0.5,T,fit-eligible,NaCl,6.0,ALGHAFRI(2012),1139.4545310145654,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_NaCl_T398K.txt,,rho,398.0,199.0,6.0,6.0,0.0,0.0,0.0,0.0,1139.35,0.5,T,fit-eligible,NaCl,6.0,ALGHAFRI(2012),1146.4431408771832,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_NaCl_T398K.txt,,rho,398.0,299.0,6.0,6.0,0.0,0.0,0.0,0.0,1142.8,0.5,T,fit-eligible,NaCl,6.0,ALGHAFRI(2012),1153.124514797967,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_NaCl_T398K.txt,,rho,398.0,399.0,6.0,6.0,0.0,0.0,0.0,0.0,1146.27,0.5,T,fit-eligible,NaCl,6.0,ALGHAFRI(2012),1159.523614779615,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_NaCl_T398K.txt,,rho,398.0,499.0,6.0,6.0,0.0,0.0,0.0,0.0,1149.66,0.5,T,fit-eligible,NaCl,6.0,ALGHAFRI(2012),1165.6623879324795,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_NaCl_T398K.txt,,rho,398.0,599.0,6.0,6.0,0.0,0.0,0.0,0.0,1152.86,0.5,T,fit-eligible,NaCl,6.0,ALGHAFRI(2012),1171.5602575562202,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_NaCl_T398K.txt,,rho,398.0,684.0,6.0,6.0,0.0,0.0,0.0,0.0,1155.61,0.5,T,fit-eligible,NaCl,6.0,ALGHAFRI(2012),1176.3969898339788,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_NaCl_T423K.txt,,rho,423.0,9.0,1.06,1.06,0.0,0.0,0.0,0.0,959.71,0.5,T,fit-eligible,NaCl,1.06,ALGHAFRI(2012),943.070150418497,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_NaCl_T423K.txt,,rho,423.0,99.0,1.06,1.06,0.0,0.0,0.0,0.0,964.31,0.5,T,fit-eligible,NaCl,1.06,ALGHAFRI(2012),949.3259446074655,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_NaCl_T423K.txt,,rho,423.0,199.0,1.06,1.06,0.0,0.0,0.0,0.0,969.29,0.5,T,fit-eligible,NaCl,1.06,ALGHAFRI(2012),955.8866823348216,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_NaCl_T423K.txt,,rho,423.0,299.0,1.06,1.06,0.0,0.0,0.0,0.0,974.04,0.5,T,fit-eligible,NaCl,1.06,ALGHAFRI(2012),962.0811465962245,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_NaCl_T423K.txt,,rho,423.0,399.0,1.06,1.06,0.0,0.0,0.0,0.0,978.6,0.5,T,fit-eligible,NaCl,1.06,ALGHAFRI(2012),967.9478986109656,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_NaCl_T423K.txt,,rho,423.0,499.0,1.06,1.06,0.0,0.0,0.0,0.0,983.2,0.5,T,fit-eligible,NaCl,1.06,ALGHAFRI(2012),973.5195043757964,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_NaCl_T423K.txt,,rho,423.0,599.0,1.06,1.06,0.0,0.0,0.0,0.0,987.46,0.5,T,fit-eligible,NaCl,1.06,ALGHAFRI(2012),978.8237549705627,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_NaCl_T423K.txt,,rho,423.0,684.0,1.06,1.06,0.0,0.0,0.0,0.0,991.15,0.5,T,fit-eligible,NaCl,1.06,ALGHAFRI(2012),983.1401201072706,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_NaCl_T423K.txt,,rho,423.0,9.0,3.16,3.16,0.0,0.0,0.0,0.0,1031.93,0.5,T,fit-eligible,NaCl,3.16,ALGHAFRI(2012),1014.05769296274,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_NaCl_T423K.txt,,rho,423.0,99.0,3.16,3.16,0.0,0.0,0.0,0.0,1036.08,0.5,T,fit-eligible,NaCl,3.16,ALGHAFRI(2012),1020.9132126496929,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_NaCl_T423K.txt,,rho,423.0,199.0,3.16,3.16,0.0,0.0,0.0,0.0,1040.37,0.5,T,fit-eligible,NaCl,3.16,ALGHAFRI(2012),1028.1363883678748,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_NaCl_T423K.txt,,rho,423.0,299.0,3.16,3.16,0.0,0.0,0.0,0.0,1044.51,0.5,T,fit-eligible,NaCl,3.16,ALGHAFRI(2012),1034.9858695380717,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_NaCl_T423K.txt,,rho,423.0,399.0,3.16,3.16,0.0,0.0,0.0,0.0,1048.68,0.5,T,fit-eligible,NaCl,3.16,ALGHAFRI(2012),1041.4979094145888,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_NaCl_T423K.txt,,rho,423.0,499.0,3.16,3.16,0.0,0.0,0.0,0.0,1052.68,0.5,T,fit-eligible,NaCl,3.16,ALGHAFRI(2012),1047.7035581557368,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_NaCl_T423K.txt,,rho,423.0,599.0,3.16,3.16,0.0,0.0,0.0,0.0,1056.58,0.5,T,fit-eligible,NaCl,3.16,ALGHAFRI(2012),1053.6296427479504,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_NaCl_T423K.txt,,rho,423.0,684.0,3.16,3.16,0.0,0.0,0.0,0.0,1059.82,0.5,T,fit-eligible,NaCl,3.16,ALGHAFRI(2012),1058.4645304071862,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_NaCl_T423K.txt,,rho,423.0,9.0,6.0,6.0,0.0,0.0,0.0,0.0,1114.2,0.5,T,fit-eligible,NaCl,6.0,ALGHAFRI(2012),1114.1858477613791,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_NaCl_T423K.txt,,rho,423.0,99.0,6.0,6.0,0.0,0.0,0.0,0.0,1117.84,0.5,T,fit-eligible,NaCl,6.0,ALGHAFRI(2012),1121.3900591214317,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_NaCl_T423K.txt,,rho,423.0,199.0,6.0,6.0,0.0,0.0,0.0,0.0,1121.56,0.5,T,fit-eligible,NaCl,6.0,ALGHAFRI(2012),1129.033153887111,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_NaCl_T423K.txt,,rho,423.0,299.0,6.0,6.0,0.0,0.0,0.0,0.0,1125.33,0.5,T,fit-eligible,NaCl,6.0,ALGHAFRI(2012),1136.3283032421305,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_NaCl_T423K.txt,,rho,423.0,399.0,6.0,6.0,0.0,0.0,0.0,0.0,1128.98,0.5,T,fit-eligible,NaCl,6.0,ALGHAFRI(2012),1143.304949071551,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_NaCl_T423K.txt,,rho,423.0,499.0,6.0,6.0,0.0,0.0,0.0,0.0,1132.56,0.5,T,fit-eligible,NaCl,6.0,ALGHAFRI(2012),1149.9888471133545,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_NaCl_T423K.txt,,rho,423.0,599.0,6.0,6.0,0.0,0.0,0.0,0.0,1136.03,0.5,T,fit-eligible,NaCl,6.0,ALGHAFRI(2012),1156.402665268039,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_NaCl_T423K.txt,,rho,423.0,684.0,6.0,6.0,0.0,0.0,0.0,0.0,1138.92,0.5,T,fit-eligible,NaCl,6.0,ALGHAFRI(2012),1161.6571021103684,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_NaCl_T448K.txt,,rho,448.0,9.0,1.06,1.06,0.0,0.0,0.0,0.0,936.49,0.5,T,fit-eligible,NaCl,1.06,ALGHAFRI(2012),918.1805018583935,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_NaCl_T448K.txt,,rho,448.0,99.0,1.06,1.06,0.0,0.0,0.0,0.0,941.64,0.5,T,fit-eligible,NaCl,1.06,ALGHAFRI(2012),925.3545673179386,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_NaCl_T448K.txt,,rho,448.0,199.0,1.06,1.06,0.0,0.0,0.0,0.0,947.14,0.5,T,fit-eligible,NaCl,1.06,ALGHAFRI(2012),932.8311781862477,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_NaCl_T448K.txt,,rho,448.0,299.0,1.06,1.06,0.0,0.0,0.0,0.0,952.41,0.5,T,fit-eligible,NaCl,1.06,ALGHAFRI(2012),939.8498272539829,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_NaCl_T448K.txt,,rho,448.0,399.0,1.06,1.06,0.0,0.0,0.0,0.0,957.55,0.5,T,fit-eligible,NaCl,1.06,ALGHAFRI(2012),946.4637727339276,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_NaCl_T448K.txt,,rho,448.0,499.0,1.06,1.06,0.0,0.0,0.0,0.0,962.42,0.5,T,fit-eligible,NaCl,1.06,ALGHAFRI(2012),952.7171607773032,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_NaCl_T448K.txt,,rho,448.0,599.0,1.06,1.06,0.0,0.0,0.0,0.0,967.35,0.5,T,fit-eligible,NaCl,1.06,ALGHAFRI(2012),958.6470445812392,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_NaCl_T448K.txt,,rho,448.0,684.0,1.06,1.06,0.0,0.0,0.0,0.0,971.22,0.5,T,fit-eligible,NaCl,1.06,ALGHAFRI(2012),963.4566996527969,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_NaCl_T448K.txt,,rho,448.0,9.0,3.16,3.16,0.0,0.0,0.0,0.0,1010.87,0.5,T,fit-eligible,NaCl,3.16,ALGHAFRI(2012),989.3405437703206,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_NaCl_T448K.txt,,rho,448.0,99.0,3.16,3.16,0.0,0.0,0.0,0.0,1015.28,0.5,T,fit-eligible,NaCl,3.16,ALGHAFRI(2012),997.0780056932189,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_NaCl_T448K.txt,,rho,448.0,199.0,3.16,3.16,0.0,0.0,0.0,0.0,1020.13,0.5,T,fit-eligible,NaCl,3.16,ALGHAFRI(2012),1005.1960284572385,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_NaCl_T448K.txt,,rho,448.0,299.0,3.16,3.16,0.0,0.0,0.0,0.0,1024.61,0.5,T,fit-eligible,NaCl,3.16,ALGHAFRI(2012),1012.8638562468649,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_NaCl_T448K.txt,,rho,448.0,399.0,3.16,3.16,0.0,0.0,0.0,0.0,1029.15,0.5,T,fit-eligible,NaCl,3.16,ALGHAFRI(2012),1020.1285935100293,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_NaCl_T448K.txt,,rho,448.0,499.0,3.16,3.16,0.0,0.0,0.0,0.0,1033.43,0.5,T,fit-eligible,NaCl,3.16,ALGHAFRI(2012),1027.0300634481207,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_NaCl_T448K.txt,,rho,448.0,599.0,3.16,3.16,0.0,0.0,0.0,0.0,1037.71,0.5,T,fit-eligible,NaCl,3.16,ALGHAFRI(2012),1033.6022805639025,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_NaCl_T448K.txt,,rho,448.0,684.0,3.16,3.16,0.0,0.0,0.0,0.0,1041.14,0.5,T,fit-eligible,NaCl,3.16,ALGHAFRI(2012),1038.9517904816344,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_NaCl_T448K.txt,,rho,448.0,9.0,6.0,6.0,0.0,0.0,0.0,0.0,1094.62,0.5,T,fit-eligible,NaCl,6.0,ALGHAFRI(2012),1093.1358991770755,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_NaCl_T448K.txt,,rho,448.0,99.0,6.0,6.0,0.0,0.0,0.0,0.0,1098.38,0.5,T,fit-eligible,NaCl,6.0,ALGHAFRI(2012),1101.061353291047,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_NaCl_T448K.txt,,rho,448.0,199.0,6.0,6.0,0.0,0.0,0.0,0.0,1102.62,0.5,T,fit-eligible,NaCl,6.0,ALGHAFRI(2012),1109.45309407689,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_NaCl_T448K.txt,,rho,448.0,299.0,6.0,6.0,0.0,0.0,0.0,0.0,1106.53,0.5,T,fit-eligible,NaCl,6.0,ALGHAFRI(2012),1117.447886504096,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_NaCl_T448K.txt,,rho,448.0,399.0,6.0,6.0,0.0,0.0,0.0,0.0,1110.46,0.5,T,fit-eligible,NaCl,6.0,ALGHAFRI(2012),1125.0808201393993,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_NaCl_T448K.txt,,rho,448.0,499.0,6.0,6.0,0.0,0.0,0.0,0.0,1114.27,0.5,T,fit-eligible,NaCl,6.0,ALGHAFRI(2012),1132.3823789542666,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_NaCl_T448K.txt,,rho,448.0,599.0,6.0,6.0,0.0,0.0,0.0,0.0,1118.04,0.5,T,fit-eligible,NaCl,6.0,ALGHAFRI(2012),1139.379249412848,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_NaCl_T448K.txt,,rho,448.0,684.0,6.0,6.0,0.0,0.0,0.0,0.0,1121.1,0.5,T,fit-eligible,NaCl,6.0,ALGHAFRI(2012),1145.1046474186946,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_NaCl_T473K.txt,,rho,473.0,99.0,1.06,1.06,0.0,0.0,0.0,0.0,916.86,0.5,T,fit-eligible,NaCl,1.06,ALGHAFRI(2012),898.9270855390496,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_NaCl_T473K.txt,,rho,473.0,199.0,1.06,1.06,0.0,0.0,0.0,0.0,923.12,0.5,T,fit-eligible,NaCl,1.06,ALGHAFRI(2012),907.5505310493191,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_NaCl_T473K.txt,,rho,473.0,299.0,1.06,1.06,0.0,0.0,0.0,0.0,929.0,0.5,T,fit-eligible,NaCl,1.06,ALGHAFRI(2012),915.5866592133605,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_NaCl_T473K.txt,,rho,473.0,399.0,1.06,1.06,0.0,0.0,0.0,0.0,934.76,0.5,T,fit-eligible,NaCl,1.06,ALGHAFRI(2012),923.1118257858294,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_NaCl_T473K.txt,,rho,473.0,499.0,1.06,1.06,0.0,0.0,0.0,0.0,940.22,0.5,T,fit-eligible,NaCl,1.06,ALGHAFRI(2012),930.1878533292456,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_NaCl_T473K.txt,,rho,473.0,599.0,1.06,1.06,0.0,0.0,0.0,0.0,945.52,0.5,T,fit-eligible,NaCl,1.06,ALGHAFRI(2012),936.8655835795377,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_NaCl_T473K.txt,,rho,473.0,684.0,1.06,1.06,0.0,0.0,0.0,0.0,949.91,0.5,T,fit-eligible,NaCl,1.06,ALGHAFRI(2012),942.2603397409997,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_NaCl_T473K.txt,,rho,473.0,99.0,3.16,3.16,0.0,0.0,0.0,0.0,993.19,0.5,T,fit-eligible,NaCl,3.16,ALGHAFRI(2012),970.5728634606518,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_NaCl_T473K.txt,,rho,473.0,199.0,3.16,3.16,0.0,0.0,0.0,0.0,998.47,0.5,T,fit-eligible,NaCl,3.16,ALGHAFRI(2012),979.764075750837,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_NaCl_T473K.txt,,rho,473.0,299.0,3.16,3.16,0.0,0.0,0.0,0.0,1003.47,0.5,T,fit-eligible,NaCl,3.16,ALGHAFRI(2012),988.4050381509379,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_NaCl_T473K.txt,,rho,473.0,399.0,3.16,3.16,0.0,0.0,0.0,0.0,1008.45,0.5,T,fit-eligible,NaCl,3.16,ALGHAFRI(2012),996.5581852083611,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_NaCl_T473K.txt,,rho,473.0,499.0,3.16,3.16,0.0,0.0,0.0,0.0,1013.17,0.5,T,fit-eligible,NaCl,3.16,ALGHAFRI(2012),1004.2755413037535,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_NaCl_T473K.txt,,rho,473.0,599.0,3.16,3.16,0.0,0.0,0.0,0.0,1017.78,0.5,T,fit-eligible,NaCl,3.16,ALGHAFRI(2012),1011.6009403530485,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_NaCl_T473K.txt,,rho,473.0,684.0,3.16,3.16,0.0,0.0,0.0,0.0,1021.53,0.5,T,fit-eligible,NaCl,3.16,ALGHAFRI(2012),1017.5473934109855,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_NaCl_T473K.txt,,rho,473.0,99.0,6.0,6.0,0.0,0.0,0.0,0.0,1078.2,0.5,T,fit-eligible,NaCl,6.0,ALGHAFRI(2012),1078.3675269421867,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_NaCl_T473K.txt,,rho,473.0,199.0,6.0,6.0,0.0,0.0,0.0,0.0,1082.67,0.5,T,fit-eligible,NaCl,6.0,ALGHAFRI(2012),1087.6066295089317,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_NaCl_T473K.txt,,rho,473.0,299.0,6.0,6.0,0.0,0.0,0.0,0.0,1087.01,0.5,T,fit-eligible,NaCl,6.0,ALGHAFRI(2012),1096.390805044748,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_NaCl_T473K.txt,,rho,473.0,399.0,6.0,6.0,0.0,0.0,0.0,0.0,1091.28,0.5,T,fit-eligible,NaCl,6.0,ALGHAFRI(2012),1104.7620824657777,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_NaCl_T473K.txt,,rho,473.0,499.0,6.0,6.0,0.0,0.0,0.0,0.0,1095.39,0.5,T,fit-eligible,NaCl,6.0,ALGHAFRI(2012),1112.756728420863,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_NaCl_T473K.txt,,rho,473.0,599.0,6.0,6.0,0.0,0.0,0.0,0.0,1099.39,0.5,T,fit-eligible,NaCl,6.0,ALGHAFRI(2012),1120.4062955663946,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_NaCl_T473K.txt,,rho,473.0,684.0,6.0,6.0,0.0,0.0,0.0,0.0,1102.68,0.5,T,fit-eligible,NaCl,6.0,ALGHAFRI(2012),1126.657847135748,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_KCl_T298K.txt,,rho,298.0,9.0,0.0,1.06,1.06,0.0,0.0,0.0,1044.2,0.5,T,fit-eligible,KCl,1.06,ALGHAFRI(2012),1045.6408093510197,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_KCl_T298K.txt,,rho,298.0,99.0,0.0,1.06,1.06,0.0,0.0,0.0,1047.96,0.5,T,fit-eligible,KCl,1.06,ALGHAFRI(2012),1049.4851256525917,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_KCl_T298K.txt,,rho,298.0,199.0,0.0,1.06,1.06,0.0,0.0,0.0,1052.02,0.5,T,fit-eligible,KCl,1.06,ALGHAFRI(2012),1053.5782627438507,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_KCl_T298K.txt,,rho,298.0,299.0,0.0,1.06,1.06,0.0,0.0,0.0,1056.08,0.5,T,fit-eligible,KCl,1.06,ALGHAFRI(2012),1057.498138053619,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_KCl_T298K.txt,,rho,298.0,399.0,0.0,1.06,1.06,0.0,0.0,0.0,1060.0,0.5,T,fit-eligible,KCl,1.06,ALGHAFRI(2012),1061.2579926962435,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_KCl_T298K.txt,,rho,298.0,499.0,0.0,1.06,1.06,0.0,0.0,0.0,1063.86,0.5,T,fit-eligible,KCl,1.06,ALGHAFRI(2012),1064.8695723778455,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_KCl_T298K.txt,,rho,298.0,599.0,0.0,1.06,1.06,0.0,0.0,0.0,1067.62,0.5,T,fit-eligible,KCl,1.06,ALGHAFRI(2012),1068.3433565256296,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_KCl_T298K.txt,,rho,298.0,684.0,0.0,1.06,1.06,0.0,0.0,0.0,1070.84,0.5,T,fit-eligible,KCl,1.06,ALGHAFRI(2012),1071.1947713544373,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_KCl_T298K.txt,,rho,298.0,9.0,0.0,3.15,3.15,0.0,0.0,0.0,1124.07,0.5,T,fit-eligible,KCl,3.15,ALGHAFRI(2012),1117.9640656540737,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_KCl_T298K.txt,,rho,298.0,99.0,0.0,3.15,3.15,0.0,0.0,0.0,1127.47,0.5,T,fit-eligible,KCl,3.15,ALGHAFRI(2012),1122.7565428231812,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_KCl_T298K.txt,,rho,298.0,199.0,0.0,3.15,3.15,0.0,0.0,0.0,1131.16,0.5,T,fit-eligible,KCl,3.15,ALGHAFRI(2012),1127.8493152804397,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_KCl_T298K.txt,,rho,298.0,299.0,0.0,3.15,3.15,0.0,0.0,0.0,1134.81,0.5,T,fit-eligible,KCl,3.15,ALGHAFRI(2012),1132.7173004374545,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_KCl_T298K.txt,,rho,298.0,399.0,0.0,3.15,3.15,0.0,0.0,0.0,1138.35,0.5,T,fit-eligible,KCl,3.15,ALGHAFRI(2012),1137.3783880508156,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_KCl_T298K.txt,,rho,298.0,499.0,0.0,3.15,3.15,0.0,0.0,0.0,1141.9,0.5,T,fit-eligible,KCl,3.15,ALGHAFRI(2012),1141.8483711037743,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_KCl_T298K.txt,,rho,298.0,599.0,0.0,3.15,3.15,0.0,0.0,0.0,1145.28,0.5,T,fit-eligible,KCl,3.15,ALGHAFRI(2012),1146.141268183154,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_KCl_T298K.txt,,rho,298.0,684.0,0.0,3.15,3.15,0.0,0.0,0.0,1148.2,0.5,T,fit-eligible,KCl,3.15,ALGHAFRI(2012),1149.6603763760038,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_KCl_T298K.txt,,rho,298.0,9.0,0.0,4.49,4.49,0.0,0.0,0.0,1168.21,0.5,T,fit-eligible,KCl,4.49,ALGHAFRI(2012),1160.853707051232,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_KCl_T298K.txt,,rho,298.0,99.0,0.0,4.49,4.49,0.0,0.0,0.0,1171.42,0.5,T,fit-eligible,KCl,4.49,ALGHAFRI(2012),1166.1987607842555,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_KCl_T298K.txt,,rho,298.0,199.0,0.0,4.49,4.49,0.0,0.0,0.0,1174.92,0.5,T,fit-eligible,KCl,4.49,ALGHAFRI(2012),1171.8749743116832,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_KCl_T298K.txt,,rho,298.0,299.0,0.0,4.49,4.49,0.0,0.0,0.0,1178.38,0.5,T,fit-eligible,KCl,4.49,ALGHAFRI(2012),1177.2971429701156,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_KCl_T298K.txt,,rho,298.0,399.0,0.0,4.49,4.49,0.0,0.0,0.0,1181.79,0.5,T,fit-eligible,KCl,4.49,ALGHAFRI(2012),1182.485742697904,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_KCl_T298K.txt,,rho,298.0,499.0,0.0,4.49,4.49,0.0,0.0,0.0,1185.09,0.5,T,fit-eligible,KCl,4.49,ALGHAFRI(2012),1187.4588224814192,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_KCl_T298K.txt,,rho,298.0,599.0,0.0,4.49,4.49,0.0,0.0,0.0,1188.28,0.5,T,fit-eligible,KCl,4.49,ALGHAFRI(2012),1192.2323755285017,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_KCl_T298K.txt,,rho,298.0,684.0,0.0,4.49,4.49,0.0,0.0,0.0,1191.12,0.5,T,fit-eligible,KCl,4.49,ALGHAFRI(2012),1196.1437036357113,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_KCl_T323K.txt,,rho,323.0,9.0,0.0,1.06,1.06,0.0,0.0,0.0,1034.14,0.5,T,fit-eligible,KCl,1.06,ALGHAFRI(2012),1029.970794523062,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_KCl_T323K.txt,,rho,323.0,99.0,0.0,1.06,1.06,0.0,0.0,0.0,1037.83,0.5,T,fit-eligible,KCl,1.06,ALGHAFRI(2012),1034.2095712337273,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_KCl_T323K.txt,,rho,323.0,199.0,0.0,1.06,1.06,0.0,0.0,0.0,1041.82,0.5,T,fit-eligible,KCl,1.06,ALGHAFRI(2012),1038.7133564212236,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_KCl_T323K.txt,,rho,323.0,299.0,0.0,1.06,1.06,0.0,0.0,0.0,1045.67,0.5,T,fit-eligible,KCl,1.06,ALGHAFRI(2012),1043.0179968324876,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_KCl_T323K.txt,,rho,323.0,399.0,0.0,1.06,1.06,0.0,0.0,0.0,1049.58,0.5,T,fit-eligible,KCl,1.06,ALGHAFRI(2012),1047.1395473635619,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_KCl_T323K.txt,,rho,323.0,499.0,0.0,1.06,1.06,0.0,0.0,0.0,1053.35,0.5,T,fit-eligible,KCl,1.06,ALGHAFRI(2012),1051.0921517236732,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_KCl_T323K.txt,,rho,323.0,599.0,0.0,1.06,1.06,0.0,0.0,0.0,1057.01,0.5,T,fit-eligible,KCl,1.06,ALGHAFRI(2012),1054.8883421678686,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_KCl_T323K.txt,,rho,323.0,684.0,0.0,1.06,1.06,0.0,0.0,0.0,1060.07,0.5,T,fit-eligible,KCl,1.06,ALGHAFRI(2012),1058.000494683619,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_KCl_T323K.txt,,rho,323.0,9.0,0.0,3.15,3.15,0.0,0.0,0.0,1112.58,0.5,T,fit-eligible,KCl,3.15,ALGHAFRI(2012),1106.8837089615215,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_KCl_T323K.txt,,rho,323.0,99.0,0.0,3.15,3.15,0.0,0.0,0.0,1115.91,0.5,T,fit-eligible,KCl,3.15,ALGHAFRI(2012),1112.1487057479821,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_KCl_T323K.txt,,rho,323.0,199.0,0.0,3.15,3.15,0.0,0.0,0.0,1119.53,0.5,T,fit-eligible,KCl,3.15,ALGHAFRI(2012),1117.7348934356148,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_KCl_T323K.txt,,rho,323.0,299.0,0.0,3.15,3.15,0.0,0.0,0.0,1123.11,0.5,T,fit-eligible,KCl,3.15,ALGHAFRI(2012),1123.0666924830552,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_KCl_T323K.txt,,rho,323.0,399.0,0.0,3.15,3.15,0.0,0.0,0.0,1126.71,0.5,T,fit-eligible,KCl,3.15,ALGHAFRI(2012),1128.1651967757753,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_KCl_T323K.txt,,rho,323.0,499.0,0.0,3.15,3.15,0.0,0.0,0.0,1130.16,0.5,T,fit-eligible,KCl,3.15,ALGHAFRI(2012),1133.0489229430368,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_KCl_T323K.txt,,rho,323.0,599.0,0.0,3.15,3.15,0.0,0.0,0.0,1133.6,0.5,T,fit-eligible,KCl,3.15,ALGHAFRI(2012),1137.7342143983506,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_KCl_T323K.txt,,rho,323.0,684.0,0.0,3.15,3.15,0.0,0.0,0.0,1136.35,0.5,T,fit-eligible,KCl,3.15,ALGHAFRI(2012),1141.571580459863,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_KCl_T323K.txt,,rho,323.0,9.0,0.0,4.49,4.49,0.0,0.0,0.0,1156.09,0.5,T,fit-eligible,KCl,4.49,ALGHAFRI(2012),1153.2390739515758,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_KCl_T323K.txt,,rho,323.0,99.0,0.0,4.49,4.49,0.0,0.0,0.0,1159.3,0.5,T,fit-eligible,KCl,4.49,ALGHAFRI(2012),1159.090055848321,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_KCl_T323K.txt,,rho,323.0,199.0,0.0,4.49,4.49,0.0,0.0,0.0,1162.77,0.5,T,fit-eligible,KCl,4.49,ALGHAFRI(2012),1165.296319003591,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_KCl_T323K.txt,,rho,323.0,299.0,0.0,4.49,4.49,0.0,0.0,0.0,1166.16,0.5,T,fit-eligible,KCl,4.49,ALGHAFRI(2012),1171.2183963062348,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_KCl_T323K.txt,,rho,323.0,399.0,0.0,4.49,4.49,0.0,0.0,0.0,1169.63,0.5,T,fit-eligible,KCl,4.49,ALGHAFRI(2012),1176.8799556801605,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_KCl_T323K.txt,,rho,323.0,499.0,0.0,4.49,4.49,0.0,0.0,0.0,1172.93,0.5,T,fit-eligible,KCl,4.49,ALGHAFRI(2012),1182.301755799849,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_KCl_T323K.txt,,rho,323.0,599.0,0.0,4.49,4.49,0.0,0.0,0.0,1176.14,0.5,T,fit-eligible,KCl,4.49,ALGHAFRI(2012),1187.502113120716,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_KCl_T323K.txt,,rho,323.0,684.0,0.0,4.49,4.49,0.0,0.0,0.0,1178.8,0.5,T,fit-eligible,KCl,4.49,ALGHAFRI(2012),1191.7604992384631,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_KCl_T348K.txt,,rho,348.0,9.0,0.0,1.06,1.06,0.0,0.0,0.0,1020.74,0.5,T,fit-eligible,KCl,1.06,ALGHAFRI(2012),1013.2681115148845,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_KCl_T348K.txt,,rho,348.0,99.0,0.0,1.06,1.06,0.0,0.0,0.0,1024.46,0.5,T,fit-eligible,KCl,1.06,ALGHAFRI(2012),1017.9644653117299,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_KCl_T348K.txt,,rho,348.0,199.0,0.0,1.06,1.06,0.0,0.0,0.0,1028.51,0.5,T,fit-eligible,KCl,1.06,ALGHAFRI(2012),1022.9416049586501,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_KCl_T348K.txt,,rho,348.0,299.0,0.0,1.06,1.06,0.0,0.0,0.0,1032.5,0.5,T,fit-eligible,KCl,1.06,ALGHAFRI(2012),1027.6870715107432,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_KCl_T348K.txt,,rho,348.0,399.0,0.0,1.06,1.06,0.0,0.0,0.0,1036.42,0.5,T,fit-eligible,KCl,1.06,ALGHAFRI(2012),1032.220716459343,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_KCl_T348K.txt,,rho,348.0,499.0,0.0,1.06,1.06,0.0,0.0,0.0,1040.18,0.5,T,fit-eligible,KCl,1.06,ALGHAFRI(2012),1036.559879415698,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_KCl_T348K.txt,,rho,348.0,599.0,0.0,1.06,1.06,0.0,0.0,0.0,1043.91,0.5,T,fit-eligible,KCl,1.06,ALGHAFRI(2012),1040.719802315415,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_KCl_T348K.txt,,rho,348.0,684.0,0.0,1.06,1.06,0.0,0.0,0.0,1047.14,0.5,T,fit-eligible,KCl,1.06,ALGHAFRI(2012),1044.1249175559465,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_KCl_T348K.txt,,rho,348.0,9.0,0.0,3.15,3.15,0.0,0.0,0.0,1098.82,0.5,T,fit-eligible,KCl,3.15,ALGHAFRI(2012),1094.5021298174581,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_KCl_T348K.txt,,rho,348.0,99.0,0.0,3.15,3.15,0.0,0.0,0.0,1102.28,0.5,T,fit-eligible,KCl,3.15,ALGHAFRI(2012),1100.3076506814723,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_KCl_T348K.txt,,rho,348.0,199.0,0.0,3.15,3.15,0.0,0.0,0.0,1105.97,0.5,T,fit-eligible,KCl,3.15,ALGHAFRI(2012),1106.4553646661063,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_KCl_T348K.txt,,rho,348.0,299.0,0.0,3.15,3.15,0.0,0.0,0.0,1109.59,0.5,T,fit-eligible,KCl,3.15,ALGHAFRI(2012),1112.3124071083769,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_KCl_T348K.txt,,rho,348.0,399.0,0.0,3.15,3.15,0.0,0.0,0.0,1113.24,0.5,T,fit-eligible,KCl,3.15,ALGHAFRI(2012),1117.9040439706398,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_KCl_T348K.txt,,rho,348.0,499.0,0.0,3.15,3.15,0.0,0.0,0.0,1116.68,0.5,T,fit-eligible,KCl,3.15,ALGHAFRI(2012),1123.2522963567212,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_KCl_T348K.txt,,rho,348.0,599.0,0.0,3.15,3.15,0.0,0.0,0.0,1120.15,0.5,T,fit-eligible,KCl,3.15,ALGHAFRI(2012),1128.376483869384,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_KCl_T348K.txt,,rho,348.0,684.0,0.0,3.15,3.15,0.0,0.0,0.0,1123.07,0.5,T,fit-eligible,KCl,3.15,ALGHAFRI(2012),1132.5686692722086,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_KCl_T348K.txt,,rho,348.0,9.0,0.0,4.49,4.49,0.0,0.0,0.0,1142.21,0.5,T,fit-eligible,KCl,4.49,ALGHAFRI(2012),1144.3365339271147,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_KCl_T348K.txt,,rho,348.0,99.0,0.0,4.49,4.49,0.0,0.0,0.0,1145.43,0.5,T,fit-eligible,KCl,4.49,ALGHAFRI(2012),1150.75879214901,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_KCl_T348K.txt,,rho,348.0,199.0,0.0,4.49,4.49,0.0,0.0,0.0,1148.98,0.5,T,fit-eligible,KCl,4.49,ALGHAFRI(2012),1157.5610442209954,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_KCl_T348K.txt,,rho,348.0,299.0,0.0,4.49,4.49,0.0,0.0,0.0,1152.52,0.5,T,fit-eligible,KCl,4.49,ALGHAFRI(2012),1164.0429585315242,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_KCl_T348K.txt,,rho,348.0,399.0,0.0,4.49,4.49,0.0,0.0,0.0,1155.93,0.5,T,fit-eligible,KCl,4.49,ALGHAFRI(2012),1170.232234541302,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_KCl_T348K.txt,,rho,348.0,499.0,0.0,4.49,4.49,0.0,0.0,0.0,1159.38,0.5,T,fit-eligible,KCl,4.49,ALGHAFRI(2012),1176.1530276307403,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_KCl_T348K.txt,,rho,348.0,599.0,0.0,4.49,4.49,0.0,0.0,0.0,1162.56,0.5,T,fit-eligible,KCl,4.49,ALGHAFRI(2012),1181.8265463233427,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_KCl_T348K.txt,,rho,348.0,684.0,0.0,4.49,4.49,0.0,0.0,0.0,1165.39,0.5,T,fit-eligible,KCl,4.49,ALGHAFRI(2012),1186.4686712868227,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_KCl_T373K.txt,,rho,373.0,9.0,0.0,1.06,1.06,0.0,0.0,0.0,1004.76,0.5,T,fit-eligible,KCl,1.06,ALGHAFRI(2012),995.2821986728205,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_KCl_T373K.txt,,rho,373.0,99.0,0.0,1.06,1.06,0.0,0.0,0.0,1008.64,0.5,T,fit-eligible,KCl,1.06,ALGHAFRI(2012),1000.5177889200609,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_KCl_T373K.txt,,rho,373.0,199.0,0.0,1.06,1.06,0.0,0.0,0.0,1012.91,0.5,T,fit-eligible,KCl,1.06,ALGHAFRI(2012),1006.0486775332938,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_KCl_T373K.txt,,rho,373.0,299.0,0.0,1.06,1.06,0.0,0.0,0.0,1017.11,0.5,T,fit-eligible,KCl,1.06,ALGHAFRI(2012),1011.3062454593356,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_KCl_T373K.txt,,rho,373.0,399.0,0.0,1.06,1.06,0.0,0.0,0.0,1021.1,0.5,T,fit-eligible,KCl,1.06,ALGHAFRI(2012),1016.3155890126363,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_KCl_T373K.txt,,rho,373.0,499.0,0.0,1.06,1.06,0.0,0.0,0.0,1025.08,0.5,T,fit-eligible,KCl,1.06,ALGHAFRI(2012),1021.0983988624325,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_KCl_T373K.txt,,rho,373.0,599.0,0.0,1.06,1.06,0.0,0.0,0.0,1028.91,0.5,T,fit-eligible,KCl,1.06,ALGHAFRI(2012),1025.673563533831,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_KCl_T373K.txt,,rho,373.0,684.0,0.0,1.06,1.06,0.0,0.0,0.0,1032.17,0.5,T,fit-eligible,KCl,1.06,ALGHAFRI(2012),1029.411617288295,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_KCl_T373K.txt,,rho,373.0,9.0,0.0,3.15,3.15,0.0,0.0,0.0,1083.32,0.5,T,fit-eligible,KCl,3.15,ALGHAFRI(2012),1080.574001258637,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_KCl_T373K.txt,,rho,373.0,99.0,0.0,3.15,3.15,0.0,0.0,0.0,1086.89,0.5,T,fit-eligible,KCl,3.15,ALGHAFRI(2012),1087.0033910382413,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_KCl_T373K.txt,,rho,373.0,199.0,0.0,3.15,3.15,0.0,0.0,0.0,1090.74,0.5,T,fit-eligible,KCl,3.15,ALGHAFRI(2012),1093.795523121565,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_KCl_T373K.txt,,rho,373.0,299.0,0.0,3.15,3.15,0.0,0.0,0.0,1094.53,0.5,T,fit-eligible,KCl,3.15,ALGHAFRI(2012),1100.252065217253,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_KCl_T373K.txt,,rho,373.0,399.0,0.0,3.15,3.15,0.0,0.0,0.0,1098.25,0.5,T,fit-eligible,KCl,3.15,ALGHAFRI(2012),1106.403782086814,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_KCl_T373K.txt,,rho,373.0,499.0,0.0,3.15,3.15,0.0,0.0,0.0,1101.91,0.5,T,fit-eligible,KCl,3.15,ALGHAFRI(2012),1112.277271187398,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_KCl_T373K.txt,,rho,373.0,599.0,0.0,3.15,3.15,0.0,0.0,0.0,1105.38,0.5,T,fit-eligible,KCl,3.15,ALGHAFRI(2012),1117.8956914076014,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_KCl_T373K.txt,,rho,373.0,684.0,0.0,3.15,3.15,0.0,0.0,0.0,1108.37,0.5,T,fit-eligible,KCl,3.15,ALGHAFRI(2012),1122.486038145365,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_KCl_T373K.txt,,rho,373.0,9.0,0.0,4.49,4.49,0.0,0.0,0.0,1126.88,0.5,T,fit-eligible,KCl,4.49,ALGHAFRI(2012),1133.9265571179012,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_KCl_T373K.txt,,rho,373.0,99.0,0.0,4.49,4.49,0.0,0.0,0.0,1130.26,0.5,T,fit-eligible,KCl,4.49,ALGHAFRI(2012),1140.9971044851807,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_KCl_T373K.txt,,rho,373.0,199.0,0.0,4.49,4.49,0.0,0.0,0.0,1133.92,0.5,T,fit-eligible,KCl,4.49,ALGHAFRI(2012),1148.4726435095718,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_KCl_T373K.txt,,rho,373.0,299.0,0.0,4.49,4.49,0.0,0.0,0.0,1137.58,0.5,T,fit-eligible,KCl,4.49,ALGHAFRI(2012),1155.584286435271,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_KCl_T373K.txt,,rho,373.0,399.0,0.0,4.49,4.49,0.0,0.0,0.0,1141.11,0.5,T,fit-eligible,KCl,4.49,ALGHAFRI(2012),1162.364860169357,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_KCl_T373K.txt,,rho,373.0,499.0,0.0,4.49,4.49,0.0,0.0,0.0,1144.58,0.5,T,fit-eligible,KCl,4.49,ALGHAFRI(2012),1168.8428002472356,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_KCl_T373K.txt,,rho,373.0,599.0,0.0,4.49,4.49,0.0,0.0,0.0,1147.95,0.5,T,fit-eligible,KCl,4.49,ALGHAFRI(2012),1175.042926776183,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_KCl_T373K.txt,,rho,373.0,684.0,0.0,4.49,4.49,0.0,0.0,0.0,1150.77,0.5,T,fit-eligible,KCl,4.49,ALGHAFRI(2012),1180.11096553831,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_KCl_T398K.txt,,rho,398.0,9.0,0.0,1.06,1.06,0.0,0.0,0.0,986.31,0.5,T,fit-eligible,KCl,1.06,ALGHAFRI(2012),975.7528917116628,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_KCl_T398K.txt,,rho,398.0,99.0,0.0,1.06,1.06,0.0,0.0,0.0,990.53,0.5,T,fit-eligible,KCl,1.06,ALGHAFRI(2012),981.6331839731811,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_KCl_T398K.txt,,rho,398.0,199.0,0.0,1.06,1.06,0.0,0.0,0.0,995.11,0.5,T,fit-eligible,KCl,1.06,ALGHAFRI(2012),987.8204224347409,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_KCl_T398K.txt,,rho,398.0,299.0,0.0,1.06,1.06,0.0,0.0,0.0,999.53,0.5,T,fit-eligible,KCl,1.06,ALGHAFRI(2012),993.6800383559045,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_KCl_T398K.txt,,rho,398.0,399.0,0.0,1.06,1.06,0.0,0.0,0.0,1003.82,0.5,T,fit-eligible,KCl,1.06,ALGHAFRI(2012),999.244553956995,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_KCl_T398K.txt,,rho,398.0,499.0,0.0,1.06,1.06,0.0,0.0,0.0,1008.02,0.5,T,fit-eligible,KCl,1.06,ALGHAFRI(2012),1004.5417188307605,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_KCl_T398K.txt,,rho,398.0,599.0,0.0,1.06,1.06,0.0,0.0,0.0,1012.1,0.5,T,fit-eligible,KCl,1.06,ALGHAFRI(2012),1009.5954249162044,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_KCl_T398K.txt,,rho,398.0,684.0,0.0,1.06,1.06,0.0,0.0,0.0,1015.46,0.5,T,fit-eligible,KCl,1.06,ALGHAFRI(2012),1013.7152194181634,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_KCl_T398K.txt,,rho,398.0,9.0,0.0,3.15,3.15,0.0,0.0,0.0,1065.9,0.5,T,fit-eligible,KCl,3.15,ALGHAFRI(2012),1064.8706579739332,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_KCl_T398K.txt,,rho,398.0,99.0,0.0,3.15,3.15,0.0,0.0,0.0,1069.71,0.5,T,fit-eligible,KCl,3.15,ALGHAFRI(2012),1072.0246784925887,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_KCl_T398K.txt,,rho,398.0,199.0,0.0,3.15,3.15,0.0,0.0,0.0,1073.82,0.5,T,fit-eligible,KCl,3.15,ALGHAFRI(2012),1079.5604990166519,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_KCl_T398K.txt,,rho,398.0,299.0,0.0,3.15,3.15,0.0,0.0,0.0,1077.73,0.5,T,fit-eligible,KCl,3.15,ALGHAFRI(2012),1086.7047171054849,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_KCl_T398K.txt,,rho,398.0,399.0,0.0,3.15,3.15,0.0,0.0,0.0,1081.65,0.5,T,fit-eligible,KCl,3.15,ALGHAFRI(2012),1093.4954267457324,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_KCl_T398K.txt,,rho,398.0,499.0,0.0,3.15,3.15,0.0,0.0,0.0,1085.49,0.5,T,fit-eligible,KCl,3.15,ALGHAFRI(2012),1099.9652343116577,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_KCl_T398K.txt,,rho,398.0,599.0,0.0,3.15,3.15,0.0,0.0,0.0,1089.26,0.5,T,fit-eligible,KCl,3.15,ALGHAFRI(2012),1106.1422905048107,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_KCl_T398K.txt,,rho,398.0,684.0,0.0,3.15,3.15,0.0,0.0,0.0,1092.3,0.5,T,fit-eligible,KCl,3.15,ALGHAFRI(2012),1111.1809981164074,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_KCl_T398K.txt,,rho,398.0,9.0,0.0,4.49,4.49,0.0,0.0,0.0,1109.9,0.5,T,fit-eligible,KCl,4.49,ALGHAFRI(2012),1121.8232950679762,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_KCl_T398K.txt,,rho,398.0,99.0,0.0,4.49,4.49,0.0,0.0,0.0,1113.48,0.5,T,fit-eligible,KCl,4.49,ALGHAFRI(2012),1129.6308471375776,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_KCl_T398K.txt,,rho,398.0,199.0,0.0,4.49,4.49,0.0,0.0,0.0,1117.4,0.5,T,fit-eligible,KCl,4.49,ALGHAFRI(2012),1137.8680990572489,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_KCl_T398K.txt,,rho,398.0,299.0,0.0,4.49,4.49,0.0,0.0,0.0,1121.12,0.5,T,fit-eligible,KCl,4.49,ALGHAFRI(2012),1145.6889358746255,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_KCl_T398K.txt,,rho,398.0,399.0,0.0,4.49,4.49,0.0,0.0,0.0,1124.86,0.5,T,fit-eligible,KCl,4.49,ALGHAFRI(2012),1153.1327056025814,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_KCl_T398K.txt,,rho,398.0,499.0,0.0,4.49,4.49,0.0,0.0,0.0,1128.56,0.5,T,fit-eligible,KCl,4.49,ALGHAFRI(2012),1160.2332405051418,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_KCl_T398K.txt,,rho,398.0,599.0,0.0,4.49,4.49,0.0,0.0,0.0,1132.08,0.5,T,fit-eligible,KCl,4.49,ALGHAFRI(2012),1167.0198731039063,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_KCl_T398K.txt,,rho,398.0,684.0,0.0,4.49,4.49,0.0,0.0,0.0,1135.0,0.5,T,fit-eligible,KCl,4.49,ALGHAFRI(2012),1172.5609281128811,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_KCl_T423K.txt,,rho,423.0,9.0,0.0,1.06,1.06,0.0,0.0,0.0,965.57,0.5,T,fit-eligible,KCl,1.06,ALGHAFRI(2012),954.3951625622176,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_KCl_T423K.txt,,rho,423.0,99.0,0.0,1.06,1.06,0.0,0.0,0.0,970.25,0.5,T,fit-eligible,KCl,1.06,ALGHAFRI(2012),961.0575296807505,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_KCl_T423K.txt,,rho,423.0,199.0,0.0,1.06,1.06,0.0,0.0,0.0,975.13,0.5,T,fit-eligible,KCl,1.06,ALGHAFRI(2012),968.0327186417605,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_KCl_T423K.txt,,rho,423.0,299.0,0.0,1.06,1.06,0.0,0.0,0.0,979.97,0.5,T,fit-eligible,KCl,1.06,ALGHAFRI(2012),974.6081353059952,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_KCl_T423K.txt,,rho,423.0,399.0,0.0,1.06,1.06,0.0,0.0,0.0,984.63,0.5,T,fit-eligible,KCl,1.06,ALGHAFRI(2012),980.8270799834081,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_KCl_T423K.txt,,rho,423.0,499.0,0.0,1.06,1.06,0.0,0.0,0.0,989.18,0.5,T,fit-eligible,KCl,1.06,ALGHAFRI(2012),986.7259359645615,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_KCl_T423K.txt,,rho,423.0,599.0,0.0,1.06,1.06,0.0,0.0,0.0,993.52,0.5,T,fit-eligible,KCl,1.06,ALGHAFRI(2012),992.3356011535079,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_KCl_T423K.txt,,rho,423.0,684.0,0.0,1.06,1.06,0.0,0.0,0.0,997.11,0.5,T,fit-eligible,KCl,1.06,ALGHAFRI(2012),996.8963296340445,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_KCl_T423K.txt,,rho,423.0,9.0,0.0,3.15,3.15,0.0,0.0,0.0,1046.73,0.5,T,fit-eligible,KCl,3.15,ALGHAFRI(2012),1047.1763694285726,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_KCl_T423K.txt,,rho,423.0,99.0,0.0,3.15,3.15,0.0,0.0,0.0,1050.87,0.5,T,fit-eligible,KCl,3.15,ALGHAFRI(2012),1055.175892228742,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_KCl_T423K.txt,,rho,423.0,199.0,0.0,3.15,3.15,0.0,0.0,0.0,1055.23,0.5,T,fit-eligible,KCl,3.15,ALGHAFRI(2012),1063.5731629125164,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_KCl_T423K.txt,,rho,423.0,299.0,0.0,3.15,3.15,0.0,0.0,0.0,1059.51,0.5,T,fit-eligible,KCl,3.15,ALGHAFRI(2012),1071.5085835509974,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_KCl_T423K.txt,,rho,423.0,399.0,0.0,3.15,3.15,0.0,0.0,0.0,1063.66,0.5,T,fit-eligible,KCl,3.15,ALGHAFRI(2012),1079.030082471512,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_KCl_T423K.txt,,rho,423.0,499.0,0.0,3.15,3.15,0.0,0.0,0.0,1067.79,0.5,T,fit-eligible,KCl,3.15,ALGHAFRI(2012),1086.1782362528907,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_KCl_T423K.txt,,rho,423.0,599.0,0.0,3.15,3.15,0.0,0.0,0.0,1071.77,0.5,T,fit-eligible,KCl,3.15,ALGHAFRI(2012),1092.9877361274118,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_KCl_T423K.txt,,rho,423.0,684.0,0.0,3.15,3.15,0.0,0.0,0.0,1075.0,0.5,T,fit-eligible,KCl,3.15,ALGHAFRI(2012),1098.5319946817738,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_KCl_T423K.txt,,rho,423.0,9.0,0.0,4.49,4.49,0.0,0.0,0.0,1091.46,0.5,T,fit-eligible,KCl,4.49,ALGHAFRI(2012),1107.8749190395001,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_KCl_T423K.txt,,rho,423.0,99.0,0.0,4.49,4.49,0.0,0.0,0.0,1095.41,0.5,T,fit-eligible,KCl,4.49,ALGHAFRI(2012),1116.5198057332755,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_KCl_T423K.txt,,rho,423.0,199.0,0.0,4.49,4.49,0.0,0.0,0.0,1099.54,0.5,T,fit-eligible,KCl,4.49,ALGHAFRI(2012),1125.6179798570104,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_KCl_T423K.txt,,rho,423.0,299.0,0.0,4.49,4.49,0.0,0.0,0.0,1103.53,0.5,T,fit-eligible,KCl,4.49,ALGHAFRI(2012),1134.2365098975133,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_KCl_T423K.txt,,rho,423.0,399.0,0.0,4.49,4.49,0.0,0.0,0.0,1107.49,0.5,T,fit-eligible,KCl,4.49,ALGHAFRI(2012),1142.4230375698332,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_KCl_T423K.txt,,rho,423.0,499.0,0.0,4.49,4.49,0.0,0.0,0.0,1111.34,0.5,T,fit-eligible,KCl,4.49,ALGHAFRI(2012),1150.2181879527552,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_KCl_T423K.txt,,rho,423.0,599.0,0.0,4.49,4.49,0.0,0.0,0.0,1115.08,0.5,T,fit-eligible,KCl,4.49,ALGHAFRI(2012),1157.6569269875733,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_KCl_T423K.txt,,rho,423.0,684.0,0.0,4.49,4.49,0.0,0.0,0.0,1118.18,0.5,T,fit-eligible,KCl,4.49,ALGHAFRI(2012),1163.7223852636173,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_KCl_T448K.txt,,rho,448.0,9.0,0.0,1.06,1.06,0.0,0.0,0.0,942.89,0.5,T,fit-eligible,KCl,1.06,ALGHAFRI(2012),930.8809983744401,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_KCl_T448K.txt,,rho,448.0,99.0,0.0,1.06,1.06,0.0,0.0,0.0,948.08,0.5,T,fit-eligible,KCl,1.06,ALGHAFRI(2012),938.5072103833897,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_KCl_T448K.txt,,rho,448.0,199.0,0.0,1.06,1.06,0.0,0.0,0.0,953.62,0.5,T,fit-eligible,KCl,1.06,ALGHAFRI(2012),946.4411552264365,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_KCl_T448K.txt,,rho,448.0,299.0,0.0,1.06,1.06,0.0,0.0,0.0,958.88,0.5,T,fit-eligible,KCl,1.06,ALGHAFRI(2012),953.8774099387109,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_KCl_T448K.txt,,rho,448.0,399.0,0.0,1.06,1.06,0.0,0.0,0.0,963.97,0.5,T,fit-eligible,KCl,1.06,ALGHAFRI(2012),960.875396211188,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_KCl_T448K.txt,,rho,448.0,499.0,0.0,1.06,1.06,0.0,0.0,0.0,968.88,0.5,T,fit-eligible,KCl,1.06,ALGHAFRI(2012),967.4841079141901,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_KCl_T448K.txt,,rho,448.0,599.0,0.0,1.06,1.06,0.0,0.0,0.0,973.66,0.5,T,fit-eligible,KCl,1.06,ALGHAFRI(2012),973.7444597043185,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_KCl_T448K.txt,,rho,448.0,684.0,0.0,1.06,1.06,0.0,0.0,0.0,977.57,0.5,T,fit-eligible,KCl,1.06,ALGHAFRI(2012),978.8178323107844,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_KCl_T448K.txt,,rho,448.0,9.0,0.0,3.15,3.15,0.0,0.0,0.0,1025.62,0.5,T,fit-eligible,KCl,3.15,ALGHAFRI(2012),1027.289659338006,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_KCl_T448K.txt,,rho,448.0,99.0,0.0,3.15,3.15,0.0,0.0,0.0,1030.11,0.5,T,fit-eligible,KCl,3.15,ALGHAFRI(2012),1036.2788577907334,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_KCl_T448K.txt,,rho,448.0,199.0,0.0,3.15,3.15,0.0,0.0,0.0,1034.96,0.5,T,fit-eligible,KCl,3.15,ALGHAFRI(2012),1045.6761701536261,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_KCl_T448K.txt,,rho,448.0,299.0,0.0,3.15,3.15,0.0,0.0,0.0,1039.57,0.5,T,fit-eligible,KCl,3.15,ALGHAFRI(2012),1054.5231298634144,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_KCl_T448K.txt,,rho,448.0,399.0,0.0,3.15,3.15,0.0,0.0,0.0,1044.09,0.5,T,fit-eligible,KCl,3.15,ALGHAFRI(2012),1062.8809996788223,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_KCl_T448K.txt,,rho,448.0,499.0,0.0,3.15,3.15,0.0,0.0,0.0,1048.45,0.5,T,fit-eligible,KCl,3.15,ALGHAFRI(2012),1070.8009698569274,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_KCl_T448K.txt,,rho,448.0,599.0,0.0,3.15,3.15,0.0,0.0,0.0,1052.77,0.5,T,fit-eligible,KCl,3.15,ALGHAFRI(2012),1078.3263082825838,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_KCl_T448K.txt,,rho,448.0,684.0,0.0,3.15,3.15,0.0,0.0,0.0,1056.27,0.5,T,fit-eligible,KCl,3.15,ALGHAFRI(2012),1084.4403010344445,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_KCl_T448K.txt,,rho,448.0,9.0,0.0,4.49,4.49,0.0,0.0,0.0,1071.39,0.5,T,fit-eligible,KCl,4.49,ALGHAFRI(2012),1091.9703287334867,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_KCl_T448K.txt,,rho,448.0,99.0,0.0,4.49,4.49,0.0,0.0,0.0,1075.5,0.5,T,fit-eligible,KCl,4.49,ALGHAFRI(2012),1101.5638434335824,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_KCl_T448K.txt,,rho,448.0,199.0,0.0,4.49,4.49,0.0,0.0,0.0,1080.06,0.5,T,fit-eligible,KCl,4.49,ALGHAFRI(2012),1111.6319841901986,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_KCl_T448K.txt,,rho,448.0,299.0,0.0,4.49,4.49,0.0,0.0,0.0,1084.38,0.5,T,fit-eligible,KCl,4.49,ALGHAFRI(2012),1121.144667717656,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_KCl_T448K.txt,,rho,448.0,399.0,0.0,4.49,4.49,0.0,0.0,0.0,1088.62,0.5,T,fit-eligible,KCl,4.49,ALGHAFRI(2012),1130.1600571688518,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_KCl_T448K.txt,,rho,448.0,499.0,0.0,4.49,4.49,0.0,0.0,0.0,1092.74,0.5,T,fit-eligible,KCl,4.49,ALGHAFRI(2012),1138.727296287019,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_KCl_T448K.txt,,rho,448.0,599.0,0.0,4.49,4.49,0.0,0.0,0.0,1096.73,0.5,T,fit-eligible,KCl,4.49,ALGHAFRI(2012),1146.8883202176644,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_KCl_T448K.txt,,rho,448.0,684.0,0.0,4.49,4.49,0.0,0.0,0.0,1100.1,0.5,T,fit-eligible,KCl,4.49,ALGHAFRI(2012),1153.5329169304118,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_KCl_T473K.txt,,rho,473.0,99.0,0.0,1.06,1.06,0.0,0.0,0.0,923.68,0.5,T,fit-eligible,KCl,1.06,ALGHAFRI(2012),913.6519812320646,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_KCl_T473K.txt,,rho,473.0,199.0,0.0,1.06,1.06,0.0,0.0,0.0,929.93,0.5,T,fit-eligible,KCl,1.06,ALGHAFRI(2012),922.7701269049951,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_KCl_T473K.txt,,rho,473.0,299.0,0.0,1.06,1.06,0.0,0.0,0.0,935.86,0.5,T,fit-eligible,KCl,1.06,ALGHAFRI(2012),931.2544473032049,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_KCl_T473K.txt,,rho,473.0,399.0,0.0,1.06,1.06,0.0,0.0,0.0,941.62,0.5,T,fit-eligible,KCl,1.06,ALGHAFRI(2012),939.1892961587998,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_KCl_T473K.txt,,rho,473.0,499.0,0.0,1.06,1.06,0.0,0.0,0.0,947.07,0.5,T,fit-eligible,KCl,1.06,ALGHAFRI(2012),946.6425906711926,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_KCl_T473K.txt,,rho,473.0,599.0,0.0,1.06,1.06,0.0,0.0,0.0,952.36,0.5,T,fit-eligible,KCl,1.06,ALGHAFRI(2012),953.669919996139,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_KCl_T473K.txt,,rho,473.0,684.0,0.0,1.06,1.06,0.0,0.0,0.0,956.79,0.5,T,fit-eligible,KCl,1.06,ALGHAFRI(2012),959.3429170579939,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_KCl_T473K.txt,,rho,473.0,99.0,0.0,3.15,3.15,0.0,0.0,0.0,1007.94,0.5,T,fit-eligible,KCl,3.15,ALGHAFRI(2012),1015.1813063744816,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_KCl_T473K.txt,,rho,473.0,199.0,0.0,3.15,3.15,0.0,0.0,0.0,1013.25,0.5,T,fit-eligible,KCl,3.15,ALGHAFRI(2012),1025.7401650054094,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_KCl_T473K.txt,,rho,473.0,299.0,0.0,3.15,3.15,0.0,0.0,0.0,1018.38,0.5,T,fit-eligible,KCl,3.15,ALGHAFRI(2012),1035.6368972926125,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_KCl_T473K.txt,,rho,473.0,399.0,0.0,3.15,3.15,0.0,0.0,0.0,1023.39,0.5,T,fit-eligible,KCl,3.15,ALGHAFRI(2012),1044.9509180008295,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_KCl_T473K.txt,,rho,473.0,499.0,0.0,3.15,3.15,0.0,0.0,0.0,1028.19,0.5,T,fit-eligible,KCl,3.15,ALGHAFRI(2012),1053.7476074442452,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_KCl_T473K.txt,,rho,473.0,599.0,0.0,3.15,3.15,0.0,0.0,0.0,1032.84,0.5,T,fit-eligible,KCl,3.15,ALGHAFRI(2012),1062.0815099954036,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_KCl_T473K.txt,,rho,473.0,684.0,0.0,3.15,3.15,0.0,0.0,0.0,1036.57,0.5,T,fit-eligible,KCl,3.15,ALGHAFRI(2012),1068.836050886272,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_KCl_T473K.txt,,rho,473.0,99.0,0.0,4.49,4.49,0.0,0.0,0.0,1054.54,0.5,T,fit-eligible,KCl,4.49,ALGHAFRI(2012),1084.7162767305695,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_KCl_T473K.txt,,rho,473.0,199.0,0.0,4.49,4.49,0.0,0.0,0.0,1059.47,0.5,T,fit-eligible,KCl,4.49,ALGHAFRI(2012),1095.8711410535932,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_KCl_T473K.txt,,rho,473.0,299.0,0.0,4.49,4.49,0.0,0.0,0.0,1064.17,0.5,T,fit-eligible,KCl,4.49,ALGHAFRI(2012),1106.3803210152444,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_KCl_T473K.txt,,rho,473.0,399.0,0.0,4.49,4.49,0.0,0.0,0.0,1068.85,0.5,T,fit-eligible,KCl,4.49,ALGHAFRI(2012),1116.3152154667696,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_KCl_T473K.txt,,rho,473.0,499.0,0.0,4.49,4.49,0.0,0.0,0.0,1073.32,0.5,T,fit-eligible,KCl,4.49,ALGHAFRI(2012),1125.735541642406,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_KCl_T473K.txt,,rho,473.0,599.0,0.0,4.49,4.49,0.0,0.0,0.0,1077.68,0.5,T,fit-eligible,KCl,4.49,ALGHAFRI(2012),1134.6918104594238,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_KCl_T473K.txt,,rho,473.0,684.0,0.0,4.49,4.49,0.0,0.0,0.0,1081.18,0.5,T,fit-eligible,KCl,4.49,ALGHAFRI(2012),1141.9721865921995,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_CaCl_T283K.txt,,rho,283.0,10.5,0.0,2.0,0.0,1.0,0.0,0.0,1087.02,0.5,T,fit-eligible,CaCl2,1.0,ALGHAFRI(2012),1090.5461373473943,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_CaCl_T283K.txt,,rho,283.0,100.2,0.0,2.0,0.0,1.0,0.0,0.0,1090.65,0.5,T,fit-eligible,CaCl2,1.0,ALGHAFRI(2012),1093.5824177399797,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_CaCl_T283K.txt,,rho,283.0,199.7,0.0,2.0,0.0,1.0,0.0,0.0,1094.63,0.5,T,fit-eligible,CaCl2,1.0,ALGHAFRI(2012),1096.8314325169645,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_CaCl_T283K.txt,,rho,283.0,299.0,0.0,2.0,0.0,1.0,0.0,0.0,1098.56,0.5,T,fit-eligible,CaCl2,1.0,ALGHAFRI(2012),1099.9571376771432,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_CaCl_T283K.txt,,rho,283.0,398.3,0.0,2.0,0.0,1.0,0.0,0.0,1102.39,0.5,T,fit-eligible,CaCl2,1.0,ALGHAFRI(2012),1102.9736456340693,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_CaCl_T283K.txt,,rho,283.0,497.6,0.0,2.0,0.0,1.0,0.0,0.0,1106.11,0.5,T,fit-eligible,CaCl2,1.0,ALGHAFRI(2012),1105.887713072363,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_CaCl_T283K.txt,,rho,283.0,596.8,0.0,2.0,0.0,1.0,0.0,0.0,1109.84,0.5,T,fit-eligible,CaCl2,1.0,ALGHAFRI(2012),1108.7026922582222,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_CaCl_T283K.txt,,rho,283.0,681.2,0.0,2.0,0.0,1.0,0.0,0.0,1113.04,0.5,T,fit-eligible,CaCl2,1.0,ALGHAFRI(2012),1111.0262229180462,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_CaCl_T298K.txt,,rho,298.0,10.5,0.0,2.0,0.0,1.0,0.0,0.0,1082.37,0.5,T,fit-eligible,CaCl2,1.0,ALGHAFRI(2012),1081.421290477355,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_CaCl_T298K.txt,,rho,298.0,100.2,0.0,2.0,0.0,1.0,0.0,0.0,1085.93,0.5,T,fit-eligible,CaCl2,1.0,ALGHAFRI(2012),1084.579187789783,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_CaCl_T298K.txt,,rho,298.0,199.7,0.0,2.0,0.0,1.0,0.0,0.0,1089.7,0.5,T,fit-eligible,CaCl2,1.0,ALGHAFRI(2012),1087.9568152788565,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_CaCl_T298K.txt,,rho,298.0,299.0,0.0,2.0,0.0,1.0,0.0,0.0,1093.48,0.5,T,fit-eligible,CaCl2,1.0,ALGHAFRI(2012),1091.2048459395044,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_CaCl_T298K.txt,,rho,298.0,398.3,0.0,2.0,0.0,1.0,0.0,0.0,1097.27,0.5,T,fit-eligible,CaCl2,1.0,ALGHAFRI(2012),1094.3381720830714,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_CaCl_T298K.txt,,rho,298.0,497.6,0.0,2.0,0.0,1.0,0.0,0.0,1100.95,0.5,T,fit-eligible,CaCl2,1.0,ALGHAFRI(2012),1097.3640134612638,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_CaCl_T298K.txt,,rho,298.0,596.8,0.0,2.0,0.0,1.0,0.0,0.0,1104.52,0.5,T,fit-eligible,CaCl2,1.0,ALGHAFRI(2012),1100.2860130476595,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_CaCl_T298K.txt,,rho,298.0,681.2,0.0,2.0,0.0,1.0,0.0,0.0,1107.46,0.5,T,fit-eligible,CaCl2,1.0,ALGHAFRI(2012),1102.697212490185,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_CaCl_T298K.txt,,rho,298.0,10.5,0.0,6.0,0.0,3.0,0.0,0.0,1225.07,0.5,T,fit-eligible,CaCl2,3.0,ALGHAFRI(2012),1213.8641571079247,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_CaCl_T298K.txt,,rho,298.0,100.2,0.0,6.0,0.0,3.0,0.0,0.0,1228.17,0.5,T,fit-eligible,CaCl2,3.0,ALGHAFRI(2012),1216.8729253339936,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_CaCl_T298K.txt,,rho,298.0,199.7,0.0,6.0,0.0,3.0,0.0,0.0,1231.3,0.5,T,fit-eligible,CaCl2,3.0,ALGHAFRI(2012),1220.1082036478879,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_CaCl_T298K.txt,,rho,298.0,299.0,0.0,6.0,0.0,3.0,0.0,0.0,1234.6,0.5,T,fit-eligible,CaCl2,3.0,ALGHAFRI(2012),1223.235689744498,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_CaCl_T298K.txt,,rho,298.0,398.3,0.0,6.0,0.0,3.0,0.0,0.0,1237.81,0.5,T,fit-eligible,CaCl2,3.0,ALGHAFRI(2012),1226.2675680874636,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_CaCl_T298K.txt,,rho,298.0,497.6,0.0,6.0,0.0,3.0,0.0,0.0,1240.96,0.5,T,fit-eligible,CaCl2,3.0,ALGHAFRI(2012),1229.2089657289387,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_CaCl_T298K.txt,,rho,298.0,596.8,0.0,6.0,0.0,3.0,0.0,0.0,1231.21,0.5,T,fit-eligible,CaCl2,3.0,ALGHAFRI(2012),1232.0617574585979,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_CaCl_T298K.txt,,rho,298.0,681.2,0.0,6.0,0.0,3.0,0.0,0.0,1233.72,0.5,T,fit-eligible,CaCl2,3.0,ALGHAFRI(2012),1234.4248078420812,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_CaCl_T298K.txt,,rho,298.0,10.5,0.0,12.0,0.0,6.0,0.0,0.0,1388.0,0.5,T,fit-eligible,CaCl2,6.0,ALGHAFRI(2012),1383.5390738389497,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_CaCl_T298K.txt,,rho,298.0,100.2,0.0,12.0,0.0,6.0,0.0,0.0,1390.67,0.5,T,fit-eligible,CaCl2,6.0,ALGHAFRI(2012),1386.3508947768994,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_CaCl_T298K.txt,,rho,298.0,199.7,0.0,12.0,0.0,6.0,0.0,0.0,1393.43,0.5,T,fit-eligible,CaCl2,6.0,ALGHAFRI(2012),1389.3896554595856,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_CaCl_T298K.txt,,rho,298.0,299.0,0.0,12.0,0.0,6.0,0.0,0.0,1396.28,0.5,T,fit-eligible,CaCl2,6.0,ALGHAFRI(2012),1392.3419461070798,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_CaCl_T298K.txt,,rho,298.0,398.3,0.0,12.0,0.0,6.0,0.0,0.0,1399.14,0.5,T,fit-eligible,CaCl2,6.0,ALGHAFRI(2012),1395.2176282352423,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_CaCl_T298K.txt,,rho,298.0,497.6,0.0,12.0,0.0,6.0,0.0,0.0,1401.93,0.5,T,fit-eligible,CaCl2,6.0,ALGHAFRI(2012),1398.0201212527968,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_CaCl_T298K.txt,,rho,298.0,596.8,0.0,12.0,0.0,6.0,0.0,0.0,1388.68,0.5,T,fit-eligible,CaCl2,6.0,ALGHAFRI(2012),1400.7499035077162,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_CaCl_T298K.txt,,rho,298.0,681.2,0.0,12.0,0.0,6.0,0.0,0.0,1390.9,0.5,T,fit-eligible,CaCl2,6.0,ALGHAFRI(2012),1403.0196603730076,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_CaCl_T323K.txt,,rho,323.0,10.5,0.0,2.0,0.0,1.0,0.0,0.0,1072.02,0.5,T,fit-eligible,CaCl2,1.0,ALGHAFRI(2012),1065.9649520887156,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_CaCl_T323K.txt,,rho,323.0,100.2,0.0,2.0,0.0,1.0,0.0,0.0,1075.48,0.5,T,fit-eligible,CaCl2,1.0,ALGHAFRI(2012),1069.3433648431132,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_CaCl_T323K.txt,,rho,323.0,199.7,0.0,2.0,0.0,1.0,0.0,0.0,1079.27,0.5,T,fit-eligible,CaCl2,1.0,ALGHAFRI(2012),1072.9534600572863,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_CaCl_T323K.txt,,rho,323.0,299.0,0.0,2.0,0.0,1.0,0.0,0.0,1082.99,0.5,T,fit-eligible,CaCl2,1.0,ALGHAFRI(2012),1076.4219099029374,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_CaCl_T323K.txt,,rho,323.0,398.3,0.0,2.0,0.0,1.0,0.0,0.0,1086.62,0.5,T,fit-eligible,CaCl2,1.0,ALGHAFRI(2012),1079.765126853277,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_CaCl_T323K.txt,,rho,323.0,497.6,0.0,2.0,0.0,1.0,0.0,0.0,1090.1,0.5,T,fit-eligible,CaCl2,1.0,ALGHAFRI(2012),1082.991230080398,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_CaCl_T323K.txt,,rho,323.0,596.8,0.0,2.0,0.0,1.0,0.0,0.0,1093.62,0.5,T,fit-eligible,CaCl2,1.0,ALGHAFRI(2012),1086.1044796702517,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_CaCl_T323K.txt,,rho,323.0,681.2,0.0,2.0,0.0,1.0,0.0,0.0,1096.56,0.5,T,fit-eligible,CaCl2,1.0,ALGHAFRI(2012),1088.6719895212304,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_CaCl_T323K.txt,,rho,323.0,10.5,0.0,6.0,0.0,3.0,0.0,0.0,1212.47,0.5,T,fit-eligible,CaCl2,3.0,ALGHAFRI(2012),1200.7972063355155,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_CaCl_T323K.txt,,rho,323.0,100.2,0.0,6.0,0.0,3.0,0.0,0.0,1215.47,0.5,T,fit-eligible,CaCl2,3.0,ALGHAFRI(2012),1203.9080423069113,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_CaCl_T323K.txt,,rho,323.0,199.7,0.0,6.0,0.0,3.0,0.0,0.0,1218.73,0.5,T,fit-eligible,CaCl2,3.0,ALGHAFRI(2012),1207.2535101664896,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_CaCl_T323K.txt,,rho,323.0,299.0,0.0,6.0,0.0,3.0,0.0,0.0,1221.98,0.5,T,fit-eligible,CaCl2,3.0,ALGHAFRI(2012),1210.4879654081874,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_CaCl_T323K.txt,,rho,323.0,398.3,0.0,6.0,0.0,3.0,0.0,0.0,1225.08,0.5,T,fit-eligible,CaCl2,3.0,ALGHAFRI(2012),1213.6240051693508,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_CaCl_T323K.txt,,rho,323.0,497.6,0.0,6.0,0.0,3.0,0.0,0.0,1228.11,0.5,T,fit-eligible,CaCl2,3.0,ALGHAFRI(2012),1216.6669065187,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_CaCl_T323K.txt,,rho,323.0,596.8,0.0,6.0,0.0,3.0,0.0,0.0,1217.8,0.5,T,fit-eligible,CaCl2,3.0,ALGHAFRI(2012),1219.6186041989858,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_CaCl_T323K.txt,,rho,323.0,681.2,0.0,6.0,0.0,3.0,0.0,0.0,1220.39,0.5,T,fit-eligible,CaCl2,3.0,ALGHAFRI(2012),1222.0639287213369,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_CaCl_T323K.txt,,rho,323.0,10.5,0.0,12.0,0.0,6.0,0.0,0.0,1372.06,0.5,T,fit-eligible,CaCl2,6.0,ALGHAFRI(2012),1372.8971225916073,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_CaCl_T323K.txt,,rho,323.0,100.2,0.0,12.0,0.0,6.0,0.0,0.0,1374.67,0.5,T,fit-eligible,CaCl2,6.0,ALGHAFRI(2012),1375.722578379633,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_CaCl_T323K.txt,,rho,323.0,199.7,0.0,12.0,0.0,6.0,0.0,0.0,1377.58,0.5,T,fit-eligible,CaCl2,6.0,ALGHAFRI(2012),1378.7782385110156,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_CaCl_T323K.txt,,rho,323.0,299.0,0.0,12.0,0.0,6.0,0.0,0.0,1380.48,0.5,T,fit-eligible,CaCl2,6.0,ALGHAFRI(2012),1381.749091461917,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_CaCl_T323K.txt,,rho,323.0,398.3,0.0,12.0,0.0,6.0,0.0,0.0,1383.27,0.5,T,fit-eligible,CaCl2,6.0,ALGHAFRI(2012),1384.6448754168807,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_CaCl_T323K.txt,,rho,323.0,497.6,0.0,12.0,0.0,6.0,0.0,0.0,1385.94,0.5,T,fit-eligible,CaCl2,6.0,ALGHAFRI(2012),1387.4688640540542,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_CaCl_T323K.txt,,rho,323.0,596.8,0.0,12.0,0.0,6.0,0.0,0.0,1373.09,0.5,T,fit-eligible,CaCl2,6.0,ALGHAFRI(2012),1390.221384449331,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_CaCl_T323K.txt,,rho,323.0,681.2,0.0,12.0,0.0,6.0,0.0,0.0,1375.4,0.5,T,fit-eligible,CaCl2,6.0,ALGHAFRI(2012),1392.5113960680148,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_CaCl_T348K.txt,,rho,348.0,10.5,0.0,2.0,0.0,1.0,0.0,0.0,1058.99,0.5,T,fit-eligible,CaCl2,1.0,ALGHAFRI(2012),1050.054537579328,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_CaCl_T348K.txt,,rho,348.0,100.2,0.0,2.0,0.0,1.0,0.0,0.0,1062.51,0.5,T,fit-eligible,CaCl2,1.0,ALGHAFRI(2012),1053.681027361409,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_CaCl_T348K.txt,,rho,348.0,199.7,0.0,2.0,0.0,1.0,0.0,0.0,1066.31,0.5,T,fit-eligible,CaCl2,1.0,ALGHAFRI(2012),1057.5515837844728,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_CaCl_T348K.txt,,rho,348.0,299.0,0.0,2.0,0.0,1.0,0.0,0.0,1070.05,0.5,T,fit-eligible,CaCl2,1.0,ALGHAFRI(2012),1061.266008144605,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_CaCl_T348K.txt,,rho,348.0,398.3,0.0,2.0,0.0,1.0,0.0,0.0,1073.75,0.5,T,fit-eligible,CaCl2,1.0,ALGHAFRI(2012),1064.8425664713213,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_CaCl_T348K.txt,,rho,348.0,497.6,0.0,2.0,0.0,1.0,0.0,0.0,1077.29,0.5,T,fit-eligible,CaCl2,1.0,ALGHAFRI(2012),1068.2905241703256,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_CaCl_T348K.txt,,rho,348.0,596.8,0.0,2.0,0.0,1.0,0.0,0.0,1080.87,0.5,T,fit-eligible,CaCl2,1.0,ALGHAFRI(2012),1071.6149308548959,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_CaCl_T348K.txt,,rho,348.0,681.2,0.0,2.0,0.0,1.0,0.0,0.0,1083.78,0.5,T,fit-eligible,CaCl2,1.0,ALGHAFRI(2012),1074.3545155045024,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_CaCl_T348K.txt,,rho,348.0,10.5,0.0,6.0,0.0,3.0,0.0,0.0,1198.77,0.5,T,fit-eligible,CaCl2,3.0,ALGHAFRI(2012),1187.5112564813835,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_CaCl_T348K.txt,,rho,348.0,100.2,0.0,6.0,0.0,3.0,0.0,0.0,1201.83,0.5,T,fit-eligible,CaCl2,3.0,ALGHAFRI(2012),1190.7369596288577,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_CaCl_T348K.txt,,rho,348.0,199.7,0.0,6.0,0.0,3.0,0.0,0.0,1205.15,0.5,T,fit-eligible,CaCl2,3.0,ALGHAFRI(2012),1194.20593133293,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_CaCl_T348K.txt,,rho,348.0,299.0,0.0,6.0,0.0,3.0,0.0,0.0,1208.41,0.5,T,fit-eligible,CaCl2,3.0,ALGHAFRI(2012),1197.5598122877743,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_CaCl_T348K.txt,,rho,348.0,398.3,0.0,6.0,0.0,3.0,0.0,0.0,1211.58,0.5,T,fit-eligible,CaCl2,3.0,ALGHAFRI(2012),1200.8116902761149,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_CaCl_T348K.txt,,rho,348.0,497.6,0.0,6.0,0.0,3.0,0.0,0.0,1214.64,0.5,T,fit-eligible,CaCl2,3.0,ALGHAFRI(2012),1203.967069636977,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_CaCl_T348K.txt,,rho,348.0,596.8,0.0,6.0,0.0,3.0,0.0,0.0,1217.8,0.5,T,fit-eligible,CaCl2,3.0,ALGHAFRI(2012),1207.0279755509007,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_CaCl_T348K.txt,,rho,348.0,681.2,0.0,6.0,0.0,3.0,0.0,0.0,1220.39,0.5,T,fit-eligible,CaCl2,3.0,ALGHAFRI(2012),1209.5638704828066,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_CaCl_T348K.txt,,rho,348.0,10.5,0.0,12.0,0.0,6.0,0.0,0.0,1356.18,0.5,T,fit-eligible,CaCl2,6.0,ALGHAFRI(2012),1362.2904821169468,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_CaCl_T348K.txt,,rho,348.0,100.2,0.0,12.0,0.0,6.0,0.0,0.0,1358.9,0.5,T,fit-eligible,CaCl2,6.0,ALGHAFRI(2012),1365.1364289923422,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_CaCl_T348K.txt,,rho,348.0,199.7,0.0,12.0,0.0,6.0,0.0,0.0,1361.82,0.5,T,fit-eligible,CaCl2,6.0,ALGHAFRI(2012),1368.2161078992826,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_CaCl_T348K.txt,,rho,348.0,299.0,0.0,12.0,0.0,6.0,0.0,0.0,1364.67,0.5,T,fit-eligible,CaCl2,6.0,ALGHAFRI(2012),1371.212157128606,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_CaCl_T348K.txt,,rho,348.0,398.3,0.0,12.0,0.0,6.0,0.0,0.0,1367.55,0.5,T,fit-eligible,CaCl2,6.0,ALGHAFRI(2012),1374.1342288403762,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_CaCl_T348K.txt,,rho,348.0,497.6,0.0,12.0,0.0,6.0,0.0,0.0,1370.29,0.5,T,fit-eligible,CaCl2,6.0,ALGHAFRI(2012),1376.9855024215144,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_CaCl_T348K.txt,,rho,348.0,596.8,0.0,12.0,0.0,6.0,0.0,0.0,1373.09,0.5,T,fit-eligible,CaCl2,6.0,ALGHAFRI(2012),1379.766169368799,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_CaCl_T348K.txt,,rho,348.0,681.2,0.0,12.0,0.0,6.0,0.0,0.0,1375.4,0.5,T,fit-eligible,CaCl2,6.0,ALGHAFRI(2012),1382.0807586768333,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_CaCl_T373K.txt,,rho,373.0,10.5,0.0,2.0,0.0,1.0,0.0,0.0,1043.73,0.5,T,fit-eligible,CaCl2,1.0,ALGHAFRI(2012),1033.5485765092512,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_CaCl_T373K.txt,,rho,373.0,100.2,0.0,2.0,0.0,1.0,0.0,0.0,1047.42,0.5,T,fit-eligible,CaCl2,1.0,ALGHAFRI(2012),1037.4568498193948,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_CaCl_T373K.txt,,rho,373.0,199.7,0.0,2.0,0.0,1.0,0.0,0.0,1051.39,0.5,T,fit-eligible,CaCl2,1.0,ALGHAFRI(2012),1041.6219961905265,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_CaCl_T373K.txt,,rho,373.0,299.0,0.0,2.0,0.0,1.0,0.0,0.0,1055.27,0.5,T,fit-eligible,CaCl2,1.0,ALGHAFRI(2012),1045.6134560683672,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_CaCl_T373K.txt,,rho,373.0,398.3,0.0,2.0,0.0,1.0,0.0,0.0,1059.05,0.5,T,fit-eligible,CaCl2,1.0,ALGHAFRI(2012),1049.4517941110282,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_CaCl_T373K.txt,,rho,373.0,497.6,0.0,2.0,0.0,1.0,0.0,0.0,1062.77,0.5,T,fit-eligible,CaCl2,1.0,ALGHAFRI(2012),1053.1477260130246,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_CaCl_T373K.txt,,rho,373.0,596.8,0.0,2.0,0.0,1.0,0.0,0.0,1066.34,0.5,T,fit-eligible,CaCl2,1.0,ALGHAFRI(2012),1056.707337458899,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_CaCl_T373K.txt,,rho,373.0,681.2,0.0,2.0,0.0,1.0,0.0,0.0,1069.39,0.5,T,fit-eligible,CaCl2,1.0,ALGHAFRI(2012),1059.638007569238,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_CaCl_T373K.txt,,rho,373.0,10.5,0.0,6.0,0.0,3.0,0.0,0.0,1184.12,0.5,T,fit-eligible,CaCl2,3.0,ALGHAFRI(2012),1173.923826820492,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_CaCl_T373K.txt,,rho,373.0,100.2,0.0,6.0,0.0,3.0,0.0,0.0,1187.2,0.5,T,fit-eligible,CaCl2,3.0,ALGHAFRI(2012),1177.2781862703962,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_CaCl_T373K.txt,,rho,373.0,199.7,0.0,6.0,0.0,3.0,0.0,0.0,1190.58,0.5,T,fit-eligible,CaCl2,3.0,ALGHAFRI(2012),1180.8850455569388,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_CaCl_T373K.txt,,rho,373.0,299.0,0.0,6.0,0.0,3.0,0.0,0.0,1193.94,0.5,T,fit-eligible,CaCl2,3.0,ALGHAFRI(2012),1184.3718329144313,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_CaCl_T373K.txt,,rho,373.0,398.3,0.0,6.0,0.0,3.0,0.0,0.0,1197.14,0.5,T,fit-eligible,CaCl2,3.0,ALGHAFRI(2012),1187.7522244197394,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_CaCl_T373K.txt,,rho,373.0,497.6,0.0,6.0,0.0,3.0,0.0,0.0,1200.38,0.5,T,fit-eligible,CaCl2,3.0,ALGHAFRI(2012),1191.0320215212776,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_CaCl_T373K.txt,,rho,373.0,596.8,0.0,6.0,0.0,3.0,0.0,0.0,1203.46,0.5,T,fit-eligible,CaCl2,3.0,ALGHAFRI(2012),1194.2133911773544,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_CaCl_T373K.txt,,rho,373.0,681.2,0.0,6.0,0.0,3.0,0.0,0.0,1206.1,0.5,T,fit-eligible,CaCl2,3.0,ALGHAFRI(2012),1196.8489391987546,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_CaCl_T373K.txt,,rho,373.0,10.5,0.0,12.0,0.0,6.0,0.0,0.0,1340.35,0.5,T,fit-eligible,CaCl2,6.0,ALGHAFRI(2012),1351.6689885274257,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_CaCl_T373K.txt,,rho,373.0,100.2,0.0,12.0,0.0,6.0,0.0,0.0,1343.09,0.5,T,fit-eligible,CaCl2,6.0,ALGHAFRI(2012),1354.5416569705922,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_CaCl_T373K.txt,,rho,373.0,199.7,0.0,12.0,0.0,6.0,0.0,0.0,1346.07,0.5,T,fit-eligible,CaCl2,6.0,ALGHAFRI(2012),1357.6518712076602,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_CaCl_T373K.txt,,rho,373.0,299.0,0.0,12.0,0.0,6.0,0.0,0.0,1349.03,0.5,T,fit-eligible,CaCl2,6.0,ALGHAFRI(2012),1360.6792161914534,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_CaCl_T373K.txt,,rho,373.0,398.3,0.0,12.0,0.0,6.0,0.0,0.0,1351.92,0.5,T,fit-eligible,CaCl2,6.0,ALGHAFRI(2012),1363.633321432788,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_CaCl_T373K.txt,,rho,373.0,497.6,0.0,12.0,0.0,6.0,0.0,0.0,1354.76,0.5,T,fit-eligible,CaCl2,6.0,ALGHAFRI(2012),1366.5172720216688,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_CaCl_T373K.txt,,rho,373.0,596.8,0.0,12.0,0.0,6.0,0.0,0.0,1357.57,0.5,T,fit-eligible,CaCl2,6.0,ALGHAFRI(2012),1369.3311579268257,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_CaCl_T373K.txt,,rho,373.0,681.2,0.0,12.0,0.0,6.0,0.0,0.0,1359.88,0.5,T,fit-eligible,CaCl2,6.0,ALGHAFRI(2012),1371.6744128315513,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_CaCl_T398K.txt,,rho,398.0,10.5,0.0,2.0,0.0,1.0,0.0,0.0,1026.22,0.5,T,fit-eligible,CaCl2,1.0,ALGHAFRI(2012),1016.3243890118814,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_CaCl_T398K.txt,,rho,398.0,100.2,0.0,2.0,0.0,1.0,0.0,0.0,1030.11,0.5,T,fit-eligible,CaCl2,1.0,ALGHAFRI(2012),1020.5547210723297,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_CaCl_T398K.txt,,rho,398.0,199.7,0.0,2.0,0.0,1.0,0.0,0.0,1034.38,0.5,T,fit-eligible,CaCl2,1.0,ALGHAFRI(2012),1025.0550242473726,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_CaCl_T398K.txt,,rho,398.0,299.0,0.0,2.0,0.0,1.0,0.0,0.0,1038.38,0.5,T,fit-eligible,CaCl2,1.0,ALGHAFRI(2012),1029.3602689184193,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_CaCl_T398K.txt,,rho,398.0,398.3,0.0,2.0,0.0,1.0,0.0,0.0,1042.42,0.5,T,fit-eligible,CaCl2,1.0,ALGHAFRI(2012),1033.4938850941724,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_CaCl_T398K.txt,,rho,398.0,497.6,0.0,2.0,0.0,1.0,0.0,0.0,1046.36,0.5,T,fit-eligible,CaCl2,1.0,ALGHAFRI(2012),1037.4684466391843,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_CaCl_T398K.txt,,rho,398.0,596.8,0.0,2.0,0.0,1.0,0.0,0.0,1050.19,0.5,T,fit-eligible,CaCl2,1.0,ALGHAFRI(2012),1041.291385823066,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_CaCl_T398K.txt,,rho,398.0,681.2,0.0,2.0,0.0,1.0,0.0,0.0,1053.29,0.5,T,fit-eligible,CaCl2,1.0,ALGHAFRI(2012),1044.4353217962587,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_CaCl_T398K.txt,,rho,398.0,10.5,0.0,6.0,0.0,3.0,0.0,0.0,1167.99,0.5,T,fit-eligible,CaCl2,3.0,ALGHAFRI(2012),1159.9808558757475,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_CaCl_T398K.txt,,rho,398.0,100.2,0.0,6.0,0.0,3.0,0.0,0.0,1171.26,0.5,T,fit-eligible,CaCl2,3.0,ALGHAFRI(2012),1163.4781529272218,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_CaCl_T398K.txt,,rho,398.0,199.7,0.0,6.0,0.0,3.0,0.0,0.0,1174.82,0.5,T,fit-eligible,CaCl2,3.0,ALGHAFRI(2012),1167.2378201433391,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_CaCl_T398K.txt,,rho,398.0,299.0,0.0,6.0,0.0,3.0,0.0,0.0,1178.23,0.5,T,fit-eligible,CaCl2,3.0,ALGHAFRI(2012),1170.8714955395653,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_CaCl_T398K.txt,,rho,398.0,398.3,0.0,6.0,0.0,3.0,0.0,0.0,1181.65,0.5,T,fit-eligible,CaCl2,3.0,ALGHAFRI(2012),1174.3935819107421,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_CaCl_T398K.txt,,rho,398.0,497.6,0.0,6.0,0.0,3.0,0.0,0.0,1184.96,0.5,T,fit-eligible,CaCl2,3.0,ALGHAFRI(2012),1177.8102212871888,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_CaCl_T398K.txt,,rho,398.0,596.8,0.0,6.0,0.0,3.0,0.0,0.0,1188.2,0.5,T,fit-eligible,CaCl2,3.0,ALGHAFRI(2012),1181.1237785470898,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_CaCl_T398K.txt,,rho,398.0,681.2,0.0,6.0,0.0,3.0,0.0,0.0,1190.88,0.5,T,fit-eligible,CaCl2,3.0,ALGHAFRI(2012),1183.8684557639165,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_CaCl_T398K.txt,,rho,398.0,10.5,0.0,12.0,0.0,6.0,0.0,0.0,1324.03,0.5,T,fit-eligible,CaCl2,6.0,ALGHAFRI(2012),1341.0088717680271,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_CaCl_T398K.txt,,rho,398.0,100.2,0.0,12.0,0.0,6.0,0.0,0.0,1326.81,0.5,T,fit-eligible,CaCl2,6.0,ALGHAFRI(2012),1343.913644389291,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_CaCl_T398K.txt,,rho,398.0,199.7,0.0,12.0,0.0,6.0,0.0,0.0,1329.91,0.5,T,fit-eligible,CaCl2,6.0,ALGHAFRI(2012),1347.0600191387637,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_CaCl_T398K.txt,,rho,398.0,299.0,0.0,12.0,0.0,6.0,0.0,0.0,1332.86,0.5,T,fit-eligible,CaCl2,6.0,ALGHAFRI(2012),1350.1239688617934,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_CaCl_T398K.txt,,rho,398.0,398.3,0.0,12.0,0.0,6.0,0.0,0.0,1335.87,0.5,T,fit-eligible,CaCl2,6.0,ALGHAFRI(2012),1353.115113741194,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_CaCl_T398K.txt,,rho,398.0,497.6,0.0,12.0,0.0,6.0,0.0,0.0,1338.78,0.5,T,fit-eligible,CaCl2,6.0,ALGHAFRI(2012),1356.036481939756,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_CaCl_T398K.txt,,rho,398.0,596.8,0.0,12.0,0.0,6.0,0.0,0.0,1341.67,0.5,T,fit-eligible,CaCl2,6.0,ALGHAFRI(2012),1358.8880588638392,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_CaCl_T398K.txt,,rho,398.0,681.2,0.0,12.0,0.0,6.0,0.0,0.0,1344.0,0.5,T,fit-eligible,CaCl2,6.0,ALGHAFRI(2012),1361.2635973962138,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_CaCl_T423K.txt,,rho,423.0,10.5,0.0,2.0,0.0,1.0,0.0,0.0,1006.8,0.5,T,fit-eligible,CaCl2,1.0,ALGHAFRI(2012),998.2720375062161,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_CaCl_T423K.txt,,rho,423.0,100.2,0.0,2.0,0.0,1.0,0.0,0.0,1011.09,0.5,T,fit-eligible,CaCl2,1.0,ALGHAFRI(2012),1002.8720089232351,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_CaCl_T423K.txt,,rho,423.0,199.7,0.0,2.0,0.0,1.0,0.0,0.0,1015.62,0.5,T,fit-eligible,CaCl2,1.0,ALGHAFRI(2012),1007.7550778005414,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_CaCl_T423K.txt,,rho,423.0,299.0,0.0,2.0,0.0,1.0,0.0,0.0,1020.0,0.5,T,fit-eligible,CaCl2,1.0,ALGHAFRI(2012),1012.4169637527988,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_CaCl_T423K.txt,,rho,423.0,398.3,0.0,2.0,0.0,1.0,0.0,0.0,1024.3,0.5,T,fit-eligible,CaCl2,1.0,ALGHAFRI(2012),1016.8847011423675,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_CaCl_T423K.txt,,rho,423.0,497.6,0.0,2.0,0.0,1.0,0.0,0.0,1028.53,0.5,T,fit-eligible,CaCl2,1.0,ALGHAFRI(2012),1021.1732637679233,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_CaCl_T423K.txt,,rho,423.0,596.8,0.0,2.0,0.0,1.0,0.0,0.0,1032.62,0.5,T,fit-eligible,CaCl2,1.0,ALGHAFRI(2012),1025.2918310526456,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_CaCl_T423K.txt,,rho,423.0,681.2,0.0,2.0,0.0,1.0,0.0,0.0,1036.0,0.5,T,fit-eligible,CaCl2,1.0,ALGHAFRI(2012),1028.6744040326396,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_CaCl_T423K.txt,,rho,423.0,10.5,0.0,6.0,0.0,3.0,0.0,0.0,1150.79,0.5,T,fit-eligible,CaCl2,3.0,ALGHAFRI(2012),1145.6503596694095,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_CaCl_T423K.txt,,rho,423.0,100.2,0.0,6.0,0.0,3.0,0.0,0.0,1154.33,0.5,T,fit-eligible,CaCl2,3.0,ALGHAFRI(2012),1149.304981565166,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_CaCl_T423K.txt,,rho,423.0,199.7,0.0,6.0,0.0,3.0,0.0,0.0,1158.03,0.5,T,fit-eligible,CaCl2,3.0,ALGHAFRI(2012),1153.2324797111319,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_CaCl_T423K.txt,,rho,423.0,299.0,0.0,6.0,0.0,3.0,0.0,0.0,1161.68,0.5,T,fit-eligible,CaCl2,3.0,ALGHAFRI(2012),1157.0271525615658,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_CaCl_T423K.txt,,rho,423.0,398.3,0.0,6.0,0.0,3.0,0.0,0.0,1165.21,0.5,T,fit-eligible,CaCl2,3.0,ALGHAFRI(2012),1160.704210471999,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_CaCl_T423K.txt,,rho,423.0,497.6,0.0,6.0,0.0,3.0,0.0,0.0,1168.72,0.5,T,fit-eligible,CaCl2,3.0,ALGHAFRI(2012),1164.2702352346773,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_CaCl_T423K.txt,,rho,423.0,596.8,0.0,6.0,0.0,3.0,0.0,0.0,1172.12,0.5,T,fit-eligible,CaCl2,3.0,ALGHAFRI(2012),1167.7278158826673,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_CaCl_T423K.txt,,rho,423.0,681.2,0.0,6.0,0.0,3.0,0.0,0.0,1174.94,0.5,T,fit-eligible,CaCl2,3.0,ALGHAFRI(2012),1170.5911847247185,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_CaCl_T423K.txt,,rho,423.0,10.5,0.0,12.0,0.0,6.0,0.0,0.0,1307.39,0.5,T,fit-eligible,CaCl2,6.0,ALGHAFRI(2012),1330.3048937008894,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_CaCl_T423K.txt,,rho,423.0,100.2,0.0,12.0,0.0,6.0,0.0,0.0,1310.4,0.5,T,fit-eligible,CaCl2,6.0,ALGHAFRI(2012),1333.2461733564353,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_CaCl_T423K.txt,,rho,423.0,199.7,0.0,12.0,0.0,6.0,0.0,0.0,1313.54,0.5,T,fit-eligible,CaCl2,6.0,ALGHAFRI(2012),1336.4333545587108,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_CaCl_T423K.txt,,rho,423.0,299.0,0.0,12.0,0.0,6.0,0.0,0.0,1316.63,0.5,T,fit-eligible,CaCl2,6.0,ALGHAFRI(2012),1339.5382880530617,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_CaCl_T423K.txt,,rho,423.0,398.3,0.0,12.0,0.0,6.0,0.0,0.0,1319.7,0.5,T,fit-eligible,CaCl2,6.0,ALGHAFRI(2012),1342.5706234631098,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_CaCl_T423K.txt,,rho,423.0,497.6,0.0,12.0,0.0,6.0,0.0,0.0,1322.71,0.5,T,fit-eligible,CaCl2,6.0,ALGHAFRI(2012),1345.5333399635479,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_CaCl_T423K.txt,,rho,423.0,596.8,0.0,12.0,0.0,6.0,0.0,0.0,1325.64,0.5,T,fit-eligible,CaCl2,6.0,ALGHAFRI(2012),1348.4263460717875,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_CaCl_T423K.txt,,rho,423.0,681.2,0.0,12.0,0.0,6.0,0.0,0.0,1328.12,0.5,T,fit-eligible,CaCl2,6.0,ALGHAFRI(2012),1350.837189714648,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_CaCl_T448K.txt,,rho,448.0,10.5,0.0,2.0,0.0,1.0,0.0,0.0,985.31,0.5,T,fit-eligible,CaCl2,1.0,ALGHAFRI(2012),979.2908629104373,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_CaCl_T448K.txt,,rho,448.0,100.2,0.0,2.0,0.0,1.0,0.0,0.0,989.96,0.5,T,fit-eligible,CaCl2,1.0,ALGHAFRI(2012),984.3163520595796,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_CaCl_T448K.txt,,rho,448.0,199.7,0.0,2.0,0.0,1.0,0.0,0.0,995.04,0.5,T,fit-eligible,CaCl2,1.0,ALGHAFRI(2012),989.637652410342,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_CaCl_T448K.txt,,rho,448.0,299.0,0.0,2.0,0.0,1.0,0.0,0.0,999.9,0.5,T,fit-eligible,CaCl2,1.0,ALGHAFRI(2012),994.7057235630283,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_CaCl_T448K.txt,,rho,448.0,398.3,0.0,2.0,0.0,1.0,0.0,0.0,1004.57,0.5,T,fit-eligible,CaCl2,1.0,ALGHAFRI(2012),999.5521927219878,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_CaCl_T448K.txt,,rho,448.0,497.6,0.0,2.0,0.0,1.0,0.0,0.0,1009.07,0.5,T,fit-eligible,CaCl2,1.0,ALGHAFRI(2012),1004.1951137302137,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_CaCl_T448K.txt,,rho,448.0,596.8,0.0,2.0,0.0,1.0,0.0,0.0,1013.53,0.5,T,fit-eligible,CaCl2,1.0,ALGHAFRI(2012),1008.6459660699105,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_CaCl_T448K.txt,,rho,448.0,681.2,0.0,2.0,0.0,1.0,0.0,0.0,1017.15,0.5,T,fit-eligible,CaCl2,1.0,ALGHAFRI(2012),1012.2958316107533,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_CaCl_T448K.txt,,rho,448.0,10.5,0.0,6.0,0.0,3.0,0.0,0.0,1132.22,0.5,T,fit-eligible,CaCl2,3.0,ALGHAFRI(2012),1130.919936722322,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_CaCl_T448K.txt,,rho,448.0,100.2,0.0,6.0,0.0,3.0,0.0,0.0,1135.97,0.5,T,fit-eligible,CaCl2,3.0,ALGHAFRI(2012),1134.7459939499386,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_CaCl_T448K.txt,,rho,448.0,199.7,0.0,6.0,0.0,3.0,0.0,0.0,1139.99,0.5,T,fit-eligible,CaCl2,3.0,ALGHAFRI(2012),1138.8560480813308,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_CaCl_T448K.txt,,rho,448.0,299.0,0.0,6.0,0.0,3.0,0.0,0.0,1143.88,0.5,T,fit-eligible,CaCl2,3.0,ALGHAFRI(2012),1142.8255299590821,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_CaCl_T448K.txt,,rho,448.0,398.3,0.0,6.0,0.0,3.0,0.0,0.0,1147.62,0.5,T,fit-eligible,CaCl2,3.0,ALGHAFRI(2012),1146.6705831939341,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_CaCl_T448K.txt,,rho,448.0,497.6,0.0,6.0,0.0,3.0,0.0,0.0,1151.3,0.5,T,fit-eligible,CaCl2,3.0,ALGHAFRI(2012),1150.3982693597786,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_CaCl_T448K.txt,,rho,448.0,596.8,0.0,6.0,0.0,3.0,0.0,0.0,1154.99,0.5,T,fit-eligible,CaCl2,3.0,ALGHAFRI(2012),1154.0114723941572,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_CaCl_T448K.txt,,rho,448.0,681.2,0.0,6.0,0.0,3.0,0.0,0.0,1157.94,0.5,T,fit-eligible,CaCl2,3.0,ALGHAFRI(2012),1157.0029188060946,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_CaCl_T448K.txt,,rho,448.0,10.5,0.0,12.0,0.0,6.0,0.0,0.0,1290.23,0.5,T,fit-eligible,CaCl2,6.0,ALGHAFRI(2012),1319.5673911317738,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_CaCl_T448K.txt,,rho,448.0,100.2,0.0,12.0,0.0,6.0,0.0,0.0,1293.23,0.5,T,fit-eligible,CaCl2,6.0,ALGHAFRI(2012),1322.5485576579802,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_CaCl_T448K.txt,,rho,448.0,199.7,0.0,12.0,0.0,6.0,0.0,0.0,1296.61,0.5,T,fit-eligible,CaCl2,6.0,ALGHAFRI(2012),1325.7801010924832,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_CaCl_T448K.txt,,rho,448.0,299.0,0.0,12.0,0.0,6.0,0.0,0.0,1299.83,0.5,T,fit-eligible,CaCl2,6.0,ALGHAFRI(2012),1328.9293887117317,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_CaCl_T448K.txt,,rho,448.0,398.3,0.0,12.0,0.0,6.0,0.0,0.0,1303.02,0.5,T,fit-eligible,CaCl2,6.0,ALGHAFRI(2012),1332.0061123873293,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_CaCl_T448K.txt,,rho,448.0,497.6,0.0,12.0,0.0,6.0,0.0,0.0,1306.09,0.5,T,fit-eligible,CaCl2,6.0,ALGHAFRI(2012),1335.0132196381383,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_CaCl_T448K.txt,,rho,448.0,596.8,0.0,12.0,0.0,6.0,0.0,0.0,1309.22,0.5,T,fit-eligible,CaCl2,6.0,ALGHAFRI(2012),1337.9505337167134,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_CaCl_T448K.txt,,rho,448.0,681.2,0.0,12.0,0.0,6.0,0.0,0.0,1311.73,0.5,T,fit-eligible,CaCl2,6.0,ALGHAFRI(2012),1340.3990248056268,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_CaCl_T473K.txt,,rho,473.0,100.2,0.0,2.0,0.0,1.0,0.0,0.0,966.77,0.5,T,fit-eligible,CaCl2,1.0,ALGHAFRI(2012),964.8051674436208,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_CaCl_T473K.txt,,rho,473.0,199.7,0.0,2.0,0.0,1.0,0.0,0.0,972.43,0.5,T,fit-eligible,CaCl2,1.0,ALGHAFRI(2012),970.6289407200436,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_CaCl_T473K.txt,,rho,473.0,299.0,0.0,2.0,0.0,1.0,0.0,0.0,977.79,0.5,T,fit-eligible,CaCl2,1.0,ALGHAFRI(2012),976.160073842232,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_CaCl_T473K.txt,,rho,473.0,398.3,0.0,2.0,0.0,1.0,0.0,0.0,983.04,0.5,T,fit-eligible,CaCl2,1.0,ALGHAFRI(2012),981.4360630992182,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_CaCl_T473K.txt,,rho,473.0,497.6,0.0,2.0,0.0,1.0,0.0,0.0,988.08,0.5,T,fit-eligible,CaCl2,1.0,ALGHAFRI(2012),986.4789729053342,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_CaCl_T473K.txt,,rho,473.0,596.8,0.0,2.0,0.0,1.0,0.0,0.0,992.91,0.5,T,fit-eligible,CaCl2,1.0,ALGHAFRI(2012),991.3032753244389,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_CaCl_T473K.txt,,rho,473.0,681.2,0.0,2.0,0.0,1.0,0.0,0.0,996.86,0.5,T,fit-eligible,CaCl2,1.0,ALGHAFRI(2012),995.2524400288473,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_CaCl_T473K.txt,,rho,473.0,100.2,0.0,6.0,0.0,3.0,0.0,0.0,1116.32,0.5,T,fit-eligible,CaCl2,3.0,ALGHAFRI(2012),1119.80853549002,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_CaCl_T473K.txt,,rho,473.0,199.7,0.0,6.0,0.0,3.0,0.0,0.0,1120.67,0.5,T,fit-eligible,CaCl2,3.0,ALGHAFRI(2012),1124.1150616244759,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_CaCl_T473K.txt,,rho,473.0,299.0,0.0,6.0,0.0,3.0,0.0,0.0,1124.82,0.5,T,fit-eligible,CaCl2,3.0,ALGHAFRI(2012),1128.272413508282,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_CaCl_T473K.txt,,rho,473.0,398.3,0.0,6.0,0.0,3.0,0.0,0.0,1129.01,0.5,T,fit-eligible,CaCl2,3.0,ALGHAFRI(2012),1132.2977536344026,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_CaCl_T473K.txt,,rho,473.0,497.6,0.0,6.0,0.0,3.0,0.0,0.0,1132.99,0.5,T,fit-eligible,CaCl2,3.0,ALGHAFRI(2012),1136.1987076804205,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_CaCl_T473K.txt,,rho,473.0,596.8,0.0,6.0,0.0,3.0,0.0,0.0,1136.86,0.5,T,fit-eligible,CaCl2,3.0,ALGHAFRI(2012),1139.978491714485,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_CaCl_T473K.txt,,rho,473.0,681.2,0.0,6.0,0.0,3.0,0.0,0.0,1140.04,0.5,T,fit-eligible,CaCl2,3.0,ALGHAFRI(2012),1143.106878836426,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_CaCl_T473K.txt,,rho,473.0,100.2,0.0,12.0,0.0,6.0,0.0,0.0,1275.65,0.5,T,fit-eligible,CaCl2,6.0,ALGHAFRI(2012),1311.8466385899312,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_CaCl_T473K.txt,,rho,473.0,199.7,0.0,12.0,0.0,6.0,0.0,0.0,1279.19,0.5,T,fit-eligible,CaCl2,6.0,ALGHAFRI(2012),1315.1249033315275,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_CaCl_T473K.txt,,rho,473.0,299.0,0.0,12.0,0.0,6.0,0.0,0.0,1282.53,0.5,T,fit-eligible,CaCl2,6.0,ALGHAFRI(2012),1318.3207750495492,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_CaCl_T473K.txt,,rho,473.0,398.3,0.0,12.0,0.0,6.0,0.0,0.0,1285.96,0.5,T,fit-eligible,CaCl2,6.0,ALGHAFRI(2012),1321.444008956741,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_CaCl_T473K.txt,,rho,473.0,497.6,0.0,12.0,0.0,6.0,0.0,0.0,1289.19,0.5,T,fit-eligible,CaCl2,6.0,ALGHAFRI(2012),1324.497511469267,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_CaCl_T473K.txt,,rho,473.0,596.8,0.0,12.0,0.0,6.0,0.0,0.0,1292.45,0.5,T,fit-eligible,CaCl2,6.0,ALGHAFRI(2012),1327.4810443319104,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_CaCl_T473K.txt,,rho,473.0,681.2,0.0,12.0,0.0,6.0,0.0,0.0,1295.04,0.5,T,fit-eligible,CaCl2,6.0,ALGHAFRI(2012),1329.9687356081213,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_MgCl_T283K.txt,,rho,283.0,10.5,0.0,2.0,0.0,0.0,1.0,0.0,1074.73,0.5,T,fit-eligible,MgCl2,1.0,ALGHAFRI(2012),1080.472125404038,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_MgCl_T283K.txt,,rho,283.0,100.2,0.0,2.0,0.0,0.0,1.0,0.0,1078.32,0.5,T,fit-eligible,MgCl2,1.0,ALGHAFRI(2012),1083.5533508256276,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_MgCl_T283K.txt,,rho,283.0,199.7,0.0,2.0,0.0,0.0,1.0,0.0,1082.31,0.5,T,fit-eligible,MgCl2,1.0,ALGHAFRI(2012),1086.8504725950354,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_MgCl_T283K.txt,,rho,283.0,299.0,0.0,2.0,0.0,0.0,1.0,0.0,1086.21,0.5,T,fit-eligible,MgCl2,1.0,ALGHAFRI(2012),1090.0224493704804,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_MgCl_T283K.txt,,rho,283.0,398.3,0.0,2.0,0.0,0.0,1.0,0.0,1090.04,0.5,T,fit-eligible,MgCl2,1.0,ALGHAFRI(2012),1093.083592241585,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_MgCl_T283K.txt,,rho,283.0,497.6,0.0,2.0,0.0,0.0,1.0,0.0,1093.73,0.5,T,fit-eligible,MgCl2,1.0,ALGHAFRI(2012),1096.0407473672706,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_MgCl_T283K.txt,,rho,283.0,596.8,0.0,2.0,0.0,0.0,1.0,0.0,1097.42,0.5,T,fit-eligible,MgCl2,1.0,ALGHAFRI(2012),1098.8973079003144,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_MgCl_T283K.txt,,rho,283.0,681.2,0.0,2.0,0.0,0.0,1.0,0.0,1100.57,0.5,T,fit-eligible,MgCl2,1.0,ALGHAFRI(2012),1101.2551224727636,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_MgCl_T283K.txt,,rho,283.0,11.0,0.0,6.0,0.0,0.0,3.0,0.0,1200.48,0.5,T,fit-eligible,MgCl2,3.0,ALGHAFRI(2012),1201.9831786901796,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_MgCl_T283K.txt,,rho,283.0,101.0,0.0,6.0,0.0,0.0,3.0,0.0,1203.26,0.5,T,fit-eligible,MgCl2,3.0,ALGHAFRI(2012),1204.9100509598316,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_MgCl_T283K.txt,,rho,283.0,201.0,0.0,6.0,0.0,0.0,3.0,0.0,1206.45,0.5,T,fit-eligible,MgCl2,3.0,ALGHAFRI(2012),1208.0651294740746,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_MgCl_T283K.txt,,rho,283.0,301.0,0.0,6.0,0.0,0.0,3.0,0.0,1209.48,0.5,T,fit-eligible,MgCl2,3.0,ALGHAFRI(2012),1211.1235078086481,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_MgCl_T283K.txt,,rho,283.0,401.0,0.0,6.0,0.0,0.0,3.0,0.0,1212.45,0.5,T,fit-eligible,MgCl2,3.0,ALGHAFRI(2012),1214.0903371769211,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_MgCl_T283K.txt,,rho,283.0,501.0,0.0,6.0,0.0,0.0,3.0,0.0,1215.49,0.5,T,fit-eligible,MgCl2,3.0,ALGHAFRI(2012),1216.9703652319618,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_MgCl_T283K.txt,,rho,283.0,601.0,0.0,6.0,0.0,0.0,3.0,0.0,1218.46,0.5,T,fit-eligible,MgCl2,3.0,ALGHAFRI(2012),1219.7679735818417,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_MgCl_T283K.txt,,rho,283.0,686.0,0.0,6.0,0.0,0.0,3.0,0.0,1220.98,0.5,T,fit-eligible,MgCl2,3.0,ALGHAFRI(2012),1222.0841911902157,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_MgCl_T298K.txt,,rho,298.0,10.5,0.0,2.0,0.0,0.0,1.0,0.0,1070.86,0.5,T,fit-eligible,MgCl2,1.0,ALGHAFRI(2012),1070.828782055441,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_MgCl_T298K.txt,,rho,298.0,100.2,0.0,2.0,0.0,0.0,1.0,0.0,1074.43,0.5,T,fit-eligible,MgCl2,1.0,ALGHAFRI(2012),1074.0296858386316,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_MgCl_T298K.txt,,rho,298.0,199.7,0.0,2.0,0.0,0.0,1.0,0.0,1078.17,0.5,T,fit-eligible,MgCl2,1.0,ALGHAFRI(2012),1077.4534477454501,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_MgCl_T298K.txt,,rho,298.0,299.0,0.0,2.0,0.0,0.0,1.0,0.0,1081.96,0.5,T,fit-eligible,MgCl2,1.0,ALGHAFRI(2012),1080.7459539609374,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_MgCl_T298K.txt,,rho,298.0,398.3,0.0,2.0,0.0,0.0,1.0,0.0,1085.7,0.5,T,fit-eligible,MgCl2,1.0,ALGHAFRI(2012),1083.92226762617,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_MgCl_T298K.txt,,rho,298.0,497.6,0.0,2.0,0.0,0.0,1.0,0.0,1089.34,0.5,T,fit-eligible,MgCl2,1.0,ALGHAFRI(2012),1086.9896791494712,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_MgCl_T298K.txt,,rho,298.0,596.8,0.0,2.0,0.0,0.0,1.0,0.0,1092.83,0.5,T,fit-eligible,MgCl2,1.0,ALGHAFRI(2012),1089.951859108703,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_MgCl_T298K.txt,,rho,298.0,681.2,0.0,2.0,0.0,0.0,1.0,0.0,1095.78,0.5,T,fit-eligible,MgCl2,1.0,ALGHAFRI(2012),1092.3962365324296,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_MgCl_T298K.txt,,rho,298.0,11.0,0.0,6.0,0.0,0.0,3.0,0.0,1194.98,0.5,T,fit-eligible,MgCl2,3.0,ALGHAFRI(2012),1193.1171135511001,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_MgCl_T298K.txt,,rho,298.0,101.0,0.0,6.0,0.0,0.0,3.0,0.0,1197.76,0.5,T,fit-eligible,MgCl2,3.0,ALGHAFRI(2012),1196.0824493231837,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_MgCl_T298K.txt,,rho,298.0,201.0,0.0,6.0,0.0,0.0,3.0,0.0,1200.84,0.5,T,fit-eligible,MgCl2,3.0,ALGHAFRI(2012),1199.2798427690618,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_MgCl_T298K.txt,,rho,298.0,301.0,0.0,6.0,0.0,0.0,3.0,0.0,1203.93,0.5,T,fit-eligible,MgCl2,3.0,ALGHAFRI(2012),1202.3800761063487,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_MgCl_T298K.txt,,rho,298.0,401.0,0.0,6.0,0.0,0.0,3.0,0.0,1206.91,0.5,T,fit-eligible,MgCl2,3.0,ALGHAFRI(2012),1205.3882996495804,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_MgCl_T298K.txt,,rho,298.0,501.0,0.0,6.0,0.0,0.0,3.0,0.0,1209.79,0.5,T,fit-eligible,MgCl2,3.0,ALGHAFRI(2012),1208.3092625222437,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_MgCl_T298K.txt,,rho,298.0,601.0,0.0,6.0,0.0,0.0,3.0,0.0,1212.66,0.5,T,fit-eligible,MgCl2,3.0,ALGHAFRI(2012),1211.1473487431915,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_MgCl_T298K.txt,,rho,298.0,686.0,0.0,6.0,0.0,0.0,3.0,0.0,1215.18,0.5,T,fit-eligible,MgCl2,3.0,ALGHAFRI(2012),1213.4976071238996,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_MgCl_T298K.txt,,rho,298.0,10.5,0.0,10.0,0.0,0.0,5.0,0.0,1298.01,0.5,T,fit-eligible,MgCl2,5.0,ALGHAFRI(2012),1308.2624332254197,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_MgCl_T298K.txt,,rho,298.0,100.2,0.0,10.0,0.0,0.0,5.0,0.0,1300.39,0.5,T,fit-eligible,MgCl2,5.0,ALGHAFRI(2012),1310.9290468598406,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_MgCl_T298K.txt,,rho,298.0,199.7,0.0,10.0,0.0,0.0,5.0,0.0,1302.84,0.5,T,fit-eligible,MgCl2,5.0,ALGHAFRI(2012),1313.8134165384874,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_MgCl_T298K.txt,,rho,298.0,299.0,0.0,10.0,0.0,0.0,5.0,0.0,1305.37,0.5,T,fit-eligible,MgCl2,5.0,ALGHAFRI(2012),1316.6181839978342,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_MgCl_T298K.txt,,rho,298.0,398.3,0.0,10.0,0.0,0.0,5.0,0.0,1307.91,0.5,T,fit-eligible,MgCl2,5.0,ALGHAFRI(2012),1319.3524510539883,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_MgCl_T298K.txt,,rho,298.0,497.6,0.0,10.0,0.0,0.0,5.0,0.0,1310.34,0.5,T,fit-eligible,MgCl2,5.0,ALGHAFRI(2012),1322.0192409975273,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_MgCl_T298K.txt,,rho,298.0,596.8,0.0,10.0,0.0,0.0,5.0,0.0,1312.81,0.5,T,fit-eligible,MgCl2,5.0,ALGHAFRI(2012),1324.6188083140714,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_MgCl_T298K.txt,,rho,298.0,681.2,0.0,10.0,0.0,0.0,5.0,0.0,1314.82,0.5,T,fit-eligible,MgCl2,5.0,ALGHAFRI(2012),1326.781735909096,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_MgCl_T323K.txt,,rho,323.0,10.5,0.0,2.0,0.0,0.0,1.0,0.0,1061.56,0.5,T,fit-eligible,MgCl2,1.0,ALGHAFRI(2012),1054.5197749357758,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_MgCl_T323K.txt,,rho,323.0,100.2,0.0,2.0,0.0,0.0,1.0,0.0,1065.03,0.5,T,fit-eligible,MgCl2,1.0,ALGHAFRI(2012),1057.9373787791583,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_MgCl_T323K.txt,,rho,323.0,199.7,0.0,2.0,0.0,0.0,1.0,0.0,1068.73,0.5,T,fit-eligible,MgCl2,1.0,ALGHAFRI(2012),1061.5897697062876,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_MgCl_T323K.txt,,rho,323.0,299.0,0.0,2.0,0.0,0.0,1.0,0.0,1072.46,0.5,T,fit-eligible,MgCl2,1.0,ALGHAFRI(2012),1065.0992241900965,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_MgCl_T323K.txt,,rho,323.0,398.3,0.0,2.0,0.0,0.0,1.0,0.0,1076.0,0.5,T,fit-eligible,MgCl2,1.0,ALGHAFRI(2012),1068.4822717269521,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_MgCl_T323K.txt,,rho,323.0,497.6,0.0,2.0,0.0,0.0,1.0,0.0,1079.49,0.5,T,fit-eligible,MgCl2,1.0,ALGHAFRI(2012),1071.7470687469681,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_MgCl_T323K.txt,,rho,323.0,596.8,0.0,2.0,0.0,0.0,1.0,0.0,1082.98,0.5,T,fit-eligible,MgCl2,1.0,ALGHAFRI(2012),1074.897871421396,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_MgCl_T323K.txt,,rho,323.0,681.2,0.0,2.0,0.0,0.0,1.0,0.0,1085.82,0.5,T,fit-eligible,MgCl2,1.0,ALGHAFRI(2012),1077.4964921967905,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_MgCl_T323K.txt,,rho,323.0,11.0,0.0,6.0,0.0,0.0,3.0,0.0,1185.53,0.5,T,fit-eligible,MgCl2,3.0,ALGHAFRI(2012),1178.3686709705648,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_MgCl_T323K.txt,,rho,323.0,101.0,0.0,6.0,0.0,0.0,3.0,0.0,1188.36,0.5,T,fit-eligible,MgCl2,3.0,ALGHAFRI(2012),1181.4046092698438,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_MgCl_T323K.txt,,rho,323.0,201.0,0.0,6.0,0.0,0.0,3.0,0.0,1191.36,0.5,T,fit-eligible,MgCl2,3.0,ALGHAFRI(2012),1184.679264803368,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_MgCl_T323K.txt,,rho,323.0,301.0,0.0,6.0,0.0,0.0,3.0,0.0,1194.33,0.5,T,fit-eligible,MgCl2,3.0,ALGHAFRI(2012),1187.855538631057,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_MgCl_T323K.txt,,rho,323.0,401.0,0.0,6.0,0.0,0.0,3.0,0.0,1197.32,0.5,T,fit-eligible,MgCl2,3.0,ALGHAFRI(2012),1190.938615462812,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_MgCl_T323K.txt,,rho,323.0,501.0,0.0,6.0,0.0,0.0,3.0,0.0,1200.25,0.5,T,fit-eligible,MgCl2,3.0,ALGHAFRI(2012),1193.933274867396,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_MgCl_T323K.txt,,rho,323.0,601.0,0.0,6.0,0.0,0.0,3.0,0.0,1203.13,0.5,T,fit-eligible,MgCl2,3.0,ALGHAFRI(2012),1196.8439296864042,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_MgCl_T323K.txt,,rho,323.0,686.0,0.0,6.0,0.0,0.0,3.0,0.0,1205.42,0.5,T,fit-eligible,MgCl2,3.0,ALGHAFRI(2012),1199.2550092916981,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_MgCl_T323K.txt,,rho,323.0,10.5,0.0,10.0,0.0,0.0,5.0,0.0,1288.53,0.5,T,fit-eligible,MgCl2,5.0,ALGHAFRI(2012),1294.52835540567,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_MgCl_T323K.txt,,rho,323.0,100.2,0.0,10.0,0.0,0.0,5.0,0.0,1290.86,0.5,T,fit-eligible,MgCl2,5.0,ALGHAFRI(2012),1297.1836501539142,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_MgCl_T323K.txt,,rho,323.0,199.7,0.0,10.0,0.0,0.0,5.0,0.0,1293.39,0.5,T,fit-eligible,MgCl2,5.0,ALGHAFRI(2012),1300.0580670158583,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_MgCl_T323K.txt,,rho,323.0,299.0,0.0,10.0,0.0,0.0,5.0,0.0,1295.97,0.5,T,fit-eligible,MgCl2,5.0,ALGHAFRI(2012),1302.8554163843064,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_MgCl_T323K.txt,,rho,323.0,398.3,0.0,10.0,0.0,0.0,5.0,0.0,1298.44,0.5,T,fit-eligible,MgCl2,5.0,ALGHAFRI(2012),1305.584576482054,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_MgCl_T323K.txt,,rho,323.0,497.6,0.0,10.0,0.0,0.0,5.0,0.0,1300.8,0.5,T,fit-eligible,MgCl2,5.0,ALGHAFRI(2012),1308.2484025787585,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_MgCl_T323K.txt,,rho,323.0,596.8,0.0,10.0,0.0,0.0,5.0,0.0,1303.27,0.5,T,fit-eligible,MgCl2,5.0,ALGHAFRI(2012),1310.8469678651004,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_MgCl_T323K.txt,,rho,323.0,681.2,0.0,10.0,0.0,0.0,5.0,0.0,1305.22,0.5,T,fit-eligible,MgCl2,5.0,ALGHAFRI(2012),1313.010486949151,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_MgCl_T348K.txt,,rho,348.0,10.5,0.0,2.0,0.0,0.0,1.0,0.0,1049.32,0.5,T,fit-eligible,MgCl2,1.0,ALGHAFRI(2012),1037.7756463026324,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_MgCl_T348K.txt,,rho,348.0,100.2,0.0,2.0,0.0,0.0,1.0,0.0,1052.8,0.5,T,fit-eligible,MgCl2,1.0,ALGHAFRI(2012),1041.436234386472,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_MgCl_T348K.txt,,rho,348.0,199.7,0.0,2.0,0.0,0.0,1.0,0.0,1056.56,0.5,T,fit-eligible,MgCl2,1.0,ALGHAFRI(2012),1045.344020456593,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_MgCl_T348K.txt,,rho,348.0,299.0,0.0,2.0,0.0,0.0,1.0,0.0,1060.31,0.5,T,fit-eligible,MgCl2,1.0,ALGHAFRI(2012),1049.0949212007135,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_MgCl_T348K.txt,,rho,348.0,398.3,0.0,2.0,0.0,0.0,1.0,0.0,1063.92,0.5,T,fit-eligible,MgCl2,1.0,ALGHAFRI(2012),1052.707240197754,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_MgCl_T348K.txt,,rho,348.0,497.6,0.0,2.0,0.0,0.0,1.0,0.0,1067.47,0.5,T,fit-eligible,MgCl2,1.0,ALGHAFRI(2012),1056.1902147981555,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_MgCl_T348K.txt,,rho,348.0,596.8,0.0,2.0,0.0,0.0,1.0,0.0,1070.97,0.5,T,fit-eligible,MgCl2,1.0,ALGHAFRI(2012),1059.5488494329666,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_MgCl_T348K.txt,,rho,348.0,681.2,0.0,2.0,0.0,0.0,1.0,0.0,1073.88,0.5,T,fit-eligible,MgCl2,1.0,ALGHAFRI(2012),1062.3169558384013,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_MgCl_T348K.txt,,rho,348.0,11.0,0.0,6.0,0.0,0.0,3.0,0.0,1174.63,0.5,T,fit-eligible,MgCl2,3.0,ALGHAFRI(2012),1163.5697805394313,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_MgCl_T348K.txt,,rho,348.0,101.0,0.0,6.0,0.0,0.0,3.0,0.0,1177.48,0.5,T,fit-eligible,MgCl2,3.0,ALGHAFRI(2012),1166.6849460005574,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_MgCl_T348K.txt,,rho,348.0,201.0,0.0,6.0,0.0,0.0,3.0,0.0,1180.55,0.5,T,fit-eligible,MgCl2,3.0,ALGHAFRI(2012),1170.045879652832,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_MgCl_T348K.txt,,rho,348.0,301.0,0.0,6.0,0.0,0.0,3.0,0.0,1183.56,0.5,T,fit-eligible,MgCl2,3.0,ALGHAFRI(2012),1173.3066625792064,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_MgCl_T348K.txt,,rho,348.0,401.0,0.0,6.0,0.0,0.0,3.0,0.0,1186.6,0.5,T,fit-eligible,MgCl2,3.0,ALGHAFRI(2012),1176.4725543649886,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_MgCl_T348K.txt,,rho,348.0,501.0,0.0,6.0,0.0,0.0,3.0,0.0,1189.47,0.5,T,fit-eligible,MgCl2,3.0,ALGHAFRI(2012),1179.5483985327971,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_MgCl_T348K.txt,,rho,348.0,601.0,0.0,6.0,0.0,0.0,3.0,0.0,1192.42,0.5,T,fit-eligible,MgCl2,3.0,ALGHAFRI(2012),1182.538679133216,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_MgCl_T348K.txt,,rho,348.0,686.0,0.0,6.0,0.0,0.0,3.0,0.0,1194.89,0.5,T,fit-eligible,MgCl2,3.0,ALGHAFRI(2012),1185.0162567711066,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_MgCl_T348K.txt,,rho,348.0,10.5,0.0,10.0,0.0,0.0,5.0,0.0,1278.25,0.5,T,fit-eligible,MgCl2,5.0,ALGHAFRI(2012),1281.032702765455,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_MgCl_T348K.txt,,rho,348.0,100.2,0.0,10.0,0.0,0.0,5.0,0.0,1280.63,0.5,T,fit-eligible,MgCl2,5.0,ALGHAFRI(2012),1283.6814358365705,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_MgCl_T348K.txt,,rho,348.0,199.7,0.0,10.0,0.0,0.0,5.0,0.0,1283.18,0.5,T,fit-eligible,MgCl2,5.0,ALGHAFRI(2012),1286.5507663227347,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_MgCl_T348K.txt,,rho,348.0,299.0,0.0,10.0,0.0,0.0,5.0,0.0,1285.71,0.5,T,fit-eligible,MgCl2,5.0,ALGHAFRI(2012),1289.3451644266675,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_MgCl_T348K.txt,,rho,348.0,398.3,0.0,10.0,0.0,0.0,5.0,0.0,1288.26,0.5,T,fit-eligible,MgCl2,5.0,ALGHAFRI(2012),1292.073338126932,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_MgCl_T348K.txt,,rho,348.0,497.6,0.0,10.0,0.0,0.0,5.0,0.0,1290.69,0.5,T,fit-eligible,MgCl2,5.0,ALGHAFRI(2012),1294.73798244187,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_MgCl_T348K.txt,,rho,348.0,596.8,0.0,10.0,0.0,0.0,5.0,0.0,1293.17,0.5,T,fit-eligible,MgCl2,5.0,ALGHAFRI(2012),1297.339030527224,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_MgCl_T348K.txt,,rho,348.0,681.2,0.0,10.0,0.0,0.0,5.0,0.0,1295.26,0.5,T,fit-eligible,MgCl2,5.0,ALGHAFRI(2012),1299.505881540738,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_MgCl_T373K.txt,,rho,373.0,10.5,0.0,2.0,0.0,0.0,1.0,0.0,1034.76,0.5,T,fit-eligible,MgCl2,1.0,ALGHAFRI(2012),1020.4633807524925,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_MgCl_T373K.txt,,rho,373.0,100.2,0.0,2.0,0.0,0.0,1.0,0.0,1038.36,0.5,T,fit-eligible,MgCl2,1.0,ALGHAFRI(2012),1024.3984860073274,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_MgCl_T373K.txt,,rho,373.0,199.7,0.0,2.0,0.0,0.0,1.0,0.0,1042.33,0.5,T,fit-eligible,MgCl2,1.0,ALGHAFRI(2012),1028.5936947944017,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_MgCl_T373K.txt,,rho,373.0,299.0,0.0,2.0,0.0,0.0,1.0,0.0,1046.17,0.5,T,fit-eligible,MgCl2,1.0,ALGHAFRI(2012),1032.6152827975536,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_MgCl_T373K.txt,,rho,373.0,398.3,0.0,2.0,0.0,0.0,1.0,0.0,1049.91,0.5,T,fit-eligible,MgCl2,1.0,ALGHAFRI(2012),1036.483720748415,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_MgCl_T373K.txt,,rho,373.0,497.6,0.0,2.0,0.0,0.0,1.0,0.0,1053.59,0.5,T,fit-eligible,MgCl2,1.0,ALGHAFRI(2012),1040.209607266,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_MgCl_T373K.txt,,rho,373.0,596.8,0.0,2.0,0.0,0.0,1.0,0.0,1057.17,0.5,T,fit-eligible,MgCl2,1.0,ALGHAFRI(2012),1043.7989026967618,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_MgCl_T373K.txt,,rho,373.0,681.2,0.0,2.0,0.0,0.0,1.0,0.0,1060.13,0.5,T,fit-eligible,MgCl2,1.0,ALGHAFRI(2012),1046.7545880942707,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_MgCl_T373K.txt,,rho,373.0,11.0,0.0,6.0,0.0,0.0,3.0,0.0,1162.6,0.5,T,fit-eligible,MgCl2,3.0,ALGHAFRI(2012),1148.6597593703716,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_MgCl_T373K.txt,,rho,373.0,101.0,0.0,6.0,0.0,0.0,3.0,0.0,1165.51,0.5,T,fit-eligible,MgCl2,3.0,ALGHAFRI(2012),1151.8626262524742,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_MgCl_T373K.txt,,rho,373.0,201.0,0.0,6.0,0.0,0.0,3.0,0.0,1168.64,0.5,T,fit-eligible,MgCl2,3.0,ALGHAFRI(2012),1155.3187447195883,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_MgCl_T373K.txt,,rho,373.0,301.0,0.0,6.0,0.0,0.0,3.0,0.0,1171.77,0.5,T,fit-eligible,MgCl2,3.0,ALGHAFRI(2012),1158.6724513535466,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_MgCl_T373K.txt,,rho,373.0,401.0,0.0,6.0,0.0,0.0,3.0,0.0,1174.82,0.5,T,fit-eligible,MgCl2,3.0,ALGHAFRI(2012),1161.92911071862,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_MgCl_T373K.txt,,rho,373.0,501.0,0.0,6.0,0.0,0.0,3.0,0.0,1177.87,0.5,T,fit-eligible,MgCl2,3.0,ALGHAFRI(2012),1165.0936672845764,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_MgCl_T373K.txt,,rho,373.0,601.0,0.0,6.0,0.0,0.0,3.0,0.0,1180.77,0.5,T,fit-eligible,MgCl2,3.0,ALGHAFRI(2012),1168.1706995058692,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_MgCl_T373K.txt,,rho,373.0,686.0,0.0,6.0,0.0,0.0,3.0,0.0,1183.21,0.5,T,fit-eligible,MgCl2,3.0,ALGHAFRI(2012),1170.720541951563,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_MgCl_T373K.txt,,rho,373.0,10.5,0.0,10.0,0.0,0.0,5.0,0.0,1267.42,0.5,T,fit-eligible,MgCl2,5.0,ALGHAFRI(2012),1267.732390648507,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_MgCl_T373K.txt,,rho,373.0,100.2,0.0,10.0,0.0,0.0,5.0,0.0,1269.83,0.5,T,fit-eligible,MgCl2,5.0,ALGHAFRI(2012),1270.378455429563,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_MgCl_T373K.txt,,rho,373.0,199.7,0.0,10.0,0.0,0.0,5.0,0.0,1272.48,0.5,T,fit-eligible,MgCl2,5.0,ALGHAFRI(2012),1273.246721380785,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_MgCl_T373K.txt,,rho,373.0,299.0,0.0,10.0,0.0,0.0,5.0,0.0,1275.12,0.5,T,fit-eligible,MgCl2,5.0,ALGHAFRI(2012),1276.0418864095452,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_MgCl_T373K.txt,,rho,373.0,398.3,0.0,10.0,0.0,0.0,5.0,0.0,1277.64,0.5,T,fit-eligible,MgCl2,5.0,ALGHAFRI(2012),1278.772508594887,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_MgCl_T373K.txt,,rho,373.0,497.6,0.0,10.0,0.0,0.0,5.0,0.0,1280.15,0.5,T,fit-eligible,MgCl2,5.0,ALGHAFRI(2012),1281.4411535794761,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_MgCl_T373K.txt,,rho,373.0,596.8,0.0,10.0,0.0,0.0,5.0,0.0,1282.6,0.5,T,fit-eligible,MgCl2,5.0,ALGHAFRI(2012),1284.047636694266,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_MgCl_T373K.txt,,rho,373.0,681.2,0.0,10.0,0.0,0.0,5.0,0.0,1284.68,0.5,T,fit-eligible,MgCl2,5.0,ALGHAFRI(2012),1286.2201495882837,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_MgCl_T398K.txt,,rho,398.0,10.5,0.0,2.0,0.0,0.0,1.0,0.0,1017.83,0.5,T,fit-eligible,MgCl2,1.0,ALGHAFRI(2012),1002.4729706826882,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_MgCl_T398K.txt,,rho,398.0,100.2,0.0,2.0,0.0,0.0,1.0,0.0,1021.72,0.5,T,fit-eligible,MgCl2,1.0,ALGHAFRI(2012),1006.7193599089247,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_MgCl_T398K.txt,,rho,398.0,199.7,0.0,2.0,0.0,0.0,1.0,0.0,1025.91,0.5,T,fit-eligible,MgCl2,1.0,ALGHAFRI(2012),1011.2391783617999,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_MgCl_T398K.txt,,rho,398.0,299.0,0.0,2.0,0.0,0.0,1.0,0.0,1029.97,0.5,T,fit-eligible,MgCl2,1.0,ALGHAFRI(2012),1015.5652743104519,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_MgCl_T398K.txt,,rho,398.0,398.3,0.0,2.0,0.0,0.0,1.0,0.0,1033.96,0.5,T,fit-eligible,MgCl2,1.0,ALGHAFRI(2012),1019.7207802722338,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_MgCl_T398K.txt,,rho,398.0,497.6,0.0,2.0,0.0,0.0,1.0,0.0,1037.86,0.5,T,fit-eligible,MgCl2,1.0,ALGHAFRI(2012),1023.7179996648802,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_MgCl_T398K.txt,,rho,398.0,596.8,0.0,2.0,0.0,0.0,1.0,0.0,1041.6,0.5,T,fit-eligible,MgCl2,1.0,ALGHAFRI(2012),1027.56412322145,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_MgCl_T398K.txt,,rho,398.0,681.2,0.0,2.0,0.0,0.0,1.0,0.0,1044.71,0.5,T,fit-eligible,MgCl2,1.0,ALGHAFRI(2012),1030.7280812998727,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_MgCl_T398K.txt,,rho,398.0,11.0,0.0,6.0,0.0,0.0,3.0,0.0,1149.22,0.5,T,fit-eligible,MgCl2,3.0,ALGHAFRI(2012),1133.608110099059,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_MgCl_T398K.txt,,rho,398.0,101.0,0.0,6.0,0.0,0.0,3.0,0.0,1152.27,0.5,T,fit-eligible,MgCl2,3.0,ALGHAFRI(2012),1136.9064594167592,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_MgCl_T398K.txt,,rho,398.0,201.0,0.0,6.0,0.0,0.0,3.0,0.0,1155.47,0.5,T,fit-eligible,MgCl2,3.0,ALGHAFRI(2012),1140.4659748957395,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_MgCl_T398K.txt,,rho,398.0,301.0,0.0,6.0,0.0,0.0,3.0,0.0,1158.76,0.5,T,fit-eligible,MgCl2,3.0,ALGHAFRI(2012),1143.920397977827,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_MgCl_T398K.txt,,rho,398.0,401.0,0.0,6.0,0.0,0.0,3.0,0.0,1162.02,0.5,T,fit-eligible,MgCl2,3.0,ALGHAFRI(2012),1147.2752252972111,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_MgCl_T398K.txt,,rho,398.0,501.0,0.0,6.0,0.0,0.0,3.0,0.0,1165.1,0.5,T,fit-eligible,MgCl2,3.0,ALGHAFRI(2012),1150.5355286800188,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_MgCl_T398K.txt,,rho,398.0,601.0,0.0,6.0,0.0,0.0,3.0,0.0,1168.09,0.5,T,fit-eligible,MgCl2,3.0,ALGHAFRI(2012),1153.7060099607713,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_MgCl_T398K.txt,,rho,398.0,686.0,0.0,6.0,0.0,0.0,3.0,0.0,1170.63,0.5,T,fit-eligible,MgCl2,3.0,ALGHAFRI(2012),1156.333553930836,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_MgCl_T398K.txt,,rho,398.0,10.5,0.0,10.0,0.0,0.0,5.0,0.0,1255.66,0.5,T,fit-eligible,MgCl2,5.0,ALGHAFRI(2012),1254.6093441483758,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_MgCl_T398K.txt,,rho,398.0,100.2,0.0,10.0,0.0,0.0,5.0,0.0,1258.16,0.5,T,fit-eligible,MgCl2,5.0,ALGHAFRI(2012),1257.2556484322988,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_MgCl_T398K.txt,,rho,398.0,199.7,0.0,10.0,0.0,0.0,5.0,0.0,1260.88,0.5,T,fit-eligible,MgCl2,5.0,ALGHAFRI(2012),1260.125846878977,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_MgCl_T398K.txt,,rho,398.0,299.0,0.0,10.0,0.0,0.0,5.0,0.0,1263.46,0.5,T,fit-eligible,MgCl2,5.0,ALGHAFRI(2012),1262.924550379726,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_MgCl_T398K.txt,,rho,398.0,398.3,0.0,10.0,0.0,0.0,5.0,0.0,1266.15,0.5,T,fit-eligible,MgCl2,5.0,ALGHAFRI(2012),1265.660192355332,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_MgCl_T398K.txt,,rho,398.0,497.6,0.0,10.0,0.0,0.0,5.0,0.0,1268.74,0.5,T,fit-eligible,MgCl2,5.0,ALGHAFRI(2012),1268.3352214908505,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_MgCl_T398K.txt,,rho,398.0,596.8,0.0,10.0,0.0,0.0,5.0,0.0,1271.25,0.5,T,fit-eligible,MgCl2,5.0,ALGHAFRI(2012),1270.9493392602612,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_MgCl_T398K.txt,,rho,398.0,681.2,0.0,10.0,0.0,0.0,5.0,0.0,1273.36,0.5,T,fit-eligible,MgCl2,5.0,ALGHAFRI(2012),1273.1292606123732,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_MgCl_T423K.txt,,rho,423.0,10.5,0.0,2.0,0.0,0.0,1.0,0.0,999.03,0.5,T,fit-eligible,MgCl2,1.0,ALGHAFRI(2012),983.7127118038906,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_MgCl_T423K.txt,,rho,423.0,100.2,0.0,2.0,0.0,0.0,1.0,0.0,1003.28,0.5,T,fit-eligible,MgCl2,1.0,ALGHAFRI(2012),988.3124860225114,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_MgCl_T423K.txt,,rho,423.0,199.7,0.0,2.0,0.0,0.0,1.0,0.0,1007.77,0.5,T,fit-eligible,MgCl2,1.0,ALGHAFRI(2012),993.1992680023523,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_MgCl_T423K.txt,,rho,423.0,299.0,0.0,2.0,0.0,0.0,1.0,0.0,1012.16,0.5,T,fit-eligible,MgCl2,1.0,ALGHAFRI(2012),997.8682044896199,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_MgCl_T423K.txt,,rho,423.0,398.3,0.0,2.0,0.0,0.0,1.0,0.0,1016.47,0.5,T,fit-eligible,MgCl2,1.0,ALGHAFRI(2012),1002.3456988290894,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_MgCl_T423K.txt,,rho,423.0,497.6,0.0,2.0,0.0,0.0,1.0,0.0,1020.62,0.5,T,fit-eligible,MgCl2,1.0,ALGHAFRI(2012),1006.6461939092651,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_MgCl_T423K.txt,,rho,423.0,596.8,0.0,2.0,0.0,0.0,1.0,0.0,1024.61,0.5,T,fit-eligible,MgCl2,1.0,ALGHAFRI(2012),1010.7784420823939,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_MgCl_T423K.txt,,rho,423.0,681.2,0.0,2.0,0.0,0.0,1.0,0.0,1027.95,0.5,T,fit-eligible,MgCl2,1.0,ALGHAFRI(2012),1014.1737755274294,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_MgCl_T423K.txt,,rho,423.0,11.0,0.0,6.0,0.0,0.0,3.0,0.0,1134.62,0.5,T,fit-eligible,MgCl2,3.0,ALGHAFRI(2012),1118.4075281100706,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_MgCl_T423K.txt,,rho,423.0,101.0,0.0,6.0,0.0,0.0,3.0,0.0,1137.91,0.5,T,fit-eligible,MgCl2,3.0,ALGHAFRI(2012),1121.808017152007,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_MgCl_T423K.txt,,rho,423.0,201.0,0.0,6.0,0.0,0.0,3.0,0.0,1141.36,0.5,T,fit-eligible,MgCl2,3.0,ALGHAFRI(2012),1125.478004989822,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_MgCl_T423K.txt,,rho,423.0,301.0,0.0,6.0,0.0,0.0,3.0,0.0,1144.67,0.5,T,fit-eligible,MgCl2,3.0,ALGHAFRI(2012),1129.039888917206,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_MgCl_T423K.txt,,rho,423.0,401.0,0.0,6.0,0.0,0.0,3.0,0.0,1147.96,0.5,T,fit-eligible,MgCl2,3.0,ALGHAFRI(2012),1132.4993250300777,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_MgCl_T423K.txt,,rho,423.0,501.0,0.0,6.0,0.0,0.0,3.0,0.0,1151.23,0.5,T,fit-eligible,MgCl2,3.0,ALGHAFRI(2012),1135.861531378092,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_MgCl_T423K.txt,,rho,423.0,601.0,0.0,6.0,0.0,0.0,3.0,0.0,1154.39,0.5,T,fit-eligible,MgCl2,3.0,ALGHAFRI(2012),1139.1313403678998,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_MgCl_T423K.txt,,rho,423.0,686.0,0.0,6.0,0.0,0.0,3.0,0.0,1157.07,0.5,T,fit-eligible,MgCl2,3.0,ALGHAFRI(2012),1141.8413886278754,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_MgCl_T423K.txt,,rho,423.0,10.5,0.0,10.0,0.0,0.0,5.0,0.0,1243.3,0.5,T,fit-eligible,MgCl2,5.0,ALGHAFRI(2012),1241.6621911084183,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_MgCl_T423K.txt,,rho,423.0,100.2,0.0,10.0,0.0,0.0,5.0,0.0,1245.98,0.5,T,fit-eligible,MgCl2,5.0,ALGHAFRI(2012),1244.3106351954327,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_MgCl_T423K.txt,,rho,423.0,199.7,0.0,10.0,0.0,0.0,5.0,0.0,1248.69,0.5,T,fit-eligible,MgCl2,5.0,ALGHAFRI(2012),1247.1847082853753,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_MgCl_T423K.txt,,rho,423.0,299.0,0.0,10.0,0.0,0.0,5.0,0.0,1251.46,0.5,T,fit-eligible,MgCl2,5.0,ALGHAFRI(2012),1249.9887372302906,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_MgCl_T423K.txt,,rho,423.0,398.3,0.0,10.0,0.0,0.0,5.0,0.0,1254.16,0.5,T,fit-eligible,MgCl2,5.0,ALGHAFRI(2012),1252.731044142215,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_MgCl_T423K.txt,,rho,423.0,497.6,0.0,10.0,0.0,0.0,5.0,0.0,1256.84,0.5,T,fit-eligible,MgCl2,5.0,ALGHAFRI(2012),1255.4139665607868,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_MgCl_T423K.txt,,rho,423.0,596.8,0.0,10.0,0.0,0.0,5.0,0.0,1259.41,0.5,T,fit-eligible,MgCl2,5.0,ALGHAFRI(2012),1258.037108807283,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_MgCl_T423K.txt,,rho,423.0,681.2,0.0,10.0,0.0,0.0,5.0,0.0,1261.6,0.5,T,fit-eligible,MgCl2,5.0,ALGHAFRI(2012),1260.2255376864794,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_MgCl_T448K.txt,,rho,448.0,100.2,0.0,2.0,0.0,0.0,1.0,0.0,982.73,0.5,T,fit-eligible,MgCl2,1.0,ALGHAFRI(2012),969.1083311653825,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_MgCl_T448K.txt,,rho,448.0,199.7,0.0,2.0,0.0,0.0,1.0,0.0,987.82,0.5,T,fit-eligible,MgCl2,1.0,ALGHAFRI(2012),974.409567565099,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_MgCl_T448K.txt,,rho,448.0,299.0,0.0,2.0,0.0,0.0,1.0,0.0,992.59,0.5,T,fit-eligible,MgCl2,1.0,ALGHAFRI(2012),979.4640675521919,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_MgCl_T448K.txt,,rho,448.0,398.3,0.0,2.0,0.0,0.0,1.0,0.0,997.27,0.5,T,fit-eligible,MgCl2,1.0,ALGHAFRI(2012),984.3022615019552,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_MgCl_T448K.txt,,rho,448.0,497.6,0.0,2.0,0.0,0.0,1.0,0.0,1001.73,0.5,T,fit-eligible,MgCl2,1.0,ALGHAFRI(2012),988.941276896571,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_MgCl_T448K.txt,,rho,448.0,596.8,0.0,2.0,0.0,0.0,1.0,0.0,1006.15,0.5,T,fit-eligible,MgCl2,1.0,ALGHAFRI(2012),993.391840118208,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_MgCl_T448K.txt,,rho,448.0,681.2,0.0,2.0,0.0,0.0,1.0,0.0,1009.73,0.5,T,fit-eligible,MgCl2,1.0,ALGHAFRI(2012),997.0438397377521,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_MgCl_T448K.txt,,rho,448.0,11.0,0.0,6.0,0.0,0.0,3.0,0.0,1118.93,0.5,T,fit-eligible,MgCl2,3.0,ALGHAFRI(2012),1103.0708656185454,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_MgCl_T448K.txt,,rho,448.0,101.0,0.0,6.0,0.0,0.0,3.0,0.0,1122.27,0.5,T,fit-eligible,MgCl2,3.0,ALGHAFRI(2012),1106.578681202452,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_MgCl_T448K.txt,,rho,448.0,201.0,0.0,6.0,0.0,0.0,3.0,0.0,1126.0,0.5,T,fit-eligible,MgCl2,3.0,ALGHAFRI(2012),1110.3646805581368,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_MgCl_T448K.txt,,rho,448.0,301.0,0.0,6.0,0.0,0.0,3.0,0.0,1129.62,0.5,T,fit-eligible,MgCl2,3.0,ALGHAFRI(2012),1114.0393461588196,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_MgCl_T448K.txt,,rho,448.0,401.0,0.0,6.0,0.0,0.0,3.0,0.0,1133.07,0.5,T,fit-eligible,MgCl2,3.0,ALGHAFRI(2012),1117.6084989538892,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_MgCl_T448K.txt,,rho,448.0,501.0,0.0,6.0,0.0,0.0,3.0,0.0,1136.51,0.5,T,fit-eligible,MgCl2,3.0,ALGHAFRI(2012),1121.0775214710065,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_MgCl_T448K.txt,,rho,448.0,601.0,0.0,6.0,0.0,0.0,3.0,0.0,1139.92,0.5,T,fit-eligible,MgCl2,3.0,ALGHAFRI(2012),1124.4513951230758,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_MgCl_T448K.txt,,rho,448.0,686.0,0.0,6.0,0.0,0.0,3.0,0.0,1142.62,0.5,T,fit-eligible,MgCl2,3.0,ALGHAFRI(2012),1127.2478204145177,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_MgCl_T448K.txt,,rho,448.0,10.5,0.0,10.0,0.0,0.0,5.0,0.0,1230.19,0.5,T,fit-eligible,MgCl2,5.0,ALGHAFRI(2012),1228.9031062557933,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_MgCl_T448K.txt,,rho,448.0,100.2,0.0,10.0,0.0,0.0,5.0,0.0,1232.81,0.5,T,fit-eligible,MgCl2,5.0,ALGHAFRI(2012),1231.554589092765,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_MgCl_T448K.txt,,rho,448.0,199.7,0.0,10.0,0.0,0.0,5.0,0.0,1235.76,0.5,T,fit-eligible,MgCl2,5.0,ALGHAFRI(2012),1234.4334404199153,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_MgCl_T448K.txt,,rho,448.0,299.0,0.0,10.0,0.0,0.0,5.0,0.0,1238.61,0.5,T,fit-eligible,MgCl2,5.0,ALGHAFRI(2012),1237.243588099266,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_MgCl_T448K.txt,,rho,448.0,398.3,0.0,10.0,0.0,0.0,5.0,0.0,1241.42,0.5,T,fit-eligible,MgCl2,5.0,ALGHAFRI(2012),1239.993270467319,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_MgCl_T448K.txt,,rho,448.0,497.6,0.0,10.0,0.0,0.0,5.0,0.0,1244.17,0.5,T,fit-eligible,MgCl2,5.0,ALGHAFRI(2012),1242.6847173366193,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_MgCl_T448K.txt,,rho,448.0,596.8,0.0,10.0,0.0,0.0,5.0,0.0,1246.88,0.5,T,fit-eligible,MgCl2,5.0,ALGHAFRI(2012),1245.3174326438811,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_MgCl_T448K.txt,,rho,448.0,681.2,0.0,10.0,0.0,0.0,5.0,0.0,1249.11,0.5,T,fit-eligible,MgCl2,5.0,ALGHAFRI(2012),1247.5147800012996,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_MgCl_T473K.txt,,rho,473.0,100.2,0.0,2.0,0.0,0.0,1.0,0.0,960.31,0.5,T,fit-eligible,MgCl2,1.0,ALGHAFRI(2012),949.0558639416143,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_MgCl_T473K.txt,,rho,473.0,199.7,0.0,2.0,0.0,0.0,1.0,0.0,965.92,0.5,T,fit-eligible,MgCl2,1.0,ALGHAFRI(2012),954.8238949597938,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_MgCl_T473K.txt,,rho,473.0,299.0,0.0,2.0,0.0,0.0,1.0,0.0,971.25,0.5,T,fit-eligible,MgCl2,1.0,ALGHAFRI(2012),960.3107274136102,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_MgCl_T473K.txt,,rho,473.0,398.3,0.0,2.0,0.0,0.0,1.0,0.0,976.5,0.5,T,fit-eligible,MgCl2,1.0,ALGHAFRI(2012),965.551747488212,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_MgCl_T473K.txt,,rho,473.0,497.6,0.0,2.0,0.0,0.0,1.0,0.0,981.41,0.5,T,fit-eligible,MgCl2,1.0,ALGHAFRI(2012),970.5674319729025,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_MgCl_T473K.txt,,rho,473.0,596.8,0.0,2.0,0.0,0.0,1.0,0.0,986.2,0.5,T,fit-eligible,MgCl2,1.0,ALGHAFRI(2012),975.3709818634178,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_MgCl_T473K.txt,,rho,473.0,681.2,0.0,2.0,0.0,0.0,1.0,0.0,990.1,0.5,T,fit-eligible,MgCl2,1.0,ALGHAFRI(2012),979.3067843447742,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_MgCl_T473K.txt,,rho,473.0,101.0,0.0,6.0,0.0,0.0,3.0,0.0,1105.72,0.5,T,fit-eligible,MgCl2,3.0,ALGHAFRI(2012),1091.2499312410418,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_MgCl_T473K.txt,,rho,473.0,201.0,0.0,6.0,0.0,0.0,3.0,0.0,1109.63,0.5,T,fit-eligible,MgCl2,3.0,ALGHAFRI(2012),1095.1555204779222,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_MgCl_T473K.txt,,rho,473.0,301.0,0.0,6.0,0.0,0.0,3.0,0.0,1113.5,0.5,T,fit-eligible,MgCl2,3.0,ALGHAFRI(2012),1098.9464514674646,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_MgCl_T473K.txt,,rho,473.0,401.0,0.0,6.0,0.0,0.0,3.0,0.0,1117.27,0.5,T,fit-eligible,MgCl2,3.0,ALGHAFRI(2012),1102.6287251107583,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_MgCl_T473K.txt,,rho,473.0,501.0,0.0,6.0,0.0,0.0,3.0,0.0,1120.96,0.5,T,fit-eligible,MgCl2,3.0,ALGHAFRI(2012),1106.207876416325,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_MgCl_T473K.txt,,rho,473.0,601.0,0.0,6.0,0.0,0.0,3.0,0.0,1124.6,0.5,T,fit-eligible,MgCl2,3.0,ALGHAFRI(2012),1109.6890289935327,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_MgCl_T473K.txt,,rho,473.0,686.0,0.0,6.0,0.0,0.0,3.0,0.0,1127.48,0.5,T,fit-eligible,MgCl2,3.0,ALGHAFRI(2012),1112.5745096036892,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_MgCl_T473K.txt,,rho,473.0,100.2,0.0,10.0,0.0,0.0,5.0,0.0,1219.23,0.5,T,fit-eligible,MgCl2,5.0,ALGHAFRI(2012),1219.0131128838143,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_MgCl_T473K.txt,,rho,473.0,199.7,0.0,10.0,0.0,0.0,5.0,0.0,1222.3,0.5,T,fit-eligible,MgCl2,5.0,ALGHAFRI(2012),1221.8965694201113,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_MgCl_T473K.txt,,rho,473.0,299.0,0.0,10.0,0.0,0.0,5.0,0.0,1225.27,0.5,T,fit-eligible,MgCl2,5.0,ALGHAFRI(2012),1224.7126242156105,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_MgCl_T473K.txt,,rho,473.0,398.3,0.0,10.0,0.0,0.0,5.0,0.0,1228.28,0.5,T,fit-eligible,MgCl2,5.0,ALGHAFRI(2012),1227.4694123917973,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_MgCl_T473K.txt,,rho,473.0,497.6,0.0,10.0,0.0,0.0,5.0,0.0,1231.18,0.5,T,fit-eligible,MgCl2,5.0,ALGHAFRI(2012),1230.1690817083636,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_MgCl_T473K.txt,,rho,473.0,596.8,0.0,10.0,0.0,0.0,5.0,0.0,1234.02,0.5,T,fit-eligible,MgCl2,5.0,ALGHAFRI(2012),1232.8110327398372,rho
+rho_alghafri,ALGHAFRI(2012) / EXP_MgCl_T473K.txt,,rho,473.0,681.2,0.0,10.0,0.0,0.0,5.0,0.0,1236.38,0.5,T,fit-eligible,MgCl2,5.0,ALGHAFRI(2012),1235.0169770963669,rho
+rho_alghafri,ALGHAFRI(2013) / EXP_NaSO_T298K.txt,,rho,298.0,11.0,1.56,0.0,0.0,0.0,0.0,0.78,1089.58,0.5,T,fit-eligible,Na2SO4,0.78,ALGHAFRI(2013),1093.3793737016322,rho
+rho_alghafri,ALGHAFRI(2013) / EXP_NaSO_T298K.txt,,rho,298.0,101.0,1.56,0.0,0.0,0.0,0.0,0.78,1092.97,0.5,T,fit-eligible,Na2SO4,0.78,ALGHAFRI(2013),1097.2701762442298,rho
+rho_alghafri,ALGHAFRI(2013) / EXP_NaSO_T298K.txt,,rho,298.0,201.0,1.56,0.0,0.0,0.0,0.0,0.78,1096.83,0.5,T,fit-eligible,Na2SO4,0.78,ALGHAFRI(2013),1101.4185654494647,rho
+rho_alghafri,ALGHAFRI(2013) / EXP_NaSO_T298K.txt,,rho,298.0,301.0,1.56,0.0,0.0,0.0,0.0,0.78,1100.47,0.5,T,fit-eligible,Na2SO4,0.78,ALGHAFRI(2013),1105.3967153737808,rho
+rho_alghafri,ALGHAFRI(2013) / EXP_NaSO_T298K.txt,,rho,298.0,401.0,1.56,0.0,0.0,0.0,0.0,0.78,1104.07,0.5,T,fit-eligible,Na2SO4,0.78,ALGHAFRI(2013),1109.217213361724,rho
+rho_alghafri,ALGHAFRI(2013) / EXP_NaSO_T298K.txt,,rho,298.0,501.0,1.56,0.0,0.0,0.0,0.0,0.78,1107.68,0.5,T,fit-eligible,Na2SO4,0.78,ALGHAFRI(2013),1112.8912788475168,rho
+rho_alghafri,ALGHAFRI(2013) / EXP_NaSO_T298K.txt,,rho,298.0,601.0,1.56,0.0,0.0,0.0,0.0,0.78,1111.07,0.5,T,fit-eligible,Na2SO4,0.78,ALGHAFRI(2013),1116.4289523780083,rho
+rho_alghafri,ALGHAFRI(2013) / EXP_NaSO_T298K.txt,,rho,298.0,686.0,1.56,0.0,0.0,0.0,0.0,0.78,1113.99,0.5,T,fit-eligible,Na2SO4,0.78,ALGHAFRI(2013),1119.335507566806,rho
+rho_alghafri,ALGHAFRI(2013) / EXP_NaSO_T298K.txt,,rho,298.0,11.0,3.0,0.0,0.0,0.0,0.0,1.5,1164.61,0.5,T,fit-eligible,Na2SO4,1.5,ALGHAFRI(2013),1171.7273515705613,rho
+rho_alghafri,ALGHAFRI(2013) / EXP_NaSO_T298K.txt,,rho,298.0,101.0,3.0,0.0,0.0,0.0,0.0,1.5,1167.61,0.5,T,fit-eligible,Na2SO4,1.5,ALGHAFRI(2013),1176.1239687472605,rho
+rho_alghafri,ALGHAFRI(2013) / EXP_NaSO_T298K.txt,,rho,298.0,201.0,3.0,0.0,0.0,0.0,0.0,1.5,1170.98,0.5,T,fit-eligible,Na2SO4,1.5,ALGHAFRI(2013),1180.8120969322513,rho
+rho_alghafri,ALGHAFRI(2013) / EXP_NaSO_T298K.txt,,rho,298.0,301.0,3.0,0.0,0.0,0.0,0.0,1.5,1174.24,0.5,T,fit-eligible,Na2SO4,1.5,ALGHAFRI(2013),1185.3082268599226,rho
+rho_alghafri,ALGHAFRI(2013) / EXP_NaSO_T298K.txt,,rho,298.0,401.0,3.0,0.0,0.0,0.0,0.0,1.5,1177.46,0.5,T,fit-eligible,Na2SO4,1.5,ALGHAFRI(2013),1189.6264974585843,rho
+rho_alghafri,ALGHAFRI(2013) / EXP_NaSO_T298K.txt,,rho,298.0,501.0,3.0,0.0,0.0,0.0,0.0,1.5,1180.69,0.5,T,fit-eligible,Na2SO4,1.5,ALGHAFRI(2013),1193.7795279122706,rho
+rho_alghafri,ALGHAFRI(2013) / EXP_NaSO_T298K.txt,,rho,298.0,601.0,3.0,0.0,0.0,0.0,0.0,1.5,1183.64,0.5,T,fit-eligible,Na2SO4,1.5,ALGHAFRI(2013),1197.7786112113856,rho
+rho_alghafri,ALGHAFRI(2013) / EXP_NaSO_T298K.txt,,rho,298.0,686.0,3.0,0.0,0.0,0.0,0.0,1.5,1186.24,0.5,T,fit-eligible,Na2SO4,1.5,ALGHAFRI(2013),1201.064407784247,rho
+rho_alghafri,ALGHAFRI(2013) / EXP_NaSO_T323K.txt,,rho,323.0,11.0,1.56,0.0,0.0,0.0,0.0,0.78,1077.81,0.5,T,fit-eligible,Na2SO4,0.78,ALGHAFRI(2013),1075.7801261516674,rho
+rho_alghafri,ALGHAFRI(2013) / EXP_NaSO_T323K.txt,,rho,323.0,101.0,1.56,0.0,0.0,0.0,0.0,0.78,1081.15,0.5,T,fit-eligible,Na2SO4,0.78,ALGHAFRI(2013),1080.0186297571015,rho
+rho_alghafri,ALGHAFRI(2013) / EXP_NaSO_T323K.txt,,rho,323.0,201.0,1.56,0.0,0.0,0.0,0.0,0.78,1084.87,0.5,T,fit-eligible,Na2SO4,0.78,ALGHAFRI(2013),1084.5301013673648,rho
+rho_alghafri,ALGHAFRI(2013) / EXP_NaSO_T323K.txt,,rho,323.0,301.0,1.56,0.0,0.0,0.0,0.0,0.78,1088.46,0.5,T,fit-eligible,Na2SO4,0.78,ALGHAFRI(2013),1088.8494531035633,rho
+rho_alghafri,ALGHAFRI(2013) / EXP_NaSO_T323K.txt,,rho,323.0,401.0,1.56,0.0,0.0,0.0,0.0,0.78,1092.02,0.5,T,fit-eligible,Na2SO4,0.78,ALGHAFRI(2013),1092.9915635243112,rho
+rho_alghafri,ALGHAFRI(2013) / EXP_NaSO_T323K.txt,,rho,323.0,501.0,1.56,0.0,0.0,0.0,0.0,0.78,1095.52,0.5,T,fit-eligible,Na2SO4,0.78,ALGHAFRI(2013),1096.9696119294726,rho
+rho_alghafri,ALGHAFRI(2013) / EXP_NaSO_T323K.txt,,rho,323.0,601.0,1.56,0.0,0.0,0.0,0.0,0.78,1098.98,0.5,T,fit-eligible,Na2SO4,0.78,ALGHAFRI(2013),1100.7953300276292,rho
+rho_alghafri,ALGHAFRI(2013) / EXP_NaSO_T323K.txt,,rho,323.0,686.0,1.56,0.0,0.0,0.0,0.0,0.78,1101.8,0.5,T,fit-eligible,Na2SO4,0.78,ALGHAFRI(2013),1103.9352927798866,rho
+rho_alghafri,ALGHAFRI(2013) / EXP_NaSO_T323K.txt,,rho,323.0,11.0,3.0,0.0,0.0,0.0,0.0,1.5,1151.3,0.5,T,fit-eligible,Na2SO4,1.5,ALGHAFRI(2013),1154.4195689498667,rho
+rho_alghafri,ALGHAFRI(2013) / EXP_NaSO_T323K.txt,,rho,323.0,101.0,3.0,0.0,0.0,0.0,0.0,1.5,1154.41,0.5,T,fit-eligible,Na2SO4,1.5,ALGHAFRI(2013),1159.1608531547838,rho
+rho_alghafri,ALGHAFRI(2013) / EXP_NaSO_T323K.txt,,rho,323.0,201.0,3.0,0.0,0.0,0.0,0.0,1.5,1157.75,0.5,T,fit-eligible,Na2SO4,1.5,ALGHAFRI(2013),1164.2102675157141,rho
+rho_alghafri,ALGHAFRI(2013) / EXP_NaSO_T323K.txt,,rho,323.0,301.0,3.0,0.0,0.0,0.0,0.0,1.5,1161.0,0.5,T,fit-eligible,Na2SO4,1.5,ALGHAFRI(2013),1169.047204627699,rho
+rho_alghafri,ALGHAFRI(2013) / EXP_NaSO_T323K.txt,,rho,323.0,401.0,3.0,0.0,0.0,0.0,0.0,1.5,1164.24,0.5,T,fit-eligible,Na2SO4,1.5,ALGHAFRI(2013),1173.687896119049,rho
+rho_alghafri,ALGHAFRI(2013) / EXP_NaSO_T323K.txt,,rho,323.0,501.0,3.0,0.0,0.0,0.0,0.0,1.5,1167.41,0.5,T,fit-eligible,Na2SO4,1.5,ALGHAFRI(2013),1178.1467300071918,rho
+rho_alghafri,ALGHAFRI(2013) / EXP_NaSO_T323K.txt,,rho,323.0,601.0,3.0,0.0,0.0,0.0,0.0,1.5,1170.49,0.5,T,fit-eligible,Na2SO4,1.5,ALGHAFRI(2013),1182.4365508349406,rho
+rho_alghafri,ALGHAFRI(2013) / EXP_NaSO_T323K.txt,,rho,323.0,686.0,3.0,0.0,0.0,0.0,0.0,1.5,1173.08,0.5,T,fit-eligible,Na2SO4,1.5,ALGHAFRI(2013),1185.958633543529,rho
+rho_alghafri,ALGHAFRI(2013) / EXP_NaSO_T348K.txt,,rho,348.0,11.0,1.56,0.0,0.0,0.0,0.0,0.78,1063.59,0.5,T,fit-eligible,Na2SO4,0.78,ALGHAFRI(2013),1057.1973615400436,rho
+rho_alghafri,ALGHAFRI(2013) / EXP_NaSO_T348K.txt,,rho,348.0,101.0,1.56,0.0,0.0,0.0,0.0,0.78,1067.05,0.5,T,fit-eligible,Na2SO4,0.78,ALGHAFRI(2013),1061.8408878202538,rho
+rho_alghafri,ALGHAFRI(2013) / EXP_NaSO_T348K.txt,,rho,348.0,201.0,1.56,0.0,0.0,0.0,0.0,0.78,1070.84,0.5,T,fit-eligible,Na2SO4,0.78,ALGHAFRI(2013),1066.7729035345208,rho
+rho_alghafri,ALGHAFRI(2013) / EXP_NaSO_T348K.txt,,rho,348.0,301.0,1.56,0.0,0.0,0.0,0.0,0.78,1074.53,0.5,T,fit-eligible,Na2SO4,0.78,ALGHAFRI(2013),1071.4852724247867,rho
+rho_alghafri,ALGHAFRI(2013) / EXP_NaSO_T348K.txt,,rho,348.0,401.0,1.56,0.0,0.0,0.0,0.0,0.78,1078.24,0.5,T,fit-eligible,Na2SO4,0.78,ALGHAFRI(2013),1075.9959461787764,rho
+rho_alghafri,ALGHAFRI(2013) / EXP_NaSO_T348K.txt,,rho,348.0,501.0,1.56,0.0,0.0,0.0,0.0,0.78,1081.79,0.5,T,fit-eligible,Na2SO4,0.78,ALGHAFRI(2013),1080.3207049131324,rho
+rho_alghafri,ALGHAFRI(2013) / EXP_NaSO_T348K.txt,,rho,348.0,601.0,1.56,0.0,0.0,0.0,0.0,0.78,1085.27,0.5,T,fit-eligible,Na2SO4,0.78,ALGHAFRI(2013),1084.4735061038862,rho
+rho_alghafri,ALGHAFRI(2013) / EXP_NaSO_T348K.txt,,rho,348.0,686.0,1.56,0.0,0.0,0.0,0.0,0.78,1088.2,0.5,T,fit-eligible,Na2SO4,0.78,ALGHAFRI(2013),1087.877493393965,rho
+rho_alghafri,ALGHAFRI(2013) / EXP_NaSO_T348K.txt,,rho,348.0,11.0,3.0,0.0,0.0,0.0,0.0,1.5,1136.41,0.5,T,fit-eligible,Na2SO4,1.5,ALGHAFRI(2013),1135.9400902544028,rho
+rho_alghafri,ALGHAFRI(2013) / EXP_NaSO_T348K.txt,,rho,348.0,101.0,3.0,0.0,0.0,0.0,0.0,1.5,1139.53,0.5,T,fit-eligible,Na2SO4,1.5,ALGHAFRI(2013),1141.0843653522543,rho
+rho_alghafri,ALGHAFRI(2013) / EXP_NaSO_T348K.txt,,rho,348.0,201.0,3.0,0.0,0.0,0.0,0.0,1.5,1143.04,0.5,T,fit-eligible,Na2SO4,1.5,ALGHAFRI(2013),1146.5540711919139,rho
+rho_alghafri,ALGHAFRI(2013) / EXP_NaSO_T348K.txt,,rho,348.0,301.0,3.0,0.0,0.0,0.0,0.0,1.5,1146.45,0.5,T,fit-eligible,Na2SO4,1.5,ALGHAFRI(2013),1151.7855380213803,rho
+rho_alghafri,ALGHAFRI(2013) / EXP_NaSO_T348K.txt,,rho,348.0,401.0,3.0,0.0,0.0,0.0,0.0,1.5,1149.78,0.5,T,fit-eligible,Na2SO4,1.5,ALGHAFRI(2013),1156.7977453082815,rho
+rho_alghafri,ALGHAFRI(2013) / EXP_NaSO_T348K.txt,,rho,348.0,501.0,3.0,0.0,0.0,0.0,0.0,1.5,1153.06,0.5,T,fit-eligible,Na2SO4,1.5,ALGHAFRI(2013),1161.6074459970266,rho
+rho_alghafri,ALGHAFRI(2013) / EXP_NaSO_T348K.txt,,rho,348.0,601.0,3.0,0.0,0.0,0.0,0.0,1.5,1156.2,0.5,T,fit-eligible,Na2SO4,1.5,ALGHAFRI(2013),1166.2295066168613,rho
+rho_alghafri,ALGHAFRI(2013) / EXP_NaSO_T348K.txt,,rho,348.0,686.0,3.0,0.0,0.0,0.0,0.0,1.5,1158.87,0.5,T,fit-eligible,Na2SO4,1.5,ALGHAFRI(2013),1170.0206529622105,rho
+rho_alghafri,ALGHAFRI(2013) / EXP_NaSO_T373K.txt,,rho,373.0,11.0,1.56,0.0,0.0,0.0,0.0,0.78,1047.0,0.5,T,fit-eligible,Na2SO4,0.78,ALGHAFRI(2013),1037.3816386339615,rho
+rho_alghafri,ALGHAFRI(2013) / EXP_NaSO_T373K.txt,,rho,373.0,101.0,1.56,0.0,0.0,0.0,0.0,0.78,1050.62,0.5,T,fit-eligible,Na2SO4,0.78,ALGHAFRI(2013),1042.5033552062243,rho
+rho_alghafri,ALGHAFRI(2013) / EXP_NaSO_T373K.txt,,rho,373.0,201.0,1.56,0.0,0.0,0.0,0.0,0.78,1054.57,0.5,T,fit-eligible,Na2SO4,0.78,ALGHAFRI(2013),1047.9287103038903,rho
+rho_alghafri,ALGHAFRI(2013) / EXP_NaSO_T373K.txt,,rho,373.0,301.0,1.56,0.0,0.0,0.0,0.0,0.78,1058.52,0.5,T,fit-eligible,Na2SO4,0.78,ALGHAFRI(2013),1053.0992948493688,rho
+rho_alghafri,ALGHAFRI(2013) / EXP_NaSO_T373K.txt,,rho,373.0,401.0,1.56,0.0,0.0,0.0,0.0,0.78,1062.4,0.5,T,fit-eligible,Na2SO4,0.78,ALGHAFRI(2013),1058.0372508959865,rho
+rho_alghafri,ALGHAFRI(2013) / EXP_NaSO_T373K.txt,,rho,373.0,501.0,1.56,0.0,0.0,0.0,0.0,0.78,1066.07,0.5,T,fit-eligible,Na2SO4,0.78,ALGHAFRI(2013),1062.7618705098575,rho
+rho_alghafri,ALGHAFRI(2013) / EXP_NaSO_T373K.txt,,rho,373.0,601.0,1.56,0.0,0.0,0.0,0.0,0.78,1069.75,0.5,T,fit-eligible,Na2SO4,0.78,ALGHAFRI(2013),1067.2900853898832,rho
+rho_alghafri,ALGHAFRI(2013) / EXP_NaSO_T373K.txt,,rho,373.0,686.0,1.56,0.0,0.0,0.0,0.0,0.78,1072.82,0.5,T,fit-eligible,Na2SO4,0.78,ALGHAFRI(2013),1070.995853266751,rho
+rho_alghafri,ALGHAFRI(2013) / EXP_NaSO_T373K.txt,,rho,373.0,11.0,3.0,0.0,0.0,0.0,0.0,1.5,1119.57,0.5,T,fit-eligible,Na2SO4,1.5,ALGHAFRI(2013),1116.0362241819798,rho
+rho_alghafri,ALGHAFRI(2013) / EXP_NaSO_T373K.txt,,rho,373.0,101.0,3.0,0.0,0.0,0.0,0.0,1.5,1122.86,0.5,T,fit-eligible,Na2SO4,1.5,ALGHAFRI(2013),1121.6552338072222,rho
+rho_alghafri,ALGHAFRI(2013) / EXP_NaSO_T373K.txt,,rho,373.0,201.0,3.0,0.0,0.0,0.0,0.0,1.5,1126.48,0.5,T,fit-eligible,Na2SO4,1.5,ALGHAFRI(2013),1127.6174184274444,rho
+rho_alghafri,ALGHAFRI(2013) / EXP_NaSO_T373K.txt,,rho,373.0,301.0,3.0,0.0,0.0,0.0,0.0,1.5,1130.05,0.5,T,fit-eligible,Na2SO4,1.5,ALGHAFRI(2013),1133.3087581165446,rho
+rho_alghafri,ALGHAFRI(2013) / EXP_NaSO_T373K.txt,,rho,373.0,401.0,3.0,0.0,0.0,0.0,0.0,1.5,1133.55,0.5,T,fit-eligible,Na2SO4,1.5,ALGHAFRI(2013),1138.7519451323658,rho
+rho_alghafri,ALGHAFRI(2013) / EXP_NaSO_T373K.txt,,rho,373.0,501.0,3.0,0.0,0.0,0.0,0.0,1.5,1136.94,0.5,T,fit-eligible,Na2SO4,1.5,ALGHAFRI(2013),1143.9668547637475,rho
+rho_alghafri,ALGHAFRI(2013) / EXP_NaSO_T373K.txt,,rho,373.0,601.0,3.0,0.0,0.0,0.0,0.0,1.5,1140.35,0.5,T,fit-eligible,Na2SO4,1.5,ALGHAFRI(2013),1148.9710135731332,rho
+rho_alghafri,ALGHAFRI(2013) / EXP_NaSO_T373K.txt,,rho,373.0,686.0,3.0,0.0,0.0,0.0,0.0,1.5,1143.15,0.5,T,fit-eligible,Na2SO4,1.5,ALGHAFRI(2013),1153.070499321288,rho
+rho_alghafri,ALGHAFRI(2013) / EXP_NaSO_T398K.txt,,rho,398.0,11.0,1.56,0.0,0.0,0.0,0.0,0.78,1028.03,0.5,T,fit-eligible,Na2SO4,0.78,ALGHAFRI(2013),1016.0805255030298,rho
+rho_alghafri,ALGHAFRI(2013) / EXP_NaSO_T398K.txt,,rho,398.0,101.0,1.56,0.0,0.0,0.0,0.0,0.78,1032.04,0.5,T,fit-eligible,Na2SO4,0.78,ALGHAFRI(2013),1021.7733169659206,rho
+rho_alghafri,ALGHAFRI(2013) / EXP_NaSO_T398K.txt,,rho,398.0,201.0,1.56,0.0,0.0,0.0,0.0,0.78,1036.41,0.5,T,fit-eligible,Na2SO4,0.78,ALGHAFRI(2013),1027.783528655198,rho
+rho_alghafri,ALGHAFRI(2013) / EXP_NaSO_T398K.txt,,rho,398.0,301.0,1.56,0.0,0.0,0.0,0.0,0.78,1040.58,0.5,T,fit-eligible,Na2SO4,0.78,ALGHAFRI(2013),1033.4935379231763,rho
+rho_alghafri,ALGHAFRI(2013) / EXP_NaSO_T398K.txt,,rho,398.0,401.0,1.56,0.0,0.0,0.0,0.0,0.78,1044.61,0.5,T,fit-eligible,Na2SO4,0.78,ALGHAFRI(2013),1038.9313161557434,rho
+rho_alghafri,ALGHAFRI(2013) / EXP_NaSO_T398K.txt,,rho,398.0,501.0,1.56,0.0,0.0,0.0,0.0,0.78,1048.55,0.5,T,fit-eligible,Na2SO4,0.78,ALGHAFRI(2013),1044.120982586029,rho
+rho_alghafri,ALGHAFRI(2013) / EXP_NaSO_T398K.txt,,rho,398.0,601.0,1.56,0.0,0.0,0.0,0.0,0.78,1052.44,0.5,T,fit-eligible,Na2SO4,0.78,ALGHAFRI(2013),1049.0834970746428,rho
+rho_alghafri,ALGHAFRI(2013) / EXP_NaSO_T398K.txt,,rho,398.0,686.0,1.56,0.0,0.0,0.0,0.0,0.78,1055.65,0.5,T,fit-eligible,Na2SO4,0.78,ALGHAFRI(2013),1053.1367988992681,rho
+rho_alghafri,ALGHAFRI(2013) / EXP_NaSO_T398K.txt,,rho,398.0,11.0,3.0,0.0,0.0,0.0,0.0,1.5,1100.73,0.5,T,fit-eligible,Na2SO4,1.5,ALGHAFRI(2013),1094.4651513081183,rho
+rho_alghafri,ALGHAFRI(2013) / EXP_NaSO_T398K.txt,,rho,398.0,101.0,3.0,0.0,0.0,0.0,0.0,1.5,1104.32,0.5,T,fit-eligible,Na2SO4,1.5,ALGHAFRI(2013),1100.6462861615087,rho
+rho_alghafri,ALGHAFRI(2013) / EXP_NaSO_T398K.txt,,rho,398.0,201.0,3.0,0.0,0.0,0.0,0.0,1.5,1108.32,0.5,T,fit-eligible,Na2SO4,1.5,ALGHAFRI(2013),1107.1881962337384,rho
+rho_alghafri,ALGHAFRI(2013) / EXP_NaSO_T398K.txt,,rho,398.0,301.0,3.0,0.0,0.0,0.0,0.0,1.5,1112.1,0.5,T,fit-eligible,Na2SO4,1.5,ALGHAFRI(2013),1113.4178489227054,rho
+rho_alghafri,ALGHAFRI(2013) / EXP_NaSO_T398K.txt,,rho,398.0,401.0,3.0,0.0,0.0,0.0,0.0,1.5,1115.8,0.5,T,fit-eligible,Na2SO4,1.5,ALGHAFRI(2013),1119.36293467638,rho
+rho_alghafri,ALGHAFRI(2013) / EXP_NaSO_T398K.txt,,rho,398.0,501.0,3.0,0.0,0.0,0.0,0.0,1.5,1119.47,0.5,T,fit-eligible,Na2SO4,1.5,ALGHAFRI(2013),1125.0475074435817,rho
+rho_alghafri,ALGHAFRI(2013) / EXP_NaSO_T398K.txt,,rho,398.0,601.0,3.0,0.0,0.0,0.0,0.0,1.5,1123.02,0.5,T,fit-eligible,Na2SO4,1.5,ALGHAFRI(2013),1130.492619553813,rho
+rho_alghafri,ALGHAFRI(2013) / EXP_NaSO_T398K.txt,,rho,398.0,686.0,3.0,0.0,0.0,0.0,0.0,1.5,1125.97,0.5,T,fit-eligible,Na2SO4,1.5,ALGHAFRI(2013),1134.9465886865555,rho
+rho_alghafri,ALGHAFRI(2013) / EXP_NaSO_T423K.txt,,rho,423.0,11.0,1.56,0.0,0.0,0.0,0.0,0.78,1006.98,0.5,T,fit-eligible,Na2SO4,0.78,ALGHAFRI(2013),993.0255871622815,rho
+rho_alghafri,ALGHAFRI(2013) / EXP_NaSO_T423K.txt,,rho,423.0,101.0,1.56,0.0,0.0,0.0,0.0,0.78,1011.36,0.5,T,fit-eligible,Na2SO4,0.78,ALGHAFRI(2013),999.4078486799266,rho
+rho_alghafri,ALGHAFRI(2013) / EXP_NaSO_T423K.txt,,rho,423.0,201.0,1.56,0.0,0.0,0.0,0.0,0.78,1016.13,0.5,T,fit-eligible,Na2SO4,0.78,ALGHAFRI(2013),1006.1181230067705,rho
+rho_alghafri,ALGHAFRI(2013) / EXP_NaSO_T423K.txt,,rho,423.0,301.0,1.56,0.0,0.0,0.0,0.0,0.78,1020.77,0.5,T,fit-eligible,Na2SO4,0.78,ALGHAFRI(2013),1012.4686066853699,rho
+rho_alghafri,ALGHAFRI(2013) / EXP_NaSO_T423K.txt,,rho,423.0,401.0,1.56,0.0,0.0,0.0,0.0,0.78,1025.11,0.5,T,fit-eligible,Na2SO4,0.78,ALGHAFRI(2013),1018.495549376172,rho
+rho_alghafri,ALGHAFRI(2013) / EXP_NaSO_T423K.txt,,rho,423.0,501.0,1.56,0.0,0.0,0.0,0.0,0.78,1029.51,0.5,T,fit-eligible,Na2SO4,0.78,ALGHAFRI(2013),1024.229810699881,rho
+rho_alghafri,ALGHAFRI(2013) / EXP_NaSO_T423K.txt,,rho,423.0,601.0,1.56,0.0,0.0,0.0,0.0,0.78,1033.66,0.5,T,fit-eligible,Na2SO4,0.78,ALGHAFRI(2013),1029.6979002636792,rho
+rho_alghafri,ALGHAFRI(2013) / EXP_NaSO_T423K.txt,,rho,423.0,686.0,1.56,0.0,0.0,0.0,0.0,0.78,1037.1,0.5,T,fit-eligible,Na2SO4,0.78,ALGHAFRI(2013),1034.1537355217952,rho
+rho_alghafri,ALGHAFRI(2013) / EXP_NaSO_T423K.txt,,rho,423.0,11.0,3.0,0.0,0.0,0.0,0.0,1.5,1080.12,0.5,T,fit-eligible,Na2SO4,1.5,ALGHAFRI(2013),1070.9862262000743,rho
+rho_alghafri,ALGHAFRI(2013) / EXP_NaSO_T423K.txt,,rho,423.0,101.0,3.0,0.0,0.0,0.0,0.0,1.5,1084.06,0.5,T,fit-eligible,Na2SO4,1.5,ALGHAFRI(2013),1077.835493629144,rho
+rho_alghafri,ALGHAFRI(2013) / EXP_NaSO_T423K.txt,,rho,423.0,201.0,3.0,0.0,0.0,0.0,0.0,1.5,1088.31,0.5,T,fit-eligible,Na2SO4,1.5,ALGHAFRI(2013),1085.0619980600698,rho
+rho_alghafri,ALGHAFRI(2013) / EXP_NaSO_T423K.txt,,rho,423.0,301.0,3.0,0.0,0.0,0.0,0.0,1.5,1092.62,0.5,T,fit-eligible,Na2SO4,1.5,ALGHAFRI(2013),1091.9234310176746,rho
+rho_alghafri,ALGHAFRI(2013) / EXP_NaSO_T423K.txt,,rho,423.0,401.0,3.0,0.0,0.0,0.0,0.0,1.5,1096.64,0.5,T,fit-eligible,Na2SO4,1.5,ALGHAFRI(2013),1098.4542793459948,rho
+rho_alghafri,ALGHAFRI(2013) / EXP_NaSO_T423K.txt,,rho,423.0,501.0,3.0,0.0,0.0,0.0,0.0,1.5,1100.57,0.5,T,fit-eligible,Na2SO4,1.5,ALGHAFRI(2013),1104.6842155985423,rho
+rho_alghafri,ALGHAFRI(2013) / EXP_NaSO_T423K.txt,,rho,423.0,601.0,3.0,0.0,0.0,0.0,0.0,1.5,1104.44,0.5,T,fit-eligible,Na2SO4,1.5,ALGHAFRI(2013),1110.6389748791435,rho
+rho_alghafri,ALGHAFRI(2013) / EXP_NaSO_T423K.txt,,rho,423.0,686.0,3.0,0.0,0.0,0.0,0.0,1.5,1107.66,0.5,T,fit-eligible,Na2SO4,1.5,ALGHAFRI(2013),1115.501030537582,rho
+rho_alghafri,ALGHAFRI(2013) / EXP_NaSO_T448K.txt,,rho,448.0,11.0,1.56,0.0,0.0,0.0,0.0,0.78,983.81,0.5,T,fit-eligible,Na2SO4,0.78,ALGHAFRI(2013),967.919984935104,rho
+rho_alghafri,ALGHAFRI(2013) / EXP_NaSO_T448K.txt,,rho,448.0,101.0,1.56,0.0,0.0,0.0,0.0,0.78,988.74,0.5,T,fit-eligible,Na2SO4,0.78,ALGHAFRI(2013),975.1440131014523,rho
+rho_alghafri,ALGHAFRI(2013) / EXP_NaSO_T448K.txt,,rho,448.0,201.0,1.56,0.0,0.0,0.0,0.0,0.78,994.07,0.5,T,fit-eligible,Na2SO4,0.78,ALGHAFRI(2013),982.7002784934348,rho
+rho_alghafri,ALGHAFRI(2013) / EXP_NaSO_T448K.txt,,rho,448.0,301.0,1.56,0.0,0.0,0.0,0.0,0.78,998.93,0.5,T,fit-eligible,Na2SO4,0.78,ALGHAFRI(2013),989.8174234262606,rho
+rho_alghafri,ALGHAFRI(2013) / EXP_NaSO_T448K.txt,,rho,448.0,401.0,1.56,0.0,0.0,0.0,0.0,0.78,1004.1,0.5,T,fit-eligible,Na2SO4,0.78,ALGHAFRI(2013),996.5437054006677,rho
+rho_alghafri,ALGHAFRI(2013) / EXP_NaSO_T448K.txt,,rho,448.0,501.0,1.56,0.0,0.0,0.0,0.0,0.78,1008.75,0.5,T,fit-eligible,Na2SO4,0.78,ALGHAFRI(2013),1002.9195806685525,rho
+rho_alghafri,ALGHAFRI(2013) / EXP_NaSO_T448K.txt,,rho,448.0,601.0,1.56,0.0,0.0,0.0,0.0,0.78,1013.33,0.5,T,fit-eligible,Na2SO4,0.78,ALGHAFRI(2013),1008.9793197548427,rho
+rho_alghafri,ALGHAFRI(2013) / EXP_NaSO_T448K.txt,,rho,448.0,686.0,1.56,0.0,0.0,0.0,0.0,0.78,1017.15,0.5,T,fit-eligible,Na2SO4,0.78,ALGHAFRI(2013),1013.9035571484144,rho
+rho_alghafri,ALGHAFRI(2013) / EXP_NaSO_T448K.txt,,rho,448.0,11.0,3.0,0.0,0.0,0.0,0.0,1.5,1057.71,0.5,T,fit-eligible,Na2SO4,1.5,ALGHAFRI(2013),1045.3589882533938,rho
+rho_alghafri,ALGHAFRI(2013) / EXP_NaSO_T448K.txt,,rho,448.0,101.0,3.0,0.0,0.0,0.0,0.0,1.5,1062.06,0.5,T,fit-eligible,Na2SO4,1.5,ALGHAFRI(2013),1053.0045839137613,rho
+rho_alghafri,ALGHAFRI(2013) / EXP_NaSO_T448K.txt,,rho,448.0,201.0,3.0,0.0,0.0,0.0,0.0,1.5,1067.0,0.5,T,fit-eligible,Na2SO4,1.5,ALGHAFRI(2013),1061.0411168362514,rho
+rho_alghafri,ALGHAFRI(2013) / EXP_NaSO_T448K.txt,,rho,448.0,301.0,3.0,0.0,0.0,0.0,0.0,1.5,1071.61,0.5,T,fit-eligible,Na2SO4,1.5,ALGHAFRI(2013),1068.64498511551,rho
+rho_alghafri,ALGHAFRI(2013) / EXP_NaSO_T448K.txt,,rho,448.0,401.0,3.0,0.0,0.0,0.0,0.0,1.5,1076.11,0.5,T,fit-eligible,Na2SO4,1.5,ALGHAFRI(2013),1075.8599992105899,rho
+rho_alghafri,ALGHAFRI(2013) / EXP_NaSO_T448K.txt,,rho,448.0,501.0,3.0,0.0,0.0,0.0,0.0,1.5,1080.33,0.5,T,fit-eligible,Na2SO4,1.5,ALGHAFRI(2013),1082.7234209967046,rho
+rho_alghafri,ALGHAFRI(2013) / EXP_NaSO_T448K.txt,,rho,448.0,601.0,3.0,0.0,0.0,0.0,0.0,1.5,1084.59,0.5,T,fit-eligible,Na2SO4,1.5,ALGHAFRI(2013),1089.2672296588873,rho
+rho_alghafri,ALGHAFRI(2013) / EXP_NaSO_T448K.txt,,rho,448.0,686.0,3.0,0.0,0.0,0.0,0.0,1.5,1088.14,0.5,T,fit-eligible,Na2SO4,1.5,ALGHAFRI(2013),1094.5989577429611,rho
+rho_alghafri,ALGHAFRI(2013) / EXP_NaSO_T473K.txt,,rho,473.0,101.0,1.56,0.0,0.0,0.0,0.0,0.78,963.68,0.5,T,fit-eligible,Na2SO4,0.78,ALGHAFRI(2013),948.6906581377847,rho
+rho_alghafri,ALGHAFRI(2013) / EXP_NaSO_T473K.txt,,rho,473.0,201.0,1.56,0.0,0.0,0.0,0.0,0.78,969.72,0.5,T,fit-eligible,Na2SO4,0.78,ALGHAFRI(2013),957.2793295719762,rho
+rho_alghafri,ALGHAFRI(2013) / EXP_NaSO_T473K.txt,,rho,473.0,301.0,1.56,0.0,0.0,0.0,0.0,0.78,975.48,0.5,T,fit-eligible,Na2SO4,0.78,ALGHAFRI(2013),965.3215537297765,rho
+rho_alghafri,ALGHAFRI(2013) / EXP_NaSO_T473K.txt,,rho,473.0,401.0,1.56,0.0,0.0,0.0,0.0,0.78,981.03,0.5,T,fit-eligible,Na2SO4,0.78,ALGHAFRI(2013),972.8834267350652,rho
+rho_alghafri,ALGHAFRI(2013) / EXP_NaSO_T473K.txt,,rho,473.0,501.0,1.56,0.0,0.0,0.0,0.0,0.78,986.37,0.5,T,fit-eligible,Na2SO4,0.78,ALGHAFRI(2013),980.0193083532221,rho
+rho_alghafri,ALGHAFRI(2013) / EXP_NaSO_T473K.txt,,rho,473.0,601.0,1.56,0.0,0.0,0.0,0.0,0.78,991.46,0.5,T,fit-eligible,Na2SO4,0.78,ALGHAFRI(2013),986.7745134934027,rho
+rho_alghafri,ALGHAFRI(2013) / EXP_NaSO_T473K.txt,,rho,473.0,686.0,1.56,0.0,0.0,0.0,0.0,0.78,995.65,0.5,T,fit-eligible,Na2SO4,0.78,ALGHAFRI(2013),992.2458397010776,rho
+rho_alghafri,ALGHAFRI(2013) / EXP_NaSO_T473K.txt,,rho,473.0,101.0,3.0,0.0,0.0,0.0,0.0,1.5,1038.23,0.5,T,fit-eligible,Na2SO4,1.5,ALGHAFRI(2013),1025.9450201347036,rho
+rho_alghafri,ALGHAFRI(2013) / EXP_NaSO_T473K.txt,,rho,473.0,201.0,3.0,0.0,0.0,0.0,0.0,1.5,1043.59,0.5,T,fit-eligible,Na2SO4,1.5,ALGHAFRI(2013),1034.9403596852947,rho
+rho_alghafri,ALGHAFRI(2013) / EXP_NaSO_T473K.txt,,rho,473.0,301.0,3.0,0.0,0.0,0.0,0.0,1.5,1048.78,0.5,T,fit-eligible,Na2SO4,1.5,ALGHAFRI(2013),1043.4164099864488,rho
+rho_alghafri,ALGHAFRI(2013) / EXP_NaSO_T473K.txt,,rho,473.0,401.0,3.0,0.0,0.0,0.0,0.0,1.5,1053.91,0.5,T,fit-eligible,Na2SO4,1.5,ALGHAFRI(2013),1051.4297985564797,rho
+rho_alghafri,ALGHAFRI(2013) / EXP_NaSO_T473K.txt,,rho,473.0,501.0,3.0,0.0,0.0,0.0,0.0,1.5,1058.64,0.5,T,fit-eligible,Na2SO4,1.5,ALGHAFRI(2013),1059.0280603648328,rho
+rho_alghafri,ALGHAFRI(2013) / EXP_NaSO_T473K.txt,,rho,473.0,601.0,3.0,0.0,0.0,0.0,0.0,1.5,1063.34,0.5,T,fit-eligible,Na2SO4,1.5,ALGHAFRI(2013),1066.2515326002017,rho
+rho_alghafri,ALGHAFRI(2013) / EXP_NaSO_T473K.txt,,rho,473.0,686.0,3.0,0.0,0.0,0.0,0.0,1.5,1067.18,0.5,T,fit-eligible,Na2SO4,1.5,ALGHAFRI(2013),1072.1227540743726,rho
+haas1976,Haas1976_USGS1421A_T1_4_9_18,,psat_ratio,373.15,,1.0,1.0,0.0,0.0,0.0,0.0,0.9664363277,0.002,R,fit-eligible,,1.0,Haas1976_USGS1421A_T1_4_9_18,0.9667728686269886,psat
+haas1976,Haas1976_USGS1421A_T1_4_9_18,,psat_ratio,398.15,,1.0,1.0,0.0,0.0,0.0,0.0,0.9655320982,0.002,R,fit-eligible,,1.0,Haas1976_USGS1421A_T1_4_9_18,0.9669668507161671,psat
+haas1976,Haas1976_USGS1421A_T1_4_9_18,,psat_ratio,423.15,,1.0,1.0,0.0,0.0,0.0,0.0,0.9657563025,0.002,R,fit-eligible,,1.0,Haas1976_USGS1421A_T1_4_9_18,0.9670978120102777,psat
+haas1976,Haas1976_USGS1421A_T1_4_9_18,,psat_ratio,448.15,,1.0,1.0,0.0,0.0,0.0,0.0,0.9658263305,0.002,R,fit-eligible,,1.0,Haas1976_USGS1421A_T1_4_9_18,0.9671021803815144,psat
+haas1976,Haas1976_USGS1421A_T1_4_9_18,,psat_ratio,473.15,,1.0,1.0,0.0,0.0,0.0,0.0,0.9659142067,0.002,R,fit-eligible,,1.0,Haas1976_USGS1421A_T1_4_9_18,0.9669093168754903,psat
+haas1976,Haas1976_USGS1421A_T1_4_9_18,,psat_ratio,498.15,,1.0,1.0,0.0,0.0,0.0,0.0,0.9657308657,0.002,R,fit-eligible,,1.0,Haas1976_USGS1421A_T1_4_9_18,0.9664279697712651,psat
+haas1976,Haas1976_USGS1421A_T1_4_9_18,,psat_ratio,523.15,,1.0,1.0,0.0,0.0,0.0,0.0,0.9655319791,0.002,R,fit-eligible,,1.0,Haas1976_USGS1421A_T1_4_9_18,0.9655259561915449,psat
+haas1976,Haas1976_USGS1421A_T1_4_9_18,,psat_ratio,373.15,,3.0,3.0,0.0,0.0,0.0,0.0,0.8943731491,0.002,R,fit-eligible,,3.0,Haas1976_USGS1421A_T1_4_9_18,0.8925244164784631,psat
+haas1976,Haas1976_USGS1421A_T1_4_9_18,,psat_ratio,398.15,,3.0,3.0,0.0,0.0,0.0,0.0,0.8940112021,0.002,R,fit-eligible,,3.0,Haas1976_USGS1421A_T1_4_9_18,0.8942892461473126,psat
+haas1976,Haas1976_USGS1421A_T1_4_9_18,,psat_ratio,423.15,,3.0,3.0,0.0,0.0,0.0,0.0,0.8943277311,0.002,R,fit-eligible,,3.0,Haas1976_USGS1421A_T1_4_9_18,0.8960947363956244,psat
+haas1976,Haas1976_USGS1421A_T1_4_9_18,,psat_ratio,448.15,,3.0,3.0,0.0,0.0,0.0,0.0,0.8944537815,0.002,R,fit-eligible,,3.0,Haas1976_USGS1421A_T1_4_9_18,0.8975752477933379,psat
+haas1976,Haas1976_USGS1421A_T1_4_9_18,,psat_ratio,473.15,,3.0,3.0,0.0,0.0,0.0,0.0,0.8943983536,0.002,R,fit-eligible,,3.0,Haas1976_USGS1421A_T1_4_9_18,0.8983381721997756,psat
+haas1976,Haas1976_USGS1421A_T1_4_9_18,,psat_ratio,498.15,,3.0,3.0,0.0,0.0,0.0,0.0,0.8939382058,0.002,R,fit-eligible,,3.0,Haas1976_USGS1421A_T1_4_9_18,0.8979089805284787,psat
+haas1976,Haas1976_USGS1421A_T1_4_9_18,,psat_ratio,523.15,,3.0,3.0,0.0,0.0,0.0,0.0,0.8933779163,0.002,R,fit-eligible,,3.0,Haas1976_USGS1421A_T1_4_9_18,0.8956607932970393,psat
+haas1976,Haas1976_USGS1421A_T1_4_9_18,,psat_ratio,373.15,,6.0,6.0,0.0,0.0,0.0,0.0,0.7729516288,0.002,R,fit-eligible,,6.0,Haas1976_USGS1421A_T1_4_9_18,0.7706651521965984,psat
+haas1976,Haas1976_USGS1421A_T1_4_9_18,,psat_ratio,398.15,,6.0,6.0,0.0,0.0,0.0,0.0,0.7772511848,0.002,R,fit-eligible,,6.0,Haas1976_USGS1421A_T1_4_9_18,0.7751698437786132,psat
+haas1976,Haas1976_USGS1421A_T1_4_9_18,,psat_ratio,423.15,,6.0,6.0,0.0,0.0,0.0,0.0,0.781302521,0.002,R,fit-eligible,,6.0,Haas1976_USGS1421A_T1_4_9_18,0.7801558349366513,psat
+haas1976,Haas1976_USGS1421A_T1_4_9_18,,psat_ratio,448.15,,6.0,6.0,0.0,0.0,0.0,0.0,0.7846498599,0.002,R,fit-eligible,,6.0,Haas1976_USGS1421A_T1_4_9_18,0.7847917838329828,psat
+haas1976,Haas1976_USGS1421A_T1_4_9_18,,psat_ratio,473.15,,6.0,6.0,0.0,0.0,0.0,0.0,0.7873175124,0.002,R,fit-eligible,,6.0,Haas1976_USGS1421A_T1_4_9_18,0.7882364132312663,psat
+haas1976,Haas1976_USGS1421A_T1_4_9_18,,psat_ratio,498.15,,6.0,6.0,0.0,0.0,0.0,0.0,0.7892487453,0.002,R,fit-eligible,,6.0,Haas1976_USGS1421A_T1_4_9_18,0.7895504436247535,psat
+haas1976,Haas1976_USGS1421A_T1_4_9_18,,psat_ratio,523.15,,6.0,6.0,0.0,0.0,0.0,0.0,0.7906275141,0.002,R,fit-eligible,,6.0,Haas1976_USGS1421A_T1_4_9_18,0.7875892372477814,psat
+eps_r_harness,MariboMogensen2013_Fig8_digitized,,eps_r,298.15,1.0,0.0,0.0,0.0,0.0,0.0,0.0,78.0,8.0,T,fit-eligible,,0.0,MariboMogensen2013_Fig8_digitized,78.38451984544224,eps
+eps_r_harness,MariboMogensen2013_Fig8_digitized,,eps_r,298.15,1.0,0.25,0.25,0.0,0.0,0.0,0.0,73.0,8.0,T,fit-eligible,,0.25,MariboMogensen2013_Fig8_digitized,76.42001976399318,eps
+eps_r_harness,MariboMogensen2013_Fig8_digitized,,eps_r,298.15,1.0,0.5,0.5,0.0,0.0,0.0,0.0,70.0,8.0,T,fit-eligible,,0.5,MariboMogensen2013_Fig8_digitized,74.53430558164365,eps
+eps_r_harness,MariboMogensen2013_Fig8_digitized,,eps_r,298.15,1.0,0.75,0.75,0.0,0.0,0.0,0.0,67.0,8.0,T,fit-eligible,,0.75,MariboMogensen2013_Fig8_digitized,72.73109492104142,eps
+eps_r_harness,MariboMogensen2013_Fig8_digitized,,eps_r,298.15,1.0,1.0,1.0,0.0,0.0,0.0,0.0,65.0,8.0,T,fit-eligible,,1.0,MariboMogensen2013_Fig8_digitized,71.00811352485037,eps
+eps_r_harness,MariboMogensen2013_Fig8_digitized,,eps_r,298.15,1.0,1.5,1.5,0.0,0.0,0.0,0.0,60.0,8.0,T,fit-eligible,,1.5,MariboMogensen2013_Fig8_digitized,67.78940499209276,eps
+eps_r_harness,MariboMogensen2013_Fig8_digitized,,eps_r,298.15,1.0,2.0,2.0,0.0,0.0,0.0,0.0,56.0,8.0,T,fit-eligible,,2.0,MariboMogensen2013_Fig8_digitized,64.8499133816431,eps
+eps_r_harness,MariboMogensen2013_Fig8_digitized,,eps_r,298.15,1.0,3.0,3.0,0.0,0.0,0.0,0.0,47.0,8.0,T,fit-eligible,,3.0,MariboMogensen2013_Fig8_digitized,59.70043544887847,eps
+eps_r_harness,MariboMogensen2013_Fig8_digitized,,eps_r,298.15,1.0,3.5,3.5,0.0,0.0,0.0,0.0,40.0,8.0,T,fit-eligible,,3.5,MariboMogensen2013_Fig8_digitized,57.44212379862692,eps
+eps_r_harness,MariboMogensen2013_Fig8_digitized,,eps_r,298.15,1.0,4.0,4.0,0.0,0.0,0.0,0.0,44.0,8.0,T,fit-eligible,,4.0,MariboMogensen2013_Fig8_digitized,55.36659754103258,eps
+eps_r_harness,MariboMogensen2013_Fig8_digitized,,eps_r,298.15,1.0,4.5,4.5,0.0,0.0,0.0,0.0,39.0,8.0,T,fit-eligible,,4.5,MariboMogensen2013_Fig8_digitized,53.45557219032928,eps
+eps_r_harness,MariboMogensen2013_Fig8_digitized,,eps_r,298.15,1.0,5.0,5.0,0.0,0.0,0.0,0.0,41.0,8.0,T,fit-eligible,,5.0,MariboMogensen2013_Fig8_digitized,51.69279317697789,eps
+eps_r_harness,MariboMogensen2013_Fig8_digitized,,eps_r,298.15,1.0,5.5,5.5,0.0,0.0,0.0,0.0,38.0,8.0,T,fit-eligible,,5.5,MariboMogensen2013_Fig8_digitized,50.06382494343818,eps
