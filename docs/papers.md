@@ -4,8 +4,10 @@ This repository holds the code of five journal articles by J. Moortgat and
 A. Firoozabadi, the first three with F. M. Coelho. Throughout the repository
 they are called **Paper I**, **Paper II**, **Paper III**, **Paper IV** and
 the **PR paper**. Paper IV, accepted in *Energy & Fuels*, introduces
-ms-eCPA+; the PR paper, published earlier, extends it. The names are ours;
-the journals do not use them.
+ms-eCPA+; the PR paper, published earlier, extends it. A sixth article,
+**Paper V** (J. Moortgat), compares these models with five others; its code
+is in its own repository (see below). The names are ours; the journals do
+not use them.
 
 | Name | Article | Model | Code | Executable paper |
 |---|---|---|---|---|
@@ -14,13 +16,14 @@ the journals do not use them.
 | Paper III | *Energy Fuels* 2026, 40, 24867–24882 | ms-eCPA, stability and flash computations, more gases | [`multisalt/`](../multisalt/README.md) (package `ms_ecpa`) | [`ms_ecpa_flash_paper.ipynb`](../notebooks/ms_ecpa_flash_paper.ipynb) |
 | Paper IV | *Energy Fuels*, accepted (2026) | ms-eCPA+, explicit ion hydration | [`multisalt/papers/ms_ecpa_plus_hydration/`](../multisalt/papers/ms_ecpa_plus_hydration/README.md) (package `ms_ecpa_plus`) | [`ms_ecpa_plus_hydration_paper.ipynb`](../notebooks/ms_ecpa_plus_hydration_paper.ipynb) |
 | PR paper | *Ind. Eng. Chem. Res.* 2026, 65, 25497–25513 | ms-eCPA+ with the SRK and with the PR cubic term | [`multisalt/papers/ms_ecpa_plus_pr_srk/`](../multisalt/papers/ms_ecpa_plus_pr_srk/README.md) (package `ms_ecpa_plus`) | [`ms_ecpa_plus_pr_srk_paper.ipynb`](../notebooks/ms_ecpa_plus_pr_srk_paper.ipynb) |
+| Paper V | *Fuel* 2027, 433, 142685 | eight models, among them ms-eCPA, ms-eCPA+ and ms-eCPA+(PR) | [gas-brine-eos-benchmark](https://github.com/jmoortgat/gas-brine-eos-benchmark) (own repository) | [`paperV_eight_model_benchmark.ipynb`](https://jmoortgat.github.io/gas-brine-eos-benchmark/notebooks/paperV_eight_model_benchmark.html) |
 
 Each executable paper is a Jupyter notebook with the full text of the
 article and its Supporting Information, and code cells that regenerate every
 figure and table. [`models.md`](models.md) compares the models and
 explains which one to use.
 
-The four published articles are open access under the
+The five published articles are open access under the
 [Creative Commons Attribution 4.0 license](https://creativecommons.org/licenses/by/4.0/).
 The notebook of Paper IV holds the accepted manuscript.
 
@@ -187,9 +190,9 @@ Research* **2026**, 65 (48), 25497–25513.
   the corrected Table 1), the SRK curves of the SI k_ij figure, and the
   caloric row of the table-of-contents graphic.
 
-## Benchmark paper (separate repository)
+## Paper V (separate repository)
 
-J. Moortgat. A comprehensive benchmark of eight thermodynamic models for gas–brine phase equilibria. *Fuel* **2026**, article 142685.
+J. Moortgat. A comprehensive benchmark of eight thermodynamic models for gas–brine phase equilibria. *Fuel* **2027**, 433, 142685.
 [doi:10.1016/j.fuel.2026.142685](https://doi.org/10.1016/j.fuel.2026.142685)
 
 - **Content.** ms-eCPA, ms-eCPA+ and ms-eCPA+(PR) compared with the

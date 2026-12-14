@@ -10,9 +10,10 @@
 [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.22212018-1682D4.svg?style=flat-square)](https://doi.org/10.5281/zenodo.22212018)
 
 This repository holds the code, data and executable papers of a series of
-five articles by J. Moortgat and A. Firoozabadi (with F. M. Coelho for the
-first three) on phase equilibria of CO₂, CH₄, N₂, H₂, C₂H₆, C₃H₈ and their
-mixtures in water and brines:
+articles by J. Moortgat, A. Firoozabadi and F. M. Coelho on phase equilibria
+of CO₂, CH₄, N₂, H₂, C₂H₆, C₃H₈ and their mixtures in water and brines.
+The last article in the table, a benchmark of eight models, has its own
+repository; its buttons open that repository.
 
 | Article | Model and code | Executable paper |
 |---|---|---|
@@ -21,15 +22,13 @@ mixtures in water and brines:
 | Phase Equilibria of CO₂, CH₄, N₂, H₂, C₂H₆, C₃H₈, and Mixtures in Multisalt Brines: Robust Stability and Flash Computations with an Ion-Specific Electrolyte Cubic-Plus-Association Equation of State. *Energy Fuels* **2026**, 40, 24867–24882. [doi:10.1021/acs.energyfuels.6c04569](https://doi.org/10.1021/acs.energyfuels.6c04569) | ms-eCPA: [`multisalt/`](multisalt/README.md) | [![Rendered](https://img.shields.io/badge/Rendered-page-0A7D5C)](https://jmoortgat.github.io/CPA_and_eCPA_flash/notebooks/ms_ecpa_flash_paper.html) [![View on GitHub](https://img.shields.io/badge/View_on-GitHub-181717?logo=github)](https://github.com/jmoortgat/CPA_and_eCPA_flash/blob/main/notebooks/ms_ecpa_flash_paper.ipynb) [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/jmoortgat/CPA_and_eCPA_flash/blob/main/notebooks/ms_ecpa_flash_paper.ipynb) [![Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gh/jmoortgat/CPA_and_eCPA_flash/main?labpath=notebooks/ms_ecpa_flash_paper.ipynb) [![Open in Kaggle](https://kaggle.com/static/images/open-in-kaggle.svg)](https://kaggle.com/kernels/welcome?src=https://github.com/jmoortgat/CPA_and_eCPA_flash/blob/main/notebooks/ms_ecpa_flash_paper.ipynb) [![Open in Codespaces](https://img.shields.io/badge/Open_in-Codespaces-24292e?logo=github)](https://github.com/codespaces/new?repo=jmoortgat/CPA_and_eCPA_flash&ref=main&devcontainer_path=.devcontainer/devcontainer.json) |
 | Explicit Ion-Hydration Physics in an Ion-Specific Electrolyte Cubic-Plus-Association Equation of State. *Energy Fuels*, accepted (2026) | ms-eCPA+: [`multisalt/papers/ms_ecpa_plus_hydration/`](multisalt/papers/ms_ecpa_plus_hydration/README.md) | [![Rendered](https://img.shields.io/badge/Rendered-page-0A7D5C)](https://jmoortgat.github.io/CPA_and_eCPA_flash/notebooks/ms_ecpa_plus_hydration_paper.html) [![View on GitHub](https://img.shields.io/badge/View_on-GitHub-181717?logo=github)](https://github.com/jmoortgat/CPA_and_eCPA_flash/blob/main/notebooks/ms_ecpa_plus_hydration_paper.ipynb) [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/jmoortgat/CPA_and_eCPA_flash/blob/main/notebooks/ms_ecpa_plus_hydration_paper.ipynb) [![Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gh/jmoortgat/CPA_and_eCPA_flash/main?labpath=notebooks/ms_ecpa_plus_hydration_paper.ipynb) [![Open in Kaggle](https://kaggle.com/static/images/open-in-kaggle.svg)](https://kaggle.com/kernels/welcome?src=https://github.com/jmoortgat/CPA_and_eCPA_flash/blob/main/notebooks/ms_ecpa_plus_hydration_paper.ipynb) [![Open in Codespaces](https://img.shields.io/badge/Open_in-Codespaces-24292e?logo=github)](https://github.com/codespaces/new?repo=jmoortgat/CPA_and_eCPA_flash&ref=main&devcontainer_path=.devcontainer/devcontainer.json) |
 | Peng–Robinson versus Soave–Redlich–Kwong in a Multi-Salt Electrolyte Cubic-Plus-Association Equation of State. *Ind. Eng. Chem. Res.* **2026**, 65, 25497–25513. [doi:10.1021/acs.iecr.6c05263](https://doi.org/10.1021/acs.iecr.6c05263) | ms-eCPA+ with SRK and with PR: [`multisalt/papers/ms_ecpa_plus_pr_srk/`](multisalt/papers/ms_ecpa_plus_pr_srk/README.md) | [![Rendered](https://img.shields.io/badge/Rendered-page-0A7D5C)](https://jmoortgat.github.io/CPA_and_eCPA_flash/notebooks/ms_ecpa_plus_pr_srk_paper.html) [![View on GitHub](https://img.shields.io/badge/View_on-GitHub-181717?logo=github)](https://github.com/jmoortgat/CPA_and_eCPA_flash/blob/main/notebooks/ms_ecpa_plus_pr_srk_paper.ipynb) [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/jmoortgat/CPA_and_eCPA_flash/blob/main/notebooks/ms_ecpa_plus_pr_srk_paper.ipynb) [![Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gh/jmoortgat/CPA_and_eCPA_flash/main?labpath=notebooks/ms_ecpa_plus_pr_srk_paper.ipynb) [![Open in Kaggle](https://kaggle.com/static/images/open-in-kaggle.svg)](https://kaggle.com/kernels/welcome?src=https://github.com/jmoortgat/CPA_and_eCPA_flash/blob/main/notebooks/ms_ecpa_plus_pr_srk_paper.ipynb) [![Open in Codespaces](https://img.shields.io/badge/Open_in-Codespaces-24292e?logo=github)](https://github.com/codespaces/new?repo=jmoortgat/CPA_and_eCPA_flash&ref=main&devcontainer_path=.devcontainer/devcontainer.json) |
+| A comprehensive benchmark of eight thermodynamic models for gas–brine phase equilibria. *Fuel* **2027**, 433, 142685. [doi:10.1016/j.fuel.2026.142685](https://doi.org/10.1016/j.fuel.2026.142685) | eight models, among them ms-eCPA, ms-eCPA+ and ms-eCPA+(PR): repository [gas-brine-eos-benchmark](https://github.com/jmoortgat/gas-brine-eos-benchmark) ([doi:10.5281/zenodo.25162179](https://doi.org/10.5281/zenodo.25162179)) | [![Rendered](https://img.shields.io/badge/Rendered-page-0A7D5C)](https://jmoortgat.github.io/gas-brine-eos-benchmark/notebooks/paperV_eight_model_benchmark.html) [![View on GitHub](https://img.shields.io/badge/View_on-GitHub-181717?logo=github)](https://github.com/jmoortgat/gas-brine-eos-benchmark/blob/main/notebooks/paperV_eight_model_benchmark.ipynb) [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/jmoortgat/gas-brine-eos-benchmark/blob/main/notebooks/paperV_eight_model_benchmark.ipynb) [![Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gh/jmoortgat/gas-brine-eos-benchmark/main?labpath=notebooks/paperV_eight_model_benchmark.ipynb) [![Open in Kaggle](https://kaggle.com/static/images/open-in-kaggle.svg)](https://kaggle.com/kernels/welcome?src=https://github.com/jmoortgat/gas-brine-eos-benchmark/blob/main/notebooks/paperV_eight_model_benchmark.ipynb) [![Open in Codespaces](https://img.shields.io/badge/Open_in-Codespaces-24292e?logo=github)](https://github.com/codespaces/new?repo=jmoortgat/gas-brine-eos-benchmark&ref=main&devcontainer_path=.devcontainer/devcontainer.json) |
 
-In the documentation, the five articles are called Paper I, Paper II, Paper III,
-Paper IV and the PR paper, in the order of the table. Paper IV introduces
-ms-eCPA+; the PR paper extends it and compares two cubic terms.
-
-A separate article compares ms-eCPA, ms-eCPA+ and ms-eCPA+(PR) with other
-models for gas–brine phase equilibria on the same data: J. Moortgat. A comprehensive benchmark of eight thermodynamic models for gas–brine phase equilibria. *Fuel* **2026**, article 142685.
-[doi:10.1016/j.fuel.2026.142685](https://doi.org/10.1016/j.fuel.2026.142685). Its code, results and executable paper are in the repository
-[gas-brine-eos-benchmark](https://github.com/jmoortgat/gas-brine-eos-benchmark) ([doi:10.5281/zenodo.25162179](https://doi.org/10.5281/zenodo.25162179)), which installs the ms-eCPA models from this repository.
+In the documentation, the six articles are called Paper I, Paper II, Paper III,
+Paper IV, the PR paper and Paper V, in the order of the table. Paper IV introduces
+ms-eCPA+; the PR paper extends it and compares two cubic terms; Paper V compares
+ms-eCPA, ms-eCPA+ and ms-eCPA+(PR) with five other models on the same data. Its
+repository installs the ms-eCPA models from this one, at a fixed commit.
 
 - [`docs/papers.md`](docs/papers.md): each paper, its code, how to
   reproduce its figures and tables, and which published values the released
@@ -111,8 +110,8 @@ and [`multisalt/papers/ms_ecpa_plus_pr_srk/README.md`](multisalt/papers/ms_ecpa_
 
 ## Notebooks
 
-All notebooks are in [`notebooks/`](notebooks/). They run locally or on
-Google Colab, where the setup cell clones the repository.
+All notebooks are in [`notebooks/`](notebooks/), except that of Paper V, which is in
+its own repository. They run locally or on any of the platforms below.
 
 | Notebook | Content | Open |
 |---|---|---|
@@ -124,6 +123,7 @@ Google Colab, where the setup cell clones the repository.
 | `ms_ecpa_flash_tutorial.ipynb` | Tutorial for ms-eCPA: stability test, two- and three-phase flash, gas mixtures, other gases, Fortran backend (Paper III) | [![Rendered](https://img.shields.io/badge/Rendered-page-0A7D5C)](https://jmoortgat.github.io/CPA_and_eCPA_flash/notebooks/ms_ecpa_flash_tutorial.html) [![View on GitHub](https://img.shields.io/badge/View_on-GitHub-181717?logo=github)](https://github.com/jmoortgat/CPA_and_eCPA_flash/blob/main/notebooks/ms_ecpa_flash_tutorial.ipynb) [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/jmoortgat/CPA_and_eCPA_flash/blob/main/notebooks/ms_ecpa_flash_tutorial.ipynb) [![Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gh/jmoortgat/CPA_and_eCPA_flash/main?labpath=notebooks/ms_ecpa_flash_tutorial.ipynb) [![Open in Kaggle](https://kaggle.com/static/images/open-in-kaggle.svg)](https://kaggle.com/kernels/welcome?src=https://github.com/jmoortgat/CPA_and_eCPA_flash/blob/main/notebooks/ms_ecpa_flash_tutorial.ipynb) [![Open in Codespaces](https://img.shields.io/badge/Open_in-Codespaces-24292e?logo=github)](https://github.com/codespaces/new?repo=jmoortgat/CPA_and_eCPA_flash&ref=main&devcontainer_path=.devcontainer/devcontainer.json) |
 | `ms_ecpa_plus_hydration_paper.ipynb` | Paper IV with its Supporting Information (accepted manuscript), executable | [![Rendered](https://img.shields.io/badge/Rendered-page-0A7D5C)](https://jmoortgat.github.io/CPA_and_eCPA_flash/notebooks/ms_ecpa_plus_hydration_paper.html) [![View on GitHub](https://img.shields.io/badge/View_on-GitHub-181717?logo=github)](https://github.com/jmoortgat/CPA_and_eCPA_flash/blob/main/notebooks/ms_ecpa_plus_hydration_paper.ipynb) [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/jmoortgat/CPA_and_eCPA_flash/blob/main/notebooks/ms_ecpa_plus_hydration_paper.ipynb) [![Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gh/jmoortgat/CPA_and_eCPA_flash/main?labpath=notebooks/ms_ecpa_plus_hydration_paper.ipynb) [![Open in Kaggle](https://kaggle.com/static/images/open-in-kaggle.svg)](https://kaggle.com/kernels/welcome?src=https://github.com/jmoortgat/CPA_and_eCPA_flash/blob/main/notebooks/ms_ecpa_plus_hydration_paper.ipynb) [![Open in Codespaces](https://img.shields.io/badge/Open_in-Codespaces-24292e?logo=github)](https://github.com/codespaces/new?repo=jmoortgat/CPA_and_eCPA_flash&ref=main&devcontainer_path=.devcontainer/devcontainer.json) |
 | `ms_ecpa_plus_pr_srk_paper.ipynb` | PR paper with its Supporting Information, executable | [![Rendered](https://img.shields.io/badge/Rendered-page-0A7D5C)](https://jmoortgat.github.io/CPA_and_eCPA_flash/notebooks/ms_ecpa_plus_pr_srk_paper.html) [![View on GitHub](https://img.shields.io/badge/View_on-GitHub-181717?logo=github)](https://github.com/jmoortgat/CPA_and_eCPA_flash/blob/main/notebooks/ms_ecpa_plus_pr_srk_paper.ipynb) [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/jmoortgat/CPA_and_eCPA_flash/blob/main/notebooks/ms_ecpa_plus_pr_srk_paper.ipynb) [![Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gh/jmoortgat/CPA_and_eCPA_flash/main?labpath=notebooks/ms_ecpa_plus_pr_srk_paper.ipynb) [![Open in Kaggle](https://kaggle.com/static/images/open-in-kaggle.svg)](https://kaggle.com/kernels/welcome?src=https://github.com/jmoortgat/CPA_and_eCPA_flash/blob/main/notebooks/ms_ecpa_plus_pr_srk_paper.ipynb) [![Open in Codespaces](https://img.shields.io/badge/Open_in-Codespaces-24292e?logo=github)](https://github.com/codespaces/new?repo=jmoortgat/CPA_and_eCPA_flash&ref=main&devcontainer_path=.devcontainer/devcontainer.json) |
+| `paperV_eight_model_benchmark.ipynb` | Paper V with its Supporting Information, executable (in the repository gas-brine-eos-benchmark) | [![Rendered](https://img.shields.io/badge/Rendered-page-0A7D5C)](https://jmoortgat.github.io/gas-brine-eos-benchmark/notebooks/paperV_eight_model_benchmark.html) [![View on GitHub](https://img.shields.io/badge/View_on-GitHub-181717?logo=github)](https://github.com/jmoortgat/gas-brine-eos-benchmark/blob/main/notebooks/paperV_eight_model_benchmark.ipynb) [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/jmoortgat/gas-brine-eos-benchmark/blob/main/notebooks/paperV_eight_model_benchmark.ipynb) [![Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gh/jmoortgat/gas-brine-eos-benchmark/main?labpath=notebooks/paperV_eight_model_benchmark.ipynb) [![Open in Kaggle](https://kaggle.com/static/images/open-in-kaggle.svg)](https://kaggle.com/kernels/welcome?src=https://github.com/jmoortgat/gas-brine-eos-benchmark/blob/main/notebooks/paperV_eight_model_benchmark.ipynb) [![Open in Codespaces](https://img.shields.io/badge/Open_in-Codespaces-24292e?logo=github)](https://github.com/codespaces/new?repo=jmoortgat/gas-brine-eos-benchmark&ref=main&devcontainer_path=.devcontainer/devcontainer.json) |
 
 Each executable paper holds the full text of the article and its Supporting
 Information, with hidden code cells that regenerate every figure and table.
@@ -135,7 +135,8 @@ state.
 
 The buttons open each notebook as a rendered page, on GitHub, or in one of
 four places where it can be run. The setup cell of each notebook clones the
-repository when it is not already there.
+repository when it is not already there (for Paper V, also the ms-eCPA models
+of this repository at the commit that paper used).
 
 - **Colab** and **Kaggle** need a Google or a Kaggle account. On Kaggle,
   turn on internet access for the notebook (it is needed to clone the
@@ -243,7 +244,7 @@ releases).
 }
 ```
 
-The comparison of these models with other models, and its code:
+Paper V and its code:
 
 ```bibtex
 @article{moortgat2026benchmark,
@@ -251,7 +252,8 @@ The comparison of these models with other models, and its code:
   title   = {A comprehensive benchmark of eight thermodynamic models for gas--brine
              phase equilibria},
   journal = {Fuel},
-  year    = {2026},
+  year    = {2027},
+  volume  = {433},
   pages   = {142685},
   doi     = {10.1016/j.fuel.2026.142685}
 }
@@ -290,7 +292,7 @@ The eCPA of Paper I uses the parametrization of
 
 Bug reports, questions and pull requests are welcome; see
 [CONTRIBUTING.md](CONTRIBUTING.md) and the [Code of Conduct](CODE_OF_CONDUCT.md).
-The code is under the [MIT license](LICENSE). The four published articles
+The code is under the [MIT license](LICENSE). The five published articles
 are open access under the
 [Creative Commons Attribution 4.0 license](https://creativecommons.org/licenses/by/4.0/);
 the notebook of Paper IV holds the accepted manuscript.

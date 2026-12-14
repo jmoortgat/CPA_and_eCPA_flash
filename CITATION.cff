@@ -115,7 +115,8 @@ references:
     - family-names: Moortgat
       given-names: Joachim
     journal: "Fuel"
-    year: 2026
+    year: 2027
+    volume: 433
     start: 142685
     doi: 10.1016/j.fuel.2026.142685
   - type: software
